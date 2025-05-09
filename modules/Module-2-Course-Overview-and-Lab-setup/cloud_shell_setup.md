@@ -4,6 +4,28 @@
 
 **Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
 
+## What is the Linux Command Line?
+
+The **Linux command line**—also known as the **terminal**, **shell**, or **console**—is a text-based interface that allows you to interact with your computer by typing commands, rather than clicking on buttons or icons.
+
+When you use the command line, you type instructions directly to the operating system, which makes it possible to:
+
+- Navigate through files and folders
+- Create, move, and delete files
+- Install and manage software
+- Monitor system activity
+- Automate tasks with scripts
+
+Many professional IT and cybersecurity tools run best—or only—on the command line. That’s why learning to use it is a foundational skill for anyone planning to work in tech or security.
+
+> **Note:**  
+> This lesson is your first introduction to the command line. In an upcoming module, we’ll explore its history, how it evolved from early computer systems, why it remains so important to cybersecurity professionals, and more advanced ways to use it.
+
+[//]: # (Insert Image: Example of a Linux terminal with a prompt, command, and output)
+![Linux Command Line Example](PLACEHOLDER_IMAGE_TERMINAL)
+
+---
+
 ### Why Are We Using Google Cloud Shell?
 
 - **Consistency:** Every student gets the same secure Linux environment, ensuring our exercises yield identical results.

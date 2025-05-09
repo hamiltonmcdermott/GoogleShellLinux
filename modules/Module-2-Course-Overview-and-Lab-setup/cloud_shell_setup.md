@@ -2,9 +2,6 @@
 
 ## What is Google Cloud Shell?
 
-[//]: # (Insert Image: Screenshot of Google Cloud Shell Landing Page)
-![Google Cloud Shell Landing Page](PLACEHOLDER_IMAGE_1)
-
 **Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
 
 ### Why Are We Using Google Cloud Shell?
@@ -24,9 +21,6 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
     - Visit: [https://accounts.google.com/signup](https://accounts.google.com/signup)
     - Fill in your name, create a Gmail address, set a password, and follow the prompts to complete registration.
     - If you are already logged in to Gmail, you can use your existing account.
-
-[//]: # (Insert Image: Google Account Signup Page)
-![Google Account Signup Page](PLACEHOLDER_IMAGE_2)
 
 ---
 
@@ -52,7 +46,7 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
     - When ready, you will see a split-screen: the top shows your project info, the bottom is a terminal/command line window.
 
 [//]: # (Insert Image: Google Cloud Shell Interface)
-![Google Cloud Shell Interface](PLACEHOLDER_IMAGE_4)
+![Google Cloud Shell Interface](images/cloud_shell1.png)
 
 2. **Verify Your Terminal:**
     - Ensure you see a prompt ending with a dollar sign (`$`). This signifies you're in a terminal session.

@@ -48,21 +48,42 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 [//]: # (Insert Image: Google Cloud Shell Interface)
 ![Google Cloud Shell Interface](images/cloud_shell1.png)
 
-2. **Verify Your Terminal:**
-    - Ensure you see a prompt ending with a dollar sign (`$`). This signifies you're in a terminal session.
-    - You can confirm you are in a Linux shell by typing:
 
-      ```sh
-      whoami
+### Step 4: Verifying Your Terminal
+
+1. **Check for the Terminal Prompt**
+    - Look for a blinking cursor and a prompt ending with a dollar sign (`$`).  
+      This indicates that you are in a terminal (command line) session.
+
+2. **Verify You Are in a Linux Shell**
+
+    Type the following command and press Enter:
+    ```sh
+    echo "Hello World"
+    ```
+    - You should see the output:
       ```
-      - You should see your Google-linked username.
-
-    - Optionally, check your home directory:
-
-      ```sh
-      pwd
+      Hello World
       ```
-      - It should show a path like `/home/{your-username}`.
+
+[//]: # (Insert Image: Output of the echo "Hello World" command)
+![Echo Hello World Output](PLACEHOLDER_IMAGE_X)
+
+**What did this command do? Let’s break it down:**
+
+- `echo` – This is a Linux command that prints (or "echoes") text to the terminal.
+- `"Hello World"` – The text inside quotes is what you want to print to the screen.
+
+**So when you type `echo "Hello World"` and press Enter:**  
+You are instructing the computer to display the phrase `Hello World` right below your command.
+
+---
+
+🎉 **Congratulations!**  
+You just successfully ran your very first command line command in a Linux environment!
+
+Feel free to try it again with a different message by changing the text inside the quotes!
+
 
 ---
 

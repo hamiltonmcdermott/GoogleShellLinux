@@ -21,9 +21,6 @@ Many professional IT and cybersecurity tools run best—or only—on the command
 > **Note:**  
 > This lesson is your first introduction to the command line. In an upcoming module, we’ll explore its history, how it evolved from early computer systems, why it remains so important to cybersecurity professionals, and more advanced ways to use it.
 
-[//]: # (Insert Image: Example of a Linux terminal with a prompt, command, and output)
-![Linux Command Line Example](PLACEHOLDER_IMAGE_TERMINAL)
-
 ---
 
 ### Why Are We Using Google Cloud Shell?

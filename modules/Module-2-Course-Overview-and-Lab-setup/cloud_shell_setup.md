@@ -99,6 +99,102 @@ You just successfully ran your very first command line command in a Linux enviro
 
 Feel free to try it again with a different message by changing the text inside the quotes!
 
+---
+
+## Exploring Basic Commands in the Linux Terminal
+
+Now that you’ve run your first command, this lesson will introduce you to **how basic commands work on the Linux terminal**. You’ll use your command line to interact with the system, and try out your very first program installation.
+
+> **Note:**  
+> There are many commands you can use in the Linux terminal. In this lesson, we’ll just get a feel for how commands function, and experience installing and running software. In upcoming lessons, you’ll learn many more commands in detail and see how they help you navigate, manage, and secure your system.
 
 ---
 
+## Installing Programs in Linux
+
+### What Does It Mean to “Install a Program”?
+
+On Linux, **installing a program** means adding new software to your system, so you can use new tools, utilities, or games. Sometimes you need to install:
+- Tools for cybersecurity (like Wireshark or Nmap)
+- Utilities for viewing or managing files
+- Fun programs and games
+
+Linux systems do not come with every program pre-installed. Instead, you add what you need using special installation commands.
+
+### Why Install Programs from the Terminal?
+
+- **You often don’t have a “store” or app icon:** With Linux, especially in professional or cloud environments, the terminal is the main way to install software.
+- **It gives you more choice:** The terminal can access thousands of programs through a package manager, which downloads and sets them up for you.
+- **You learn how cyber pros manage their tools:** In the cybersecurity field, many tools are only available via the command line.
+
+---
+
+## Installing and Running Your First Program: `cmatrix`
+
+### What is `cmatrix`?
+
+[`cmatrix`](https://github.com/abishekvashok/cmatrix) is a small, fun program that creates a “falling code” screen effect, just like in the movie *The Matrix*. It’s harmless, but it’s a perfect example for learning installation and running commands on Linux.
+
+[//]: # (Insert Image: Screenshot of cmatrix in action)
+![CMatrix Example](PLACEHOLDER_IMAGE_CMATRIX)
+
+---
+
+### Step-by-Step: Installing and Running `cmatrix`
+
+1. **Update Your Package Details**
+
+    Start by making sure your package information is up to date.  
+    (This tells your system where to find the latest software.)
+
+    ```sh
+    apt update
+    ```
+
+    - `apt` is the package manager for Ubuntu and many other Linux systems.
+
+2. **Install cmatrix**
+
+    Now install the program:
+
+    ```sh
+    apt install cmatrix
+    ```
+
+    - You may be asked to confirm the installation—type `Y` and press Enter if prompted.
+
+3. **Verify Installation**
+
+    You can check if the program is ready to use by typing:
+
+    ```sh
+    cmatrix --version
+    ```
+
+    - You should see a version message or "cmatrix version ...".
+
+4. **Run cmatrix**
+
+    To start the program, type:
+
+    ```sh
+    cmatrix
+    ```
+
+    - You’ll see a green “falling code” rain filling your terminal window!  
+    - To stop it and return to the command line, press `Ctrl` + `C`.
+
+[//]: # (Insert Image: Show cmatrix running and stopping with Ctrl+C)
+![CMatrix Running and Stopping](PLACEHOLDER_IMAGE_CMATRIX_RUNNING)
+
+---
+
+### Why Did We Do This?
+
+- You just **installed a program from the internet**, entirely by using basic Linux commands.
+- `cmatrix` is just for fun, but the same process works for serious cybersecurity tools.
+- You practiced running a program, stopping it, and using the terminal like a pro.
+
+---
+
+✨ **Great work! In the coming lessons, you’ll learn how to install, run, and use a wide variety of commands and programs to power your cybersecurity learning.**

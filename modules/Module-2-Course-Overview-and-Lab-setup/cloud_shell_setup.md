@@ -67,7 +67,7 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
       ```
 
 [//]: # (Insert Image: Output of the echo "Hello World" command)
-![Echo Hello World Output](PLACEHOLDER_IMAGE_X)
+![Echo Hello World Output](images/cloud_shell2.png)
 
 **What did this command do? Let’s break it down:**
 

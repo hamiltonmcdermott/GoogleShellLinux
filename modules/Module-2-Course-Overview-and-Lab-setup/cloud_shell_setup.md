@@ -30,10 +30,6 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
     - Visit [https://shell.cloud.google.com/](https://shell.cloud.google.com/)
 2. **Sign In with Google:**
     - If prompted, log in with your Gmail account and password.
-    
-[//]: # (Insert Image: Google Cloud Shell Login Prompt)
-![Google Cloud Shell Login Prompt](PLACEHOLDER_IMAGE_3)
-
 3. **First-Time Use:**
     - The first time you access Cloud Shell, you may be introduced to a short welcome screen or terms of service. Review and accept the terms to proceed.
 

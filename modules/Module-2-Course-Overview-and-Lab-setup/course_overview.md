@@ -40,7 +40,7 @@ Here’s what you’ll gain—a toolkit that will empower you throughout your en
 
 ---
 
-# Cybersecurity 101: Matching Quiz – Buzzwords & Acronyms
+### Cybersecurity 101: Matching Quiz – Buzzwords & Acronyms
 
 Before you dive deeper into the world of cybersecurity, you’ll start to encounter a wide range of technical buzzwords and acronyms. Don’t worry if you’re not familiar with all of them yet! At this stage, you’re not expected to know every term—this activity is simply meant to introduce you to some of the common language you’ll see throughout your learning journey. Many of these concepts will be explained in detail in upcoming lessons. For now, see if you can match the term with the best-fitting definition, and get a sense of the cybersecurity vocabulary you’ll soon master.
 

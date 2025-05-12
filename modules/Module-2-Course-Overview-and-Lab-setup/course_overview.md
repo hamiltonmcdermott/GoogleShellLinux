@@ -12,6 +12,8 @@ Cybersecurity is a vast, challenging, and continually evolving field. It touches
 
 Before diving into specialized arenas like ethical hacking, digital forensics, cloud security, malware analysis, or blue team operations, it’s essential to understand the building blocks that make all these advanced topics possible. Mastery of the basics is what allows top professionals not just to use tools, but to understand and innovate with them.
 
+**By starting here, you are investing in the habits, knowledge, and confidence that will open doors to every advanced cybersecurity class, certification, and job role you encounter in the future.** No matter your background, this course is the foundation that elevates beginners to professionals—and gives experienced practitioners the edge they need to lead and innovate.
+
 **Cyber Fundamentals 1** provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
 
 Here’s what you’ll gain—a toolkit that will empower you throughout your entire career:
@@ -20,9 +22,6 @@ Here’s what you’ll gain—a toolkit that will empower you throughout your en
 
 - **Core Linux Skills:**  
   Learn the language of modern technology. Nearly all critical infrastructure, cloud environments, and security tools are based on Linux or Unix systems. You’ll gain confidence with the command line, file system navigation, and basic administration—all vital for roles like penetration tester, SOC analyst, malware analyst, forensic investigator, and network administrator. Understanding Linux isn’t just a line on a résumé—it’s a passport to the cybersecurity landscape.
-
-- **Cybersecurity Literacy:**  
-  Go beyond buzzwords and acronyms. You’ll learn what cybersecurity *actually* means in the real world: the types of threats organizations face, how attacks unfold, what defenses look like, and the ways in which people, process, and technology combine to protect data and systems. This literacy is the glue that connects technical skills to meaningful outcomes.
 
 - **Tech Fluency:**  
   Develop “muscle memory” with hands-on labs and practical tasks. You’ll interact directly with the environments (like Ubuntu Linux) and open-source tools used by the world’s security teams. By working as a practitioner from day one, you’ll build comfort, speed, and resourcefulness—traits that will serve you in every project, internship, or job you pursue.
@@ -33,12 +32,72 @@ Here’s what you’ll gain—a toolkit that will empower you throughout your en
 - **Communication and Career Skills:**  
   Success extends beyond technical know-how. You’ll be introduced to the workflows, documentation methods, and collaboration strategies that will help you communicate findings, defend your reasoning, and thrive in team environments. You’ll also explore various career paths, certifications, and the day-to-day realities of cybersecurity roles, empowering you to make strategic choices as your journey continues.
 
+- **Cybersecurity Literacy:**  
+  Go beyond buzzwords and acronyms. You’ll learn what cybersecurity *actually* means in the real world: the types of threats organizations face, how attacks unfold, what defenses look like, and the ways in which people, process, and technology combine to protect data and systems. This literacy is the glue that connects technical skills to meaningful outcomes.  
+
+
 ---
 
-**By starting here, you are investing in the habits, knowledge, and confidence that will open doors to every advanced cybersecurity class, certification, and job role you encounter in the future.** No matter your background, this course is the foundation that elevates beginners to professionals—and gives experienced practitioners the edge they need to lead and innovate.
+# Cybersecurity 101: Matching Quiz – Buzzwords & Acronyms
+
+Before you dive deeper into the world of cybersecurity, you’ll start to encounter a wide range of technical buzzwords and acronyms. Don’t worry if you’re not familiar with all of them yet! At this stage, you’re not expected to know every term—this activity is simply meant to introduce you to some of the common language you’ll see throughout your learning journey. Many of these concepts will be explained in detail in upcoming lessons. For now, see if you can match the term with the best-fitting definition, and get a sense of the cybersecurity vocabulary you’ll soon master.
+
+**Instructions:**  
+Match each cybersecurity term or acronym in **Column A** with the correct definition from **Column B**. Write the matching letter beside each number.
 
 ---
 
+| Column A (Terms)         |   | Column B (Definitions)                          |
+|--------------------------|---|-----------------------------------------|
+| 1. MFA                   |   | a. Malicious software like viruses or worms |
+| 2. Social Engineering    |   | b. Software to monitor and control network traffic |
+| 3. IDS                   |   | c. Scrambling data so it can't be read without a key |
+| 4. Malware               |   | d. Technology that authenticates using two or more factors |
+| 5. Phishing              |   | e. Unauthorized access granted to resources or systems |
+| 6. Zero-Day              |   | f. Digitally verifying someone's credentials or identity |
+| 7. DDoS                  |   | g. Coordinated attack from many computers targeting a system |
+| 8. VPN                   |   | h. An undiscovered (and unpatched) software vulnerability |
+| 9. Encryption            |   | i. System that detects potentially malicious activity |
+| 10. Patch                |   | j. Decoy system to lure attackers for study or distraction |
+| 11. Firewall             |   | k. Deceptive message to steal information (often emails) |
+| 12. Authentication       |   | l. The process of applying updates to software to fix flaws |
+| 13. Honeypot             |   | m. Network that tunnels traffic over the internet securely |
+| 14. Ransomware           |   | n. Exploiting human trust to gain confidential info |
+| 15. Insider Threat       |   | o. Blocking connections or data to/from a network or machine |
+| 16. Vulnerability        |   | p. Attacker already has access due to a flaw in privilege management |
+| 17. Privilege Escalation |   | q. Former or current employee causes harm to the organization |
+| 18. Pen Test             |   | r. Malware that encrypts files and demands payment for release |
+| 19. Breach               |   | s. Weakness in a system that can be attacked or exploited |
+| 20. Two-Factor Auth (2FA)|   | t. Ethical hacking to test system defenses                  |
+
+---
+
+### Answer Key
+
+1. MFA ..................... d  
+2. Social Engineering ...... n  
+3. IDS ..................... i  
+4. Malware ................. a  
+5. Phishing ................ k  
+6. Zero-Day ................ h  
+7. DDoS .................... g  
+8. VPN ..................... m  
+9. Encryption .............. c  
+10. Patch .................. l  
+11. Firewall ............... b  
+12. Authentication ......... f  
+13. Honeypot ............... j  
+14. Ransomware ............. r  
+15. Insider Threat ......... q  
+16. Vulnerability .......... s  
+17. Privilege Escalation ... p  
+18. Pen Test ............... t  
+19. Breach ................. e  
+20. Two-Factor Auth (2FA) .. d  
+
+---
+
+*Remember: These are just a sampling of the terms you'll master as you progress in your cybersecurity studies!*
 ---
 
 ### How This Course Prepares You for Advanced Security

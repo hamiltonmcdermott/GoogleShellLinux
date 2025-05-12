@@ -14,6 +14,8 @@ Before diving into specialized arenas like ethical hacking, digital forensics, c
 
 **By starting here, you are investing in the habits, knowledge, and confidence that will open doors to every advanced cybersecurity class, certification, and job role you encounter in the future.** No matter your background, this course is the foundation that elevates beginners to professionals—and gives experienced practitioners the edge they need to lead and innovate.
 
+---
+
 **Cyber Fundamentals 1** provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
 
 Here’s what you’ll gain—a toolkit that will empower you throughout your entire career:

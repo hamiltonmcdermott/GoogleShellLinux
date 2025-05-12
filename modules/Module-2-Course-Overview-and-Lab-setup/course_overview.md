@@ -99,7 +99,7 @@ Match each cybersecurity term or acronym in **Column A** with the correct defini
 
 ---
 
-*Remember: These are just a sampling of the terms you'll master as you progress in your cybersecurity studies!*
+#### *Remember: These are just a sampling of the terms you'll master as you progress in your cybersecurity studies!*
 ---
 
 ### How This Course Prepares You for Advanced Security

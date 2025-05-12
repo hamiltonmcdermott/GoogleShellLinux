@@ -97,8 +97,6 @@ Match each cybersecurity term or acronym in **Column A** with the correct defini
 19. Breach ................. e  
 20. Two-Factor Auth (2FA) .. d  
 
----
-
 #### *Remember: These are just a sampling of the terms you'll master as you progress in your cybersecurity studies!*
 ---
 

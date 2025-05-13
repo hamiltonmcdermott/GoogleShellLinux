@@ -264,4 +264,88 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
 
 ---
 
-✨ **Great work! In the coming lessons, you’ll learn how to install, run, and use a wide variety of commands and programs to power your cybersecurity learning.**
+# 💾 Self-Guided Terminal Challenge: Pick & Install 3 Fun Programs!
+
+## Goal
+
+Install **3 out of 5** beginner-friendly terminal programs, test them, and verify their operation — all by yourself.
+
+---
+
+## Step 1: **Pick Your Programs**
+
+Here are your options:  
+- `htop`  
+- `neofetch`  
+- `sl`  
+- `figlet`  
+- `cowsay`
+
+Choose **any 3** you think look fun or interesting!
+
+---
+
+## Step 2: **Research How to Install**
+
+For each program you pick:
+
+- Figure out which command(s) to use to install it.  
+  *(Hint: Search “install `<program>` on Linux”, or check the program's official page.)*
+- Your computer might have **Ubuntu, Debian, Pop!_OS, or similar**. Search accordingly!
+
+---
+
+## Step 3: **Install and Test**
+
+For each of your 3 programs:
+
+1. **Install the Program**  
+    - Use the install command you discovered.
+
+2. **Verify the Installation**  
+    - Try to find and use a command that checks the version or confirms the program is installed (e.g., `<program> --version` or by just running it).
+
+3. **Run and Experiment**  
+    - Run the program. What does it do? Can you make it do something fun or interesting?
+    - If it’s interactive, try stopping it (Hint: Usually `Ctrl + C`).
+
+---
+
+## Step 4: **Document What You Did**
+
+For each program, write down:
+
+1. The install command you used.
+2. How you verified it worked.
+3. What you discovered when you ran it.
+4. Where you found your information (link or brief note).
+
+*You can screenshot your terminal or describe what you saw!*
+
+---
+
+## Step 5: **Share Your Experience**
+
+- Be prepared to show your results or explain your process in our next lesson.
+- What did you find tricky? What did you enjoy? Share any cool discoveries!
+
+---
+
+## 🕵️‍♂️ Hints & Help
+
+- Use a search engine:
+  - `how to install <program name> on ubuntu`
+- Try `man <program>` for help after installing.
+- If you get stuck, write down your error—you may be able to solve it with a quick search!
+
+---
+
+## Why Are We Doing This?
+
+- **Research:** Practice finding trustworthy information for your cybersecurity toolkit.
+- **Hands-On:** Get used to command-line installs (a crucial tech skill).
+- **Problem-Solving:** Build confidence troubleshooting issues and learning as you go!
+
+---
+
+✨ **You’ve got this! And remember — the internet is your friend!**

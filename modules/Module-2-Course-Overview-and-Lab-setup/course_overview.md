@@ -173,7 +173,26 @@ The building blocks of advanced security research often require working directly
 The journey to becoming an advanced security professional starts here. The tools, habits, and thinking you develop in this foundational course will support every role and specialization you may pursue in your cybersecurity career. Every powerful tool, every complex system, and every real-world challenge becomes manageable when you can confidently command Linux systems from the terminal.
 
 ---
+## Exploring Your Future in Cybersecurity
 
+This course is just the first step on your cybersecurity journey. The field is incredibly broad, and there are **many different paths** you can take depending on your interests, skills, and goals.
+
+Over the coming weeks, you’ll get an introduction to the many roles and specialties within cybersecurity, including:
+
+- **Offensive Security (Red Teaming/Penetration Testing):** Professionals who think like attackers—testing systems for weaknesses before the bad guys do.
+- **Defensive Security (Incident Response, Blue Team):** Guardians who defend, detect, and respond to threats—keeping systems and data safe.
+- **Governance, Risk, and Compliance (GRC):** Experts who help organizations build policies, manage risks, and stay in line with laws and standards.
+- **DevSecOps:** Bridging development, operations, and security to build secure software and cloud environments from the ground up.
+- **...and many more, including digital forensics, security architecture, and privacy specialties.**
+
+No matter which area you ultimately choose, the skills you’re learning now will form a strong foundation for your success.
+
+> **Reflect:**  
+> As you work through this course, start to think about what parts of cybersecurity sound the most interesting to you. Do you see yourself hunting for vulnerabilities? Responding to incidents? Advising organizations on policies and strategy? Building secure systems?
+
+As we progress, we’ll show you the **various pathways and next courses you can take** to move toward your goals, whether technical, managerial, or analytical.
+
+**You don’t have to decide right now—but stay curious and keep an open mind. This is just the beginning of your cyber adventure!**
 ---
 
 ### What to Expect

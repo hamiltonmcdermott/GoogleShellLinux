@@ -2,7 +2,13 @@
 
 ## What to Expect for Your Final Project
 
-Throughout this course, you’ll be building the knowledge and skills necessary for your **capstone project: Hardening a Linux server** At the end of the term, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
+Throughout this course, you’ll be building the knowledge and skills necessary for your capstone project: **Hardening a Linux server**.
+
+> **What does "Hardening" mean?**  
+> *Hardening* is the process of making something more resistant to attack, damage, or misuse. In cybersecurity, hardening means strengthening a computer system, application, or network by reducing its vulnerabilities—removing what’s unnecessary, blocking risky features, and securing what remains.  
+> While this course focuses on hardening a Linux server, you can also harden things like web applications, Windows servers, networks, or even physical locations (like securing a building).
+
+At the end of the term, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
 
 ---
 

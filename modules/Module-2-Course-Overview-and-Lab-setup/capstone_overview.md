@@ -2,7 +2,7 @@
 
 ## What to Expect for Your Final Project
 
-Throughout this course, you’ll be building the knowledge and skills necessary for your **capstone project: hardening a Linux server for a fictional organization.** At the end of the term, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
+Throughout this course, you’ll be building the knowledge and skills necessary for your **capstone project: Hardening a Linux server** At the end of the term, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
 
 ---
 

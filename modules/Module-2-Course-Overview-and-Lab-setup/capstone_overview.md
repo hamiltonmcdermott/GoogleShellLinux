@@ -1,4 +1,4 @@
-# 🌟 Capstone Preview: Hardening a Linux Server
+#  Capstone Preview: Hardening a Linux Server
 
 ## What to Expect for Your Final Project
 
@@ -68,7 +68,7 @@ No matter your background, finishing this project means you’ll have completed 
 
 Get ready to test yourself, track your progress, and finish this class with skills that matter!
 
-# 🚀 Getting Started with Your Capstone Project Environment
+# Getting Started with Your Capstone Project Environment
 
 ## Overview
 

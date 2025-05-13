@@ -93,19 +93,6 @@ Google Cloud Shell is much more than just a browser-based terminal—it’s a po
 
 ---
 
-### 9. **Preview Web Apps and Services**
-
-- **Web preview:** Run a simple web server in Cloud Shell and preview it directly in your browser tab—great for learning web tech or testing scripts.
-    - Try: `python3 -m http.server`
-
----
-
-### 10. **Prepare for Real-World Cloud Work**
-
-- **Cloud-native skills:** Learn the same workflow and tools used in real cloud computing roles.
-- **Easy transfer to professional Google Cloud and DevOps projects.**
-
----
 
 **In summary:**   
 Google Cloud Shell is your personal, always-ready, cloud-based Linux lab—perfect for learning, coding, experimenting, and preparing for cybersecurity and technology careers!

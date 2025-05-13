@@ -131,7 +131,138 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 ![Google Cloud Shell Interface](images/cloud_shell1.png)
 
 
-### Step 4: Verifying Your Terminal
+### Tour of the Google Cloud Shell
+
+# 🖥️ Exploring Google Cloud Shell: GUI Tour (Sections 2-4)
+
+Welcome to the heart of your new cloud-based Linux environment! In this lesson, you'll take a guided tour through the main interface of [Google Cloud Shell](https://shell.cloud.google.com/), focusing on three crucial sections: the **Top Bar**, the **Cloud Shell Toolbar**, and the **Main Terminal Window**.
+
+---
+
+## 2. 🔝 The Top Bar: Project & Account Controls
+
+At the very top of the Cloud Shell interface, you’ll see a **Top Bar** that’s similar to other Google Cloud products. Let’s break down its elements:
+
+- **Google Cloud Platform Logo**  
+  - Click to return to the main Google Cloud Console dashboard.
+
+- **Project Selector**  
+  - Shows your currently active project’s name.  
+  - Click to view project details, switch between projects, or create a new project (if allowed).
+
+- **Navigation Menu ("Hamburger" Icon — three horizontal lines)**  
+  - Opens the main Google Cloud Platform product & service list.
+
+- **Notifications (Bell Icon)**  
+  - View alerts about your Cloud resources or actions in progress.
+
+- **Account Controls (Circle or Initial, top right corner)**  
+  - Click here to manage your Google account, sign out, or switch accounts.
+
+- **Help (? or Help Menu)**  
+  - Directs you to Google Cloud documentation and support resources—very useful if you get stuck!
+
+---
+
+**[PLACEHOLDER: Insert screenshot of the full Top Bar. Consider highlighting or labeling the items above with arrows or numbers.]**
+
+---
+
+**📝 Activity:**
+- Hover over each icon in the top bar to see what it does.
+- Click on the project name—notice how you can see or switch projects.
+
+---
+
+## 3. 🛠️ The Cloud Shell Toolbar
+
+Beneath the Top Bar, you’ll find a **toolbar** with several important icons and controls.
+
+Let’s go step by step:
+
+### Key Toolbar Features:
+
+1. **Open Terminal (Terminal icon or "+")**
+   - Click to open a new terminal session (additional shell window or tab).
+2. **Open Editor (Pencil icon)**
+   - Click to launch the web-based Cloud Shell code editor (opens in a new tab).
+3. **Web Preview (Square with Arrow)**
+   - Use this when you run a web app in Cloud Shell—you can preview its output in a separate browser tab.
+4. **Upload Files (Up Arrow)**
+   - Upload files from your local computer to your Cloud Shell environment.
+5. **Download Files (Down Arrow)**
+   - Download files from Cloud Shell to your own computer.
+6. **Settings (Gear icon)**
+   - Adjust appearance (dark/light theme), font size, and other terminal preferences.
+7. **Restart/Disconnect (Restart/Stop icon)**
+   - Restart your Cloud Shell session (use this if your environment freezes, or to clear everything and start fresh).
+
+---
+
+
+**📝 Activity:**  
+Try the following:
+- Hover over each icon to read its tooltip.
+- Click the Editor (pencil) icon—see how it opens the Cloud Shell Editor in another browser tab.
+- Click the Settings (gear) icon and explore theme or font options.
+- Pretend you want to upload a file: click the upload icon and see the file picker open (you can cancel if you don’t want to upload anything yet).
+
+---
+
+**Pro Tips:**
+- The **Upload/Download** icons are especially useful for moving scripts, assignments, or results to/from your classroom/workspace.
+- If your session stalls or you’re told to “restart your shell,” use the Restart icon—your files are saved even if the shell session resets.
+
+---
+
+## 4. 💻 The Main Terminal Window
+
+This is your main workspace—the **command line window** where you’ll do most of your work.
+
+**Look for:**
+- **The Prompt:**  
+  - Usually ends with `$` (e.g., `student@cloudshell:~$`).  
+  - Indicates the terminal is ready for your commands.
+
+- **Tab Bar (above Terminal):**  
+  - If you open more than one terminal window, each will be in its own tab—use this to switch between shell sessions.
+
+- **Command Output Area:**  
+  - Each time you run a command (like `echo "Hello"` or `ls`), you’ll see the output printed here, below your prompt.
+
+- **Right-Click Menu:**  
+  - Right-click for options: copy/paste text, clear the screen, or access other features.
+
+---
+
+
+
+
+### **Tips for Success**
+
+- If you make a mistake, use the arrow keys to edit your command before pressing Enter.
+- Use `Ctrl + C` if a command seems stuck or won’t stop.
+- Remember: The terminal is case-sensitive!
+
+---
+
+## 🚦 Summary Table: Key Features
+
+| Section        | What it Does                                         |
+|----------------|------------------------------------------------------|
+| Top Bar        | Project, account, notifications, help menu           |
+| Toolbar        | Terminal/Editor/Web preview, file upload/download, settings |
+| Terminal Window| Type and run commands, see output, manage shells     |
+
+---
+
+**You’re now ready to start using your Cloud Shell like a cybersecurity professional!**
+
+---
+
+
+
+### **How to Use the Terminal Window:**
 
 1. **Check for the Terminal Prompt**
     - Look for a blinking cursor and a prompt ending with a dollar sign (`$`).  

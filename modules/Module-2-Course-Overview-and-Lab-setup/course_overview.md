@@ -207,14 +207,69 @@ As we progress, we’ll show you the **various pathways and next courses you can
 
 ---
 
-### Course Layout
+## Course Layout: Cyber Fundamentals 1
 
-- **Module 0:** Orientation, course structure, and intro to cyber platforms  
-- **Modules 1-2:** Cybersecurity field overview, roles, communication, and career awareness  
-- **Modules 3-4:** Navigating the Linux environment—from core history and distributions to files, privileges, and essential commands  
-- **Modules 5-6:** Linux system administration fundamentals, process management, and user/group security  
-- **Modules 7-8:** Advanced system functionality (archiving, scheduling, scripting)  
-- **Module 9:** Cumulative capstone—secure, audit, and harden a Linux system
+Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. Each module is designed to build your knowledge step-by-step, from the basics to hands-on operational skills, all leading to a practical capstone project.
+
+---
+
+### **Module 0: Orientation & Course Foundations**
+- **Welcome and expectations:** Meet your instructor, classmates, and get familiar with course resources.
+- **Course structure and navigation:** Learn how assignments, labs, quizzes, and assessments are organized.
+- **Tech setup:** Get access to your virtual machine or cloud lab environment. Troubleshoot any issues.
+- **Introduction to cyber platforms:** Explore tools we’ll use, such as the LMS, virtual labs, and discussion boards.
+- **Learning success tips:** How to organize time, ask for help, and succeed in an async/online or blended format.
+
+---
+
+### **Modules 1-2: Introduction to Cybersecurity Careers & Communication**
+- **What is cybersecurity?** History, current trends, and why this field is essential.
+- **Major areas and job roles:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
+- **Career awareness:** Certifications, job growth, real-world impact of cyber roles.
+- **Communication skills:** Introduction to professional writing, documentation, and teamwork in cyber.
+- **Basic cyber ethics and culture:** Responsible behavior, community standards, and legal requirements.
+- **Personal reflection:** What cyber paths interest you? Setting goals for your learning journey.
+
+---
+
+### **Modules 3-4: Navigating the Linux Environment**
+- **Linux history and philosophy:** Why Linux is everywhere in cybersecurity.
+- **Distributions and flavors:** Ubuntu, CentOS, Kali, and others; similarities and differences.
+- **Command line basics:** Terminal navigation, working with files and directories (`pwd`, `ls`, `cd`, `cp`, `mv`, `rm`).
+- **File system structure:** Understanding the Linux directory tree and important folders.
+- **Permissions and privileges:** Basics of `chmod`, `chown`, `sudo`, and why user accounts matter.
+- **Essential commands:** Viewing/creating files (`cat`, `touch`, `nano`), getting system help (`man`, `--help`), and keyboard shortcuts.
+
+---
+
+### **Modules 5-6: Linux System Administration Basics**
+- **User and group management:** Creating users, setting passwords, and basic group administration.
+- **System processes:** Viewing/running/stopping system processes (`ps`, `top`, `htop`, `kill`).
+- **System monitoring:** Checking disk usage, memory, uptime, and system logs.
+- **Basic networking:** Simple network troubleshooting commands (`ping`, `ifconfig`/`ip`, `netstat`).
+- **Introduction to package management:** Installing, updating, and removing software with package managers (`apt`, `yum`, etc.).
+- **Introduction to system security:** Principle of least privilege, securing default accounts, system update best practices.
+
+---
+
+### **Modules 7-8: Advanced System Functionality**
+- **Archiving and compression:** Creating and extracting archives with `tar`, `gzip`, `zip`, and `unzip`.
+- **Scheduling tasks:** Automating with `cron` and `at` to schedule backups or recurring system tasks.
+- **Shell scripting essentials:** Writing and running basic shell scripts (loops, variables, user input).
+- **Automation and real-world workflows:** Example automation tasks and chaining commands with pipes and redirection.
+- **Backups and recovery basics:** Approaches to safeguard and restore system data.
+
+---
+
+### **Module 9: Capstone Project - Secure, Audit, and Harden a Linux System**
+- **Scenario-based security challenge:** Apply everything learned by “defending” a Linux server.
+- **Hardening essentials:** Implement password policies, firewall rules, user restrictions, and update management.
+- **Audit and documentation:** Demonstrate the steps taken, provide logs and written summaries like a real cyber professional.
+- **Reflection and next steps:** Analyze successes and areas for improvement; set goals for further study and certification.
+
+---
+
+**By the end of this course,** you’ll have a strong, hands-on foundation in Linux operations and cybersecurity—ready for more advanced classes and real-world challenges!
 
 ---
 

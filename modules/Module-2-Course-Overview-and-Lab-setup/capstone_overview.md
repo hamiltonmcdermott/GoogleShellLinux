@@ -67,3 +67,114 @@ Stay engaged as we move through the course, knowing that all your efforts are bu
 No matter your background, finishing this project means you’ll have completed something that **real cybersecurity analysts and system administrators do every day.**
 
 Get ready to test yourself, track your progress, and finish this class with skills that matter!
+
+# 🚀 Getting Started with Your Capstone Project Environment
+
+## Overview
+
+For your Cyber Fundamentals Capstone project, you’ll work in a special Linux environment made just for hands-on security practice—a *vulnerable server* hosted inside something called a **Docker container**.
+
+This lesson will walk you through:
+- What a Docker container is (and why we use it)
+- How to access your capstone environment
+- How to start, save, and return to your project
+- What each command does and why it matters
+
+---
+
+## What Is a Docker Container?
+
+You’ll hear the word “container” a lot in tech. Here’s a quick overview:
+
+- A **Docker container** is a lightweight, isolated environment designed to run software, apps, or even an entire operating system.
+- Think of a container as a “mini-computer inside your computer” that’s kept separate from the rest of your system. It only runs what we tell it to, and it’s easy to reset or copy.
+- **Why we use Docker for your project:**  
+  - It’s safe: if you break something, you won’t harm your real computer!
+  - It’s repeatable: every student gets the exact same environment for a fair and equal experience.
+  - It’s portable: your whole lab can be saved as a container and restarted later.
+
+> You don’t need to understand every detail of Docker! Just know it provides a secure, consistent lab where you can practice your skills hands-on.
+
+---
+
+## Step-by-Step: Accessing Your Capstone Docker Environment
+
+Each time you want to work on your capstone project, follow these steps exactly.
+
+### 1. **Open Your Terminal**
+
+You’ll be working from the command line—just like a real security pro. This might be in Google Cloud Shell, in a virtual machine, or another lab terminal.
+
+---
+
+### 2. **Navigate to the Capstone Directory**
+
+Your capstone project folder is called `capstone`. First, we need to move into that directory:
+
+```sh
+cd ~/capstone
+```
+Explanation:
+
+-   `cd` = "change directory"
+-   `~` = your home folder
+-   `capstone` = the project directory
+
+Now, you're inside the capstone folder which contains all the files and scripts you need for your project.
+
+* * * * *
+
+### 3\. Start Your Capstone Project Environment
+
+Inside the capstone directory is a script (automated program) called `capstone_start.sh`. This script will:
+
+-   Launch the Docker container that contains your vulnerable Linux server
+-   Automatically log you in as the project user so you can begin working
+
+To start your environment, type:
+
+```
+./capstone_start.sh
+```
+
+Explanation:
+
+-   The `./` tells Linux to run the script from your current location
+-   `capstone_start.sh` is the file name of the script
+
+After this runs, you'll be using the vulnerable Linux system *inside* the Docker container.
+
+* * * * *
+
+### 4\. Working in the Capstone Environment
+
+You are now "inside" your capstone Linux server.
+
+-   Any work you do (edit files, change settings, run commands) happens here and is part of your capstone project.
+-   Follow your project instructions for this week or module.
+-   You can check your progress, save your work, and return later---all changes stay inside your Docker container environment.
+
+* * * * *
+
+### 5\. Saving Your Work
+
+-   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal (unless your instructor says otherwise).
+-   Always double-check your instructions to make sure you're saving files in the correct locations.
+-   If you're unsure whether your changes are persistent, ask your instructor or TA.
+
+* * * * *
+
+### 6\. Leaving the Capstone Environment
+
+When you are finished working:
+
+-   Type `exit` and press Enter, or press `Ctrl + D`
+-   This will safely log you out of the vulnerable server and take you back to your regular terminal prompt (outside the Docker container)
+-   Now you can close your terminal or computer if needed
+
+* * * * *
+
+### 7\. Returning to the Capstone Project Later
+
+When you're ready to continue your capstone project, repeat the same process
+

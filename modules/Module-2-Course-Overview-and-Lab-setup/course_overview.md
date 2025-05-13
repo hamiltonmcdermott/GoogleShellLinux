@@ -98,6 +98,9 @@ Match each cybersecurity term or acronym in **Column A** with the correct defini
 20. Two-Factor Auth (2FA) .. d  
 
 #### *Remember: These are just a sampling of the terms you'll master as you progress in your cybersecurity studies!*
+
+> **Pro Tip:**  
+> It’s completely normal if many of the terms in this quiz were unfamiliar—that’s part of starting out in the world of cybersecurity! There are thousands of buzzwords, technical phrases, and acronyms in this field, and even seasoned professionals encounter new ones all the time. What matters most isn’t knowing everything by heart, but knowing how to find reliable answers when you run into something new. Now is the perfect time to start building the habit of quickly looking up unfamiliar terms using Google, official documentation, or your favorite AI tool. As you become comfortable researching and learning on the fly, you’ll develop one of the most important skills of a real cyber professional: the ability to keep growing and adapting no matter what comes your way.
 ---
 
 ### How This Course Prepares You for Advanced Security

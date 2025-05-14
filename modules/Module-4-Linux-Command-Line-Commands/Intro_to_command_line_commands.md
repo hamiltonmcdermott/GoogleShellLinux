@@ -560,7 +560,6 @@ After you’ve tried the activity on your own, compare your process to the solut
 Great job! As you practice, these steps will become second nature. Don’t forget to log them in your Class Notes!
 
 
-[⚠️ Suspicious Content] ```
 ## Understanding and Using File Paths
 
 Now that you've practiced creating and navigating files and folders with terminal commands, it's time to learn how the system keeps track of *where* everything lives---using something called a **file path**.

@@ -558,3 +558,313 @@ After you’ve tried the activity on your own, compare your process to the solut
 - `ls` and `clear` help keep your workspace organized and easy to read.
 
 Great job! As you practice, these steps will become second nature. Don’t forget to log them in your Class Notes!
+
+
+[⚠️ Suspicious Content] ```
+## Understanding and Using File Paths
+
+Now that you've practiced creating and navigating files and folders with terminal commands, it's time to learn how the system keeps track of *where* everything lives---using something called a **file path**.
+
+### What is a File Path?
+
+A **file path** is like a roadmap for your computer---it tells you (and your programs) exactly where to find files or directories on your system.
+Think of it as a set of directions: Just as you follow roads to get from city to city, a file path shows the steps from a starting point to a file.
+
+For example, the path:
+```
+
+/home/Sally/Desktop/my_images/cat.jpg
+
+```
+- The file is called **cat.jpg**.
+- It lives in the **my_images** directory.
+- That's inside the **Desktop** directory, which is inside **Sally**, which is inside **home**.
+
+### Why do File Paths Matter?
+
+IT and Security professionals use file paths all the time to describe where to find logs, images, reports, or software.
+Example: If you need a network log, the network team might tell you it's at:
+```
+
+/var/log/logfile1.txt
+
+```
+You know that means the file **logfile1.txt** is in the **log** directory (`/var/log/`), which is inside **var** at the top of the filesystem.
+
+---
+
+## Absolute vs. Relative Paths
+
+There are **two ways** to describe how to get to a file: **absolute** and **relative** paths.
+
+### Absolute Path
+
+- An **absolute path** starts at the very top level (the root, `/`) and spells out every directory along the way to the file.
+- Example:
+  You want to access `/home/Sally/Desktop/Sallysfiles/textfiles/Sallyfile.txt` no matter where you're starting from in the system.
+- **Absolute paths always start with `/`**.
+
+### Relative Path
+
+- A **relative path** is based on where you are *right now* in the directory tree. It doesn't start from the top, but from your "current location."
+- For example, if you're already in `/home/Sally/Desktop`, and want Sallyfile.txt in a subfolder, you can just type:
+```
+
+Sallysfiles/textfiles/Sallyfile.txt
+
+```
+or
+```
+
+./Sallysfiles/textfiles/Sallyfile.txt
+
+```
+Here, the `./` (dotslash) means "start from right here."
+
+---
+
+### Why Use Paths in the Command Line?
+
+Using paths (both absolute and relative) helps you move around quickly and efficiently.
+Instead of running:
+```sh
+cd Desktop
+cd Sallysfiles
+cd textfiles
+```
+
+You can just use:
+
+```
+cd Desktop/Sallysfiles/textfiles
+```
+
+to jump right to where you need to be.
+
+* * * * *
+
+Activity: Practicing Absolute and Relative Paths
+------------------------------------------------
+
+Scenario: You're a security analyst at ACME Corp. Your manager asks you to create additional evidence files in specific folders. You'll need to use both relative and absolute paths.
+
+Here's what to do:
+
+> 1.  Open Google Cloud Shell or your terminal and ensure you are in the `/03-instructor/day1/pathnav_demonstration/` directory.
+> 2.  Run `pwd` to check your current location. You should see:
+>
+>
+>
+>     ```
+>     /03-instructor/day1/pathnav_demonstration/
+>     ```
+>
+>
+>
+>
+> 3.  Navigate into the `security_evidence/Case2/` directory with a relative path:
+>
+>
+>
+>     ```
+>     cd security_evidence/Case2/
+>     ```
+>
+>
+>
+>
+> 4.  Run `pwd` again. You should see:
+>
+>
+>
+>     ```
+>     /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/
+>     ```
+>
+>
+>
+>
+> 5.  Create an empty file called `case2_evidence` with:
+>
+>
+>
+>     ```
+>     touch case2_evidence
+>     ```
+>
+>
+>
+>
+> 6.  List files (`ls`) to check that `case2_evidence` exists.
+> 7.  Now, use an absolute path. Go directly to the `Case1` directory (no matter where you are):
+>
+>
+>
+>     ```
+>     cd /03-instructor/day1/pathnav_demonstration/security_evidence/Case1/
+>     ```
+>
+>
+>
+>
+> 8.  Run `pwd` and confirm your location.
+> 9.  Create an empty file called `Web_logs`:
+>
+>
+>
+>     ```
+>     touch Web_logs
+>     ```
+>
+>
+>
+>
+> 10. `ls` to confirm.
+> 11. Go back to your home folder (top-level). Use:
+>
+>
+>
+>     ```
+>     cd ~
+>     ```
+>
+>
+>
+>     Or, to go backwards out of several folders, use:
+>
+>
+>
+>     ```
+>     cd ../../../../
+>     ```
+>
+>
+>
+>     (Add as many `../` as needed.)
+> 12. Run `pwd` and confirm you're back at `/home/YOURUSERNAME` (or whatever your home path is).
+
+Record each command and the result in your Class Notes!
+
+* * * * *
+
+Copying and Moving Files: `cp` and `mv`
+---------------------------------------
+
+Besides navigating, IT pros often:
+
+-   Copy files (`cp`)
+-   Move files (`mv`)
+
+### The `cp` Command (Copy)
+
+-   Format:**
+
+    ```
+    cp <file> <destination>
+    ```
+
+-   Example:**
+
+    ```
+    cp myfile.txt ../backup/
+    ```
+
+    Copies `myfile.txt` to the `backup` directory one level up.
+
+### The `mv` Command (Move)
+
+-   Format:**
+
+    ```
+    mv <file> <destination>
+    ```
+
+-   Example:**
+
+    ```
+    mv cat.jpg /dirA
+    ```
+
+    Moves `cat.jpg` into `dirA`.
+
+Both commands work with absolute and relative paths.
+
+* * * * *
+
+Activity: Move and Copy Practice
+--------------------------------
+
+Scenario continues: Your manager wants you to move and copy files for your investigation.
+
+Follow these steps:
+
+> 1.  Make sure you're in the `/03-instructor/day1/pathnav_demonstration/` directory (`pwd` to check).
+> 2.  Move `Web_logs` from the `Case1` directory to the `Case2` directory:
+>
+>
+>
+>     ```
+>     mv /03-instructor/day1/pathnav_demonstration/security_evidence/Case1/Web_logs /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/
+>     ```
+>
+>
+>
+>
+> 3.  Copy `Web_logs` from `Case2` back to the main `security_evidence` directory:
+>
+>
+>
+>     ```
+>     cp /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/Web_logs /03-instructor/day1/pathnav_demonstration/security_evidence/
+>     ```
+>
+>
+>
+>
+> 4.  Go into `security_evidence` and list files to confirm:
+>
+>
+>
+>     ```
+>     cd /03-instructor/day1/pathnav_demonstration/security_evidence/
+>     ls
+>     ```
+>
+>
+>
+>     You should see a copy of `Web_logs` here.
+> 5.  Go into `Case1` and list files to confirm that `Web_logs` is gone:
+>
+>
+>
+>     ```
+>     cd Case1
+>     ls
+>     ```
+>
+>
+>
+>
+> 6.  Go into `Case2` and confirm that `Web_logs` is present:
+>
+>
+>
+>     ```
+>     cd ../Case2
+>     ls
+>     ```
+
+* * * * *
+
+Summary of Key Concepts
+-----------------------
+
+-   A file path identifies a unique location in your file system.
+-   Absolute paths start from the top (`/`) and always lead to the same place.
+-   Relative paths start from your current location.
+-   `cp` copies files; `mv` moves them.
+-   You can use either type of path for commands like `cd`, `cp`, and `mv`.
+
+* * * * *
+
+In the next activity, you'll continue preparing evidence as you investigate the suspected rogue employee at Candy Corp. Be sure to update your Class Notes with any new commands and concepts before continuing!

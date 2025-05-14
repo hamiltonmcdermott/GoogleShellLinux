@@ -275,7 +275,9 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 
 ## Succeeding in Cyber Fundamentals 1
 
-Cybersecurity is a hands-on subject that rewards curiosity, persistence, and good habits. Here are practical strategies to help you get the most from this async course—and any online technical course in your future:
+Cybersecurity is a hands-on subject that rewards curiosity, persistence, and good habits. Before you dive into the course material, take a moment to create a dedicated Google Doc called **"Class Notes"** for this class. This will be your personal learning journal—a single place to collect everything valuable you come across in Cyber Fundamentals 1. In your "Class Notes," make it a habit to write down new terms or concepts as you encounter them, paste in links to useful webpages (even if you also bookmark them in your browser), and add screenshots where a visual aid will help you remember or understand a process later. Treat this document as your own organized summary: a resource you can quickly scan when studying for quizzes, working on the capstone project, or preparing for future cyber courses. Your future self will thank you!
+
+- Additionally. Here are practical strategies to help you get the most from this async course—and any online technical course in your future:
 
 1. **Set a Schedule and Stick to It:**  
    Treat your coursework like a real class. Block out dedicated time each week for lessons, labs, and review. Consistency is key—try using a digital planner or calendar reminders.
@@ -284,7 +286,7 @@ Cybersecurity is a hands-on subject that rewards curiosity, persistence, and goo
    Don’t just watch or read—do! Participate in all live or recorded sessions, and complete every assigned exercise, no matter how basic. Each command you practice builds your intuition and confidence for security work.
 
 3. **Take Your Own Notes:**  
-   Don’t rely only on course materials. Jot down your own summaries, “aha” moments, errors you fixed, or questions you want to revisit. Taking notes boosts retention and gives you a personalized reference later.
+   Don’t rely only on course materials. Jot down your own summaries in your google doc, “aha” moments, errors you fixed, or questions you want to revisit. Taking notes boosts retention and gives you a personalized reference later.
 
 4. **Practice Researching and Troubleshooting:**  
    Any time you come across a new term, tool, or error, look it up! Cyber pros constantly use Google, help pages, and AI tools to fill in gaps and solve problems. This is one of the most valuable habits you can build.
@@ -299,7 +301,7 @@ Cybersecurity is a hands-on subject that rewards curiosity, persistence, and goo
    Turn off notifications and find a quiet space during study time. Focused work—even in short bursts—beats distracted multitasking.
 
 8. **Stay Connected and Ask for Help:**  
-   Cybersecurity is a team effort. Don’t hesitate to ask questions in discussion boards or group chats, attend office hours, or form study groups. Helping others and getting help is how everyone levels up.
+   Cybersecurity is a team effort. Don’t hesitate to ask questions in discussion boards or group chats, attend office hours.  Helping others and getting help is how everyone levels up.
 
 9. **Test Yourself Regularly:**  
    Don’t just read—put yourself to the test. Redo old labs, explain concepts aloud, or create your own mini quizzes.

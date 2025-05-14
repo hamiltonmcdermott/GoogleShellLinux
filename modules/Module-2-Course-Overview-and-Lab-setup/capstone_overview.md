@@ -104,7 +104,11 @@ You’ll hear the word “container” a lot in tech. Here’s a quick overview:
 ---
 ## Step-by-Step: Accessing Your Capstone Docker Environment
 
-Each time you want to work on your capstone project, follow these steps exactly.
+Before you can work on your Capstone project, you need to know how to access and start your safe, isolated lab environment. The following steps will walk you through the entire process—setting up your lab, starting your vulnerable Linux server, and getting ready to complete your project tasks. It’s important to learn each step carefully, as you’ll use these commands every time** you want to return to your Capstone environment throughout the course. 
+
+> **Note:**  
+> **The environment setup step (Step #2) is a one-time process—after you complete it now, you will not need to run it again unless told otherwise. From then on, you’ll just follow the steps to enter your Capstone directory and launch your project server whenever you need to work on your Capstone assignments.
+
 
 ---
 

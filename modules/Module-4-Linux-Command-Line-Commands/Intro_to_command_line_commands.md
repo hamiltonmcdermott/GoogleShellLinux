@@ -869,19 +869,25 @@ Summary of Key Concepts
 In the next activity, you'll continue preparing evidence as you investigate the suspected rogue employee at Candy Corp. Be sure to update your Class Notes with any new commands and concepts before continuing!
 
 
-[⚠️ Suspicious Content] ```
 ## Activity: Find your Milky Way
 
 You're still a security analyst at **Candy Corp**, continuing your investigation into employees possibly selling secret recipes to Sugar Corp. Now, your manager suspects a second employee is involved and needs you to prepare evidence directories and organize files for both employees.
 
 ### Your Task
 
-Using only the command line (in **Google Cloud Shell** or your terminal), complete the following steps from inside the `/03-student/day1/take_5` directory:
 
-1\. Create a new folder called `Internal_Investigation_Employee_B`.
-2\. Using **absolute paths**, move the file `email_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B` (there will not be email evidence for the first employee).
-3\. Using **absolute paths**, **copy** the file `log_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B` (log evidence will be needed for both).
-4\. Check both directories to confirm all files are in the correct places.
+Using only the command line (in Google Cloud Shell or your terminal), complete the following steps **from inside the `/03-student/day1/take_5` directory**:
+
+### Steps
+
+1. **Create a new folder** called `Internal_Investigation_Employee_B`.
+2. **Using absolute paths, move the file** `email_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B`  
+   *(There will not be email evidence for the first employee.)*
+3. **Using absolute paths, copy the file** `log_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B`  
+   *(Log evidence will be needed for both employees.)*
+4. **Check both directories to confirm all files are in the correct places.**
+
+---
 
 **Instructions:**
 Work through each step, experimenting with the commands you've learned. After you try the activity, scroll down to check the solution and detailed explanations.

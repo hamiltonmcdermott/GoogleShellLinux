@@ -198,23 +198,23 @@ Let’s walk through each step using Google Cloud Shell:
 
 ---
 
-[⚠️ Suspicious Content] ### 1️⃣ Run Your First Command: Displaying a Message
+### 1️⃣ Run Your First Command: Displaying a Message
 
-Let's get started by running your very first command in the terminal. At the prompt, type the following and press Enter:
+Let's get started by running a basic command in the terminal. This was a command we introduced during the first module.  At the prompt, type the following and press Enter:
 
 ```
-echo "Hello World"
+echo "Cyber is Cool"
 ```
 
 What this does:
 
--   `echo` is a command that prints text or variables to the terminal.
+-   `Cyber is Cool` is a command that prints text or variables to the terminal.
 -   Whatever you put inside the quotes will be displayed by the terminal.
 
 What you should see:
 
 ```
-Hello World
+Cyber is Cool
 ```
 
 * * * * *
@@ -461,3 +461,100 @@ Self-Reflection Activity
     -   What surprised you about using the terminal vs. a GUI
 
 If you have trouble, search for the command or post a question in your help forum. Get ready to put together these skills to begin your investigation into the rogue employee at Candy Corp!
+
+## Activity: Take Five and Practice the Command Line
+
+Now it's your turn to put your new command line skills to work! In this scenario, you are acting as a security analyst at **Candy Corp**, investigating possible data leaks to a competitor called Sugar Corp.
+
+### Task
+
+You need to create and organize evidence files for **email**, **logs**, and **web access**. Even though these files are empty for now, they will help you organize your findings about the suspicious employee.
+
+**Instructions:**  
+Using only the command line, complete these steps *while inside the `/03-student/day1/take_5/` directory* in your Ubuntu environment:
+
+1. Create a folder called `Internal_Investigation_Employee_A`.
+2. Navigate into the `Internal_Investigation_Employee_A` folder.
+3. Print the working directory (using `pwd`) to confirm you’re in the right place.
+4. Inside this folder, create three files:
+    - `email_evidence`
+    - `log_evidence`
+    - `web_evidence`
+5. Realizing that there are no web logs, delete the file `web_evidence`.
+6. List the files to show what's left.
+7. Clear the terminal window.
+
+**Take a few minutes and see if you can do all the tasks above.**  
+Write each command you use in your Class Notes so you can refer back to them later.
+
+---
+
+## Solution & Step-by-Step Explanation
+
+After you’ve tried the activity on your own, compare your process to the solution below:
+
+1. **Create the investigation folder:**
+
+    ```sh
+    mkdir Internal_Investigation_Employee_A
+    ```
+
+2. **Navigate into that folder:**
+
+    ```sh
+    cd Internal_Investigation_Employee_A
+    ```
+
+3. **Check your current location:**
+
+    ```sh
+    pwd
+    ```
+
+    *This should show a path ending in `/03-student/day1/take_5/Internal_Investigation_Employee_A`.*
+
+4. **Create three files:**
+
+    ```sh
+    touch email_evidence log_evidence web_evidence
+    ```
+
+    *You can create multiple empty files at once by listing them with the `touch` command, separated by spaces.*
+
+5. **Remove the file you don’t need:**
+
+    ```sh
+    rm web_evidence
+    ```
+
+    *`rm` deletes (removes) files. Be careful—this cannot be undone easily!*
+
+6. **List remaining files to confirm:**
+
+    ```sh
+    ls
+    ```
+
+    *You should see:*
+
+    ```
+    email_evidence  log_evidence
+    ```
+
+7. **Clear your terminal window:**
+
+    ```sh
+    clear
+    ```
+
+---
+
+### Why These Steps?
+
+- You used `mkdir` to organize your investigation, just like a professional would.
+- `cd` and `pwd` helped you make sure you were in the correct place before acting.
+- `touch` allowed you to prepare evidence files for later use—an essential part of any forensic investigation.
+- `rm` shows how to clean up or correct mistakes—very useful when dealing with real-world data.
+- `ls` and `clear` help keep your workspace organized and easy to read.
+
+Great job! As you practice, these steps will become second nature. Don’t forget to log them in your Class Notes!

@@ -867,3 +867,97 @@ Summary of Key Concepts
 * * * * *
 
 In the next activity, you'll continue preparing evidence as you investigate the suspected rogue employee at Candy Corp. Be sure to update your Class Notes with any new commands and concepts before continuing!
+
+
+[⚠️ Suspicious Content] ```
+## Activity: Find your Milky Way
+
+You're still a security analyst at **Candy Corp**, continuing your investigation into employees possibly selling secret recipes to Sugar Corp. Now, your manager suspects a second employee is involved and needs you to prepare evidence directories and organize files for both employees.
+
+### Your Task
+
+Using only the command line (in **Google Cloud Shell** or your terminal), complete the following steps from inside the `/03-student/day1/take_5` directory:
+
+1\. Create a new folder called `Internal_Investigation_Employee_B`.
+2\. Using **absolute paths**, move the file `email_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B` (there will not be email evidence for the first employee).
+3\. Using **absolute paths**, **copy** the file `log_evidence` from `Internal_Investigation_Employee_A` to `Internal_Investigation_Employee_B` (log evidence will be needed for both).
+4\. Check both directories to confirm all files are in the correct places.
+
+**Instructions:**
+Work through each step, experimenting with the commands you've learned. After you try the activity, scroll down to check the solution and detailed explanations.
+
+---
+
+## ✍️ Take a few minutes to complete the activity now!
+
+- Write down each command you run in your **Class Notes** document.
+- Use `ls` to verify the contents of each directory after every step.
+- If you make a mistake, try to troubleshoot using `history` or ask for help.
+
+---
+
+## Solution and Walk-through
+
+Here's how to complete each part of the activity with the correct commands and explanations:
+
+---
+
+**1. Create the new folder for Employee B:**
+
+From the `/03-student/day1/take_5` directory, run:
+
+```sh
+mkdir Internal_Investigation_Employee_B
+```
+
+-   `mkdir` creates a new directory with the specified name.
+
+* * * * *
+
+2\. Move `email_evidence` from Employee A to Employee B (using absolute paths):
+
+```
+mv /03-student/day1/take_5/Internal_Investigation_Employee_A/email_evidence /03-student/day1/take_5/Internal_Investigation_Employee_B/
+```
+
+-   `mv` stands for "move."
+-   The first part is the absolute path of the file; the second part is the absolute path of the destination directory.
+
+* * * * *
+
+3\. Copy `log_evidence` from Employee A to Employee B (using absolute paths):
+
+```
+cp /03-student/day1/take_5/Internal_Investigation_Employee_A/log_evidence /03-student/day1/take_5/Internal_Investigation_Employee_B/
+```
+
+-   `cp` stands for "copy."
+-   Again, both source and target paths are absolute paths.
+
+* * * * *
+
+4\. Check the contents of both directories to confirm everything is correct:
+
+Display the files in both Employee A's and Employee B's folders:
+
+```
+ls /03-student/day1/take_5/Internal_Investigation_Employee_A
+ls /03-student/day1/take_5/Internal_Investigation_Employee_B
+```
+
+What you should see:
+
+-   In `Internal_Investigation_Employee_A`, only the file `log_evidence` remains.
+-   In `Internal_Investigation_Employee_B`, both `email_evidence` and `log_evidence` are present.
+
+* * * * *
+
+### Why These Steps?
+
+-   You're using `absolute paths` to make sure your commands work no matter where you are in the system.
+-   `mv` moves files (removing from source), `cp` copies files (leaving the original in place).
+-   By organizing the files carefully, you're practicing professional forensic techniques for tracking evidence!
+
+* * * * *
+
+🚩 If you get different results, reread your steps or review the command syntax. This is a perfect time to check your notes and practice troubleshooting!

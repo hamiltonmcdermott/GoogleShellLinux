@@ -455,10 +455,9 @@ For each program, write down:
 
 ---
 
-## Step 5: **Share Your Experience**
+## Step 5: **Reflect on Your Experience**
 
-- Be prepared to show your results or explain your process in our next lesson.
-- What did you find tricky? What did you enjoy? Share any cool discoveries!
+- What did you find tricky? What did you enjoy? 
 
 ---
 
@@ -466,7 +465,6 @@ For each program, write down:
 
 - Use a search engine:
   - `how to install <program name> on ubuntu`
-- Try `man <program>` for help after installing.
 - If you get stuck, write down your error—you may be able to solve it with a quick search!
 
 ---

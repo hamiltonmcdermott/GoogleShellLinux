@@ -102,18 +102,34 @@ You’ll hear the word “container” a lot in tech. Here’s a quick overview:
 > You don’t need to understand every detail of Docker! Just know it provides a secure, consistent lab where you can practice your skills hands-on.
 
 ---
-
 ## Step-by-Step: Accessing Your Capstone Docker Environment
 
 Each time you want to work on your capstone project, follow these steps exactly.
 
-### 1. **Open Your Terminal**
+---
+
+### 1\. **Open Your Terminal**
 
 You’ll be working from the command line—just like a real security pro. This might be in Google Cloud Shell, in a virtual machine, or another lab terminal.
 
 ---
 
-### 2. **Navigate to the Capstone Directory**
+### 2\. **Environment Setup**
+
+Before you can use your capstone environment, you’ll need to configure your lab for this course.  
+This setup step prepares everything behind the scenes so your capstone project will run smoothly.
+
+Run the following command to set up your environment:  
+*(Command placeholder—will be provided by your instructor when ready)*
+
+```sh
+# Placeholder: Replace with the actual wget command when available
+wget <URL-to-setup-script> && bash <script-name>.sh
+```
+
+
+
+### 3\. **Navigate to the Capstone Directory**
 
 Your capstone project folder is called `capstone`. First, we need to move into that directory:
 
@@ -130,7 +146,7 @@ Now, you're inside the capstone folder which contains all the files and scripts 
 
 * * * * *
 
-### 3\. Start Your Capstone Project Environment
+### 4\. Start Your Capstone Project Environment
 
 Inside the capstone directory is a script (automated program) called `capstone_start.sh`. This script will:
 
@@ -152,7 +168,7 @@ After this runs, you'll be using the vulnerable Linux system *inside* the Docker
 
 * * * * *
 
-### 4\. Working in the Capstone Environment
+### 5\. Working in the Capstone Environment
 
 You are now "inside" your capstone Linux server.
 
@@ -162,7 +178,7 @@ You are now "inside" your capstone Linux server.
 
 * * * * *
 
-### 5\. Saving Your Work
+### 6\. Saving Your Work
 
 -   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal (unless your instructor says otherwise).
 -   Always double-check your instructions to make sure you're saving files in the correct locations.

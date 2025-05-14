@@ -213,16 +213,16 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 
 ---
 
-### **Module 0: Orientation & Course Foundations**
+### **Module 1: Orientation, Course Structure, Lab setup and Capstone Introduction**
 - **Welcome and expectations:** Meet your instructor, classmates, and get familiar with course resources.
 - **Course structure and navigation:** Learn how assignments, labs, quizzes, and assessments are organized.
 - **Tech setup:** Get access to your virtual machine or cloud lab environment. Troubleshoot any issues.
-- **Introduction to cyber platforms:** Explore tools we’ll use, such as the LMS, virtual labs, and discussion boards.
 - **Learning success tips:** How to organize time, ask for help, and succeed in an async/online or blended format.
+- **Capstone Introduction:** Introduction to the Linux Hardening Capstone Project
 
 ---
 
-### **Modules 1-2: Introduction to Cybersecurity Careers & Communication**
+### **Modules 2: Introduction to Cybersecurity Careers & Communication**
 - **What is cybersecurity?** History, current trends, and why this field is essential.
 - **Major areas and job roles:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
 - **Career awareness:** Certifications, job growth, real-world impact of cyber roles.

@@ -193,6 +193,8 @@ The `find` command lets you search for files or directories anywhere in your cur
 
 ### Basic `find` Syntax and Examples
 
+Note that this section will just introduce you to the syntax, we will be running the commands in the next section.
+
 #### 1. **Find All Files**
 ```sh
 find -type f

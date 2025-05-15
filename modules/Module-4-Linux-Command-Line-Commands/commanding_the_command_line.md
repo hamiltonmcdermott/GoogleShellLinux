@@ -734,3 +734,247 @@ Summary
 -   Use `grep -E "word1|word2" *` (or with `-r`) to search for multiple patterns.
 
 Congrats---now you know exactly which secret recipes Sugar Corp can, and can't, reproduce!
+
+## Combining Commands with Pipes: Scripting Like a Pro
+
+You've now learned a set of powerful command-line tools used by IT and security professionals, including:
+
+- `find`: searches for files and directories by name.
+- `grep`: searches inside files for specific data points.
+- `wc`: counts lines or words in files.
+
+But in real-world cybersecurity, professionals rarely use these commands in isolation—they combine them to automate and streamline complex tasks.
+
+---
+
+### Why Combine Commands?
+
+Suppose you’re asked to find out:
+
+- If a specific user appears in a log file.
+- **How many times** this user appears.
+
+You could:
+1. `grep` the log file to find every line mentioning the user, redirect that to a file, then
+2. Use `wc -l` to count the lines.
+
+But you don’t need to do this in two steps! Instead, you can **combine commands using pipes**.
+
+---
+
+### What Are Pipes and How Do They Work?
+
+A **pipe** (`|`) lets you take the output (results) from one command and pass it directly into another command.
+
+- Pipes are *unidirectional*—data always flows left to right.
+- You can use multiple pipes to string together as many commands as you want.
+
+**Syntax example:**
+command1 | command2 | command3
+
+- Output of `command1` becomes input of `command2`, and so on.
+
+---
+
+### Guided Pipe Example
+
+**Scenario:**  
+You're investigating Sally Stealer at ACME Corp. All large transfers over $1,000,000 are stored in `largetransfers.txt`.  
+You need to count **how many such transfers** Sally has made.
+
+#### Step-by-step:
+
+1. **Navigate to the activity directory:**
+    ```sh
+    cd /03-instructor/day2/pipes_demonstration
+    ```
+
+2. **See Sally’s large transfers using grep:**
+    ```sh
+    grep -i SallyStealer largetransfers.txt
+    ```
+    - Finds all (case-insensitive) transfers for Sally.
+    - Output: the lines mentioning Sally Stealer and her million-dollar transfers.
+
+3. **Count how many large transfers Sally made using a pipe:**
+    ```sh
+    grep -i SallyStealer largetransfers.txt | wc -l
+    ```
+    - `|` sends the list of matching lines to `wc -l`, which counts them.
+    - Output: Just the total number (e.g., `9`).
+
+**What’s Happening?**
+- `grep -i SallyStealer largetransfers.txt`: Outputs every matching line.
+- `|`: Sends that list directly to `wc -l`.
+- `wc -l`: Counts how many lines are in the input it’s given—and gives you the answer directly!
+
+---
+
+### Key Pipe Concepts
+
+- A **pipe** links commands, with output flowing left to right: `|`
+- **Multiple pipes** can be strung together to build power chains.
+- Pipes allow you to automate, streamline, and save tons of time.
+
+---
+
+Feel free to experiment:
+- Try chaining `grep`, `find`, and `wc` together, or even more than two commands in a row!
+- Add your discoveries, working pipe commands, and any output to your notes.
+
+---
+
+You're now ready for the grand finale—using all your new command-line superpowers to help Candy Corp assemble irrefutable evidence for the authorities!
+
+# Activity: Gather Evidence with Command-Line Automation
+
+Your investigation at Candy Corp is reaching its conclusion! The company is ready to send evidence to the authorities to prove that Sugar Corp is guilty of cyber crime. Your task is to collect several pieces of digital evidence—using only the command line—that clearly demonstrate Sugar’s wrongdoing.
+
+---
+
+## Instructions
+
+Complete the following steps using only the command line, in the `/03-student/day2/Gathering_Evidence` directory of your Ubuntu VM:
+
+1. **Create a directory** called `Sugar_evidence` inside the `Gathering_Evidence` folder.
+
+2. **Email Evidence:**
+    - The `email` directory contains an archive of employee emails.
+    - Create a new file called `sugar_email_evidence` that contains:
+        - A list of **all emails referencing "Sugar"** (case-insensitive).
+        - The **number of emails** referencing Sugar.
+    - *Hint:* Use `grep`, pipes, and redirection. `>>` can append data to a file.
+
+3. **Web Log Evidence:**
+    - The `web_logs` directory contains access logs for PeanutButtery.net.
+    - The IP address of Sugar Corp is `13.16.23.234`.
+    - Create a new file called `sugar_web_evidence` that contains:
+        - All log entries containing Sugar’s IP.
+        - The **number of times** Sugar’s IP was found.
+    - *Hint:* Use `grep`, pipes, and redirection; work in the appropriate folder if there are multiple log files.
+
+4. **Move your two evidence files** (`sugar_email_evidence` and `sugar_web_evidence`) into the `Sugar_evidence` directory.
+
+5. **Combine the two evidence files** into a single file called `Sugar_evidence_for_authorities`.
+    - *Hint:* Use the `cat` command.
+
+---
+
+## Guidance
+
+- Use `cd`, `ls`, `grep -i`, `wc -l`, `>`, `>>`, and `cat` to accomplish the tasks.
+- Remember, you can use `grep -i "Sugar" *` to search for "Sugar" in all files, regardless of case.
+- Redirect output to a new file with `>` or append with `>>`.
+- To combine files, use `cat file1 file2 > newfile`.
+
+---
+
+## Record in Your Notes
+
+- Each command you used, and a summary of which files/lines were included.
+- If you had to troubleshoot or adjust your commands, write down how and why.
+
+---
+
+Good luck! Once finished, you'll have pulled together the evidence Candy Corp needs to help win their cyber crime case.
+
+# Solution Guide: Gather Evidence
+
+## Introduction
+
+In this walkthrough, you'll see one way to gather and package digital evidence using only command-line tools. By stringing together search, count, file management, and redirection commands, you can build a clear, professional evidence file—exactly how real cybersecurity professionals prepare information for law enforcement or management review.
+
+---
+
+## Step-by-Step Solution
+
+1. **Navigate to the activity folder:**
+
+    ```sh
+    cd /03-student/day2/Gathering_Evidence/
+    ```
+
+2. **Create the evidence directory for Sugar Corp:**
+
+    ```sh
+    mkdir Sugar_evidence
+    ```
+
+3. **Gather and package email evidence:**
+
+    - Move into the email directory:
+        ```sh
+        cd email
+        ```
+    - List all emails referencing "Sugar" (case-insensitive) and save to a file:
+        ```sh
+        grep -il sugar * > sugar_email_evidence
+        ```
+    - Append the number of emails found to the same file:
+        ```sh
+        grep -il sugar * | wc -l >> sugar_email_evidence
+        ```
+
+4. **Gather and package web log evidence:**
+
+    - Go up one directory:
+        ```sh
+        cd ..
+        ```
+    - Move into the web logs directory:
+        ```sh
+        cd web_logs
+        ```
+    - List log files containing Sugar's IP address and save to a file:
+        ```sh
+        grep -il 13.16.23.234 * > sugar_web_evidence
+        ```
+    - Append the count of records with Sugar's IP address:
+        ```sh
+        grep -i 13.16.23.234 * | wc -l >> sugar_web_evidence
+        ```
+
+5. **Move evidence files to the Sugar_evidence directory:**
+
+    - Go back to the main activity folder:
+        ```sh
+        cd ../../
+        ```
+    - Move both evidence files into `Sugar_evidence`:
+        ```sh
+        mv ./Gathering_Evidence/email/sugar_email_evidence ./Gathering_Evidence/Sugar_evidence/
+        mv ./Gathering_Evidence/web_logs/sugar_web_evidence ./Gathering_Evidence/Sugar_evidence/
+        ```
+
+6. **Combine evidence into a single file:**
+
+    - Navigate into the `Sugar_evidence` directory:
+        ```sh
+        cd Gathering_Evidence/Sugar_evidence/
+        ```
+    - Concatenate the two evidence files into `Sugar_evidence_for_authorities`:
+        ```sh
+        cat sugar_email_evidence sugar_web_evidence > Sugar_evidence_for_authorities
+        ```
+
+7. **Confirm results for the authorities:**
+
+    ```sh
+    cat Sugar_evidence_for_authorities
+    ```
+    - Example output might look like:
+    ```
+    email5
+    email7
+    email8
+    3
+    0518weblog
+    22
+    ```
+    - (Make sure the numbers and file names fit your dataset.)
+
+---
+
+## Conclusion
+
+You’ve successfully created and combined forensic evidence files using the command line—an essential skill for preparing digital evidence in real-world IT and cybersecurity. Your results can now be handed off to the authorities for further legal action, and in the next lesson, you’ll learn how to edit and further organize your case files for clarity and professionalism.

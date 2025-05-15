@@ -573,3 +573,193 @@ Your steps:
 You're now ready for the final challenge of this lesson: use all your terminal and file management skills to help Candy Corp identify the insider leaking secret recipes to the competition!
 
 As always, add any new commands, observations, and screenshots to your Class Notes and reach out on the help forum if you hit a snag.
+
+
+# Activity: Internal Investigation---Find the Kit Kat Burglar
+
+You're still in your role as security analyst at Candy Corp, racing the clock to stop secret recipes from leaking to Sugar Corp. Your manager has retrieved more files from Henry and Ruth's computers and needs you to build a combined evidence file for law enforcement.
+
+---
+
+## Instructions
+
+1. **Navigate to the activity folder:**
+   - Go to the `find_kit_cat_burglar` directory for this activity.
+
+2. **Explore and find evidence:**
+   - Inside `find_kit_cat_burglar`, you'll see subdirectories for Ruth and Henry.
+   - Thoroughly search both directories.
+   - **Preview files** to determine which ones are "evidence" (contain readable, relevant, or suspicious data).
+
+3. **Prepare the evidence collection:**
+   - Inside `find_kit_cat_burglar`, create a new directory called `Evidence_for_authorities`.
+   - **Copy** all evidence files into `Evidence_for_authorities`.
+   - **Concatenate** (combine) all the copied evidence files into a single file named `Candy-evidence.txt` in the same directory.
+
+---
+
+## Bonus Challenge
+
+- Four of Ruth's `.TXT` files are actually **secret images** (not text).
+  - **Hints:**
+    - Preview the files; if they look like gibberish in preview but you suspect they might be images, double check their file type.
+    - Use the `file` command (`file filename.txt`) to determine the real file type.
+    - If it's an image (e.g., JPEG, PNG), use the `mv` command to rename it with the correct image extension (e.g., `.jpg` or `.png`).
+    - (Optional) Try opening the images using `gimp <filename>` if GIMP is installed, and make a note of what's in the picture.
+
+---
+
+### Tips & Suggestions
+
+- Use `ls`, `cd`, and preview commands (`head`, `less`, `cat`) to investigate each file.
+- Use `cp` to copy evidence files.
+- Use `cat` with redirection (`>`) to combine files.
+- Use `file` to check file types.
+
+---
+
+## Document Your Work
+
+- Write down each command you use and your results in your Class Notes Google Doc.
+- Note any files you were unsure about and what you did to confirm their type.
+- (Optional) Take or insert screenshots for major steps.
+
+---
+
+Ready? Go stop that recipe leak!
+```
+
+* * * * *
+
+Solution Guide: Internal Investigation---Find the Kit Kat Burglar
+---------------------------------------------------------------
+
+```
+# Solution Guide: Internal Investigation---Find the Kit Kat Burglar
+
+Here's a step-by-step solution for the activity:
+
+## 1. Navigate to the Activity Directory
+
+```sh
+cd find_kit_cat_burglar
+ls
+```
+
+-   Should see subdirectories for `ruth` and `henry`.
+
+* * * * *
+
+2\. Explore and Preview Files
+-----------------------------
+
+### Henry's Directory
+
+```
+cd henry
+ls
+```
+
+-   Use `head`, `less`, or `cat` on each file to preview.
+-   Note which files are readable evidence (e.g., `henry_log1.txt`, `henry_email.txt`, etc.).
+-   Return to main directory:
+
+    ```
+    cd ..
+    ```
+
+### Ruth's Directory
+
+```
+cd ruth
+ls
+```
+
+-   Use `head`/`less`/`cat` to preview .TXT files.
+-   For gibberish files, try `file filename.txt`:
+
+    ```
+    file suspect1.txt
+    ```
+
+-   If output says JPEG, PNG, or similar, these are actually images.
+-   Rename image files:
+
+    ```
+    mv suspect1.txt suspect1.jpg   # or .png depending on type
+    ```
+
+-   (Optional) View images with:
+
+    ```
+    gimp suspect1.jpg
+    ```
+
+-   Return to main directory:
+
+    ```
+    cd ..
+    ```
+
+* * * * *
+
+3\. Create the Evidence Directory
+---------------------------------
+
+```
+mkdir Evidence_for_authorities
+```
+
+* * * * *
+
+4\. Copy Evidence Files
+-----------------------
+
+Copy only evidence files from both `ruth` and `henry` directories:
+
+```
+cp henry/henry_log1.txt henry/henry_email.txt Evidence_for_authorities/
+cp ruth/ruth_log1.txt ruth/ruth_note.txt Evidence_for_authorities/
+```
+
+-   (Use correct file names based on your findings.)
+
+* * * * *
+
+5\. Concatenate Evidence into One File
+--------------------------------------
+
+Inside `Evidence_for_authorities`:
+
+```
+cd Evidence_for_authorities
+cat * > Candy-evidence.txt
+```
+
+-   This command merges all files in the folder into one text file called `Candy-evidence.txt`.
+
+* * * * *
+
+6\. Bonus Solution (Images)
+---------------------------
+
+-   In Ruth's directory, after identifying files as images (`file` command), rename as appropriate (`.jpg`, `.png`).
+-   Optionally, open in GIMP and describe the content in your notes.
+
+* * * * *
+
+Final Check
+-----------
+
+List the contents:
+
+```
+ls Evidence_for_authorities
+head Candy-evidence.txt
+```
+
+-   Make sure all evidence (and only evidence) is present, and the combined file has the expected data.
+
+* * * * *
+
+Great job! You've successfully gathered and organized the evidence to stop the Kit Kat burglar!

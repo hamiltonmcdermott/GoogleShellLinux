@@ -78,7 +78,7 @@ Complete all steps **using only the command line**, working in the `/03-student/
 ---
 
 Great work! When you finish, review your process and check your results with the solution file or your instructor's guidance. You're now ready to explore the powerful universe of search and chainable commands!
-```
+
 
 # Solution Guide: Warm-Up Activity
 

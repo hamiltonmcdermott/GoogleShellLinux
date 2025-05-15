@@ -438,4 +438,138 @@ Summary
 -   Use `tail` to find dates, and `mv` to rename files accordingly.
 -   After these steps, you should only have files with readable content, renamed with their respective dates.
 
+
 Well done!
+
+
+## Combining Files with `cat` and Redirection
+
+As a security or IT professional, you'll often need to combine files---for example, merging several days' worth of log files into a single report for easier analysis.
+
+In this lesson, you'll learn to use the `cat` command to concatenate (link together) multiple files, and how to use **redirection** to save the results into a new file.
+
+---
+
+### Why Combine Files?
+
+- Combining files allows for **more efficient analysis**: Instead of opening and searching through several log files individually, you (or your forensic team) can search through one big file.
+- This is particularly helpful with logs, text-based evidence, or any bulk data.
+
+---
+
+### Introducing the `cat` Command
+
+- **`cat`** stands for "concatenate."
+- At its simplest, it combines the contents of any files you list, and displays the result in your terminal.
+- **Example:**
+  ```sh
+  cat 1.txt 2.txt
+```
+
+This command displays the contents of both `1.txt` and `2.txt` one after another, but does not save the output as a new file.
+
+* * * * *
+
+### Saving the Combined Data: Redirection
+
+#### Data Streams: stdin and stdout
+
+-   stdin is "standard input"---the data you're feeding into a command (e.g., file contents, keyboard input).
+-   stdout is "standard output"---the result the command produces (usually shown in your terminal).
+
+##### Redirection Operators
+
+-   `>` redirects stdout to a new file (overwrites existing file if it exists).
+-   `>>` redirects stdout to append to the *end* of an existing file (or create it if it doesn't exist).
+
+#### Examples
+
+-   Combine and overwrite (or create) a file:
+
+    ```
+    cat 1.txt 2.txt > combined.txt
+    ```
+
+-   Combine and append to a file:
+
+    ```
+    cat 3.txt 4.txt >> combined.txt
+    ```
+
+* * * * *
+
+Guided Async Activity: Combining Log Files
+------------------------------------------
+
+Scenario: You're a security analyst at ACME Corp. Your manager gives you four log files from a suspected rogue employee. Your challenge: Combine the logs into one single file called `rogue_employee_log_evidence` for further analysis.
+
+Your steps:
+
+1.  Navigate to the directory containing the log files:
+
+    ```
+    cd /03-instructor/day1/cat_demonstration/Logfile_evidence
+    ```
+
+2.  Confirm the directory contains the log files:
+
+    ```
+    ls
+    ```
+
+    You should see: `LogFile1`, `LogFile2`, `LogFile3`, `LogFile4`.
+
+3.  Preview an example log file:
+
+    ```
+    more LogFile1
+    ```
+
+    This will show you a paginated view; use space bar to page down and `q` to quit.
+
+4.  Combine the files and display to screen only (does not save):
+
+    ```
+    cat LogFile1 LogFile2 LogFile3 LogFile4
+    ```
+
+    You'll see all file contents printed one after another.
+
+5.  Combine the files and save the result to a file:
+
+    ```
+    cat LogFile1 LogFile2 LogFile3 LogFile4 > rogue_employee_log_evidence
+    ```
+
+    This writes all log contents into `rogue_employee_log_evidence`.
+
+6.  Confirm the new file was created:
+
+    ```
+    ls
+    ```
+
+    You should see `rogue_employee_log_evidence` in the list.
+
+7.  Preview the full, combined log file:
+
+    ```
+    more rogue_employee_log_evidence
+    ```
+
+    Use space bar to scroll; confirm that the data from all four files is present.
+
+* * * * *
+
+### Key Takeaways
+
+-   `cat` concatenates and combines files.
+-   `>` redirects combined output to a new file (overwrites if file exists).
+-   `>>` appends combined output to an existing file (creates if file doesn't exist).
+-   Combining log files is a common real-world task in IT/security investigations.
+
+* * * * *
+
+You're now ready for the final challenge of this lesson: use all your terminal and file management skills to help Candy Corp identify the insider leaking secret recipes to the competition!
+
+As always, add any new commands, observations, and screenshots to your Class Notes and reach out on the help forum if you hit a snag.

@@ -248,7 +248,7 @@ Using only the command line, complete the following steps **from inside the `/03
 - If the file looks like gibberish or isn't readable, remove it using:
   ```sh
   rm <filename>
-```
+
 
 -   If you need to rename a file, use:
 

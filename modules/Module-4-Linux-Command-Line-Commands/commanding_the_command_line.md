@@ -378,24 +378,16 @@ Complete the following steps using only the command line, working in the `/03-st
      ```
 
 2. **Find all directories that include the word "secret" in their names.**
-   - Use:
-     ```sh
-     find . -type d -iname '*secret*'
-     ```
+
+
 
 3. **Find all files that include the word "recipe" in their filenames.**
-   - Use:
-     ```sh
-     find . -type f -iname '*recipe*'
-     ```
+
 
 4. **Bonus:**  
    - **Narrow your search:** Find all files that have BOTH "recipe" and "peanut" in their filename (case-insensitive).
      - *Hint:* Research how to use the AND functionality with the `find` command, or how to chain multiple `-name` or `-iname` conditions.
-   - Example command:
-     ```sh
-     find . -type f -iname '*recipe*' -a -iname '*peanut*'
-     ```
+
 
 ---
 
@@ -493,117 +485,6 @@ Tips:
 
 * * * * *
 
-Congratulations! You've now efficiently searched a nested file system and located even the most well-hidden recipes---just like a real-life security investigator.
-
----
-
-# Activity: find Your Way
-
-It's time to put your new skills to use! As a security analyst at Candy Corp, you've just learned that Henry hid a secret candy recipe somewhere in the PeanutButtery.net file system, and Sugar Corp was after it. Your manager needs you to search the server to find traces of secret recipes.
-
----
-
-## Instructions
-
-Using only the command line, complete the following steps **from within `/03-student/day2/finding_your_way/`**:
-
-1. **Navigate into the `PeanutButtery.net` directory.**
-
-2. **Find all directories that have the word "secret" in their directory name.**
-
-3. **Find all files that have the word "recipe" in their file name.**
-
-4. **Bonus:**
-    - Narrow your search to files that have *both* "recipe" and "peanut" in their file name (case-insensitive).
-    - *Hint:* Look up how to do an AND search with `find`---you may need to combine conditions.
-
----
-
-### Tips
-
-- Use `find . -type d -iname '*secret*'` for directories containing "secret".
-- Use `find . -type f -iname '*recipe*'` for files containing "recipe".
-- For the bonus, try reading the `man find` page, or search online for "find with multiple -iname".
-
----
-
-### As You Work
-
-- Take note of every command you run and what output you get in your Class Notes.
-- If you run into errors, write them down---solving them is part of the learning process.
-
----
-
-After you finish, scroll down to see the solution for each part.
-
----
-
----
-
-# Solution: find Your Way
-
-## 1. Go into the PeanutButtery.net directory
-
-```sh
-cd /03-student/day2/finding_your_way/PeanutButtery.net
-```
-
-* * * * *
-
-2\. Find all "secret" directories
----------------------------------
-
-```
-find . -type d -iname '*secret*'
-```
-
-*This lists all directories with "secret" (case-insensitive) anywhere in the name.*
-
-Sample Output:
-
-```
-./top_secret
-./archive/secret_labs
-./data/SECRETFILES
-```
-
-* * * * *
-
-3\. Find all "recipe" files
----------------------------
-
-```
-find . -type f -iname '*recipe*'
-```
-
-Sample Output:
-
-```
-./public/classic_recipe.txt
-./docs/secret_recipe.pdf
-./archive/secret_labs/peanut_recipe.doc
-```
-
-* * * * *
-
-4\. Bonus: Find files with both "recipe" and "peanut" in the name
------------------------------------------------------------------
-
-```
-find . -type f -iname '*recipe*' -a -iname '*peanut*'
-```
-
-*This finds files with "recipe" AND "peanut" in the name.*
-
-Sample Output:
-
-```
-./archive/secret_labs/peanut_recipe.doc
-./public/classic_peanutbutter_recipe.txt
-```
-
-* * * * *
-
 Congrats! You've found Henry's secret stash of recipes and mastered complex command-line searches---the kind of skill a real-world cyber analyst uses every day.
 
 ---
@@ -646,7 +527,9 @@ grep data_point File_to_search_inside
 
 ---
 
-### Practice Examples
+### Syntax Examples
+
+Note: This section is just to preview the syntax, no need to run the commands until the next lesson
 
 #### 1. **Search within a file**
 
@@ -688,7 +571,7 @@ Tip: You can combine options under a single hyphen, like `-il`.
 
 * * * * *
 
-Async Practice Scenario: Using `grep` for Security Investigations
+Practice Scenario: Using `grep` for Security Investigations
 -----------------------------------------------------------------
 
 Imagine you're again working for ACME Corp. Your manager is investigating illegal money transfers made on May 17. Suspect: Sally Stealer.

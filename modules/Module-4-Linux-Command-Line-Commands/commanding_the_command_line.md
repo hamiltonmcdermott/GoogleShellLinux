@@ -176,3 +176,184 @@ You should see all October 13 records in the combined file.
 * * * * *
 
 Great job! You've shown key skills in searching, filtering, and organizing evidence with real-world command-line tools.
+
+
+## The `find` Command: Search Like a Pro
+
+Up until now, you've been navigating directories step-by-step to look for files. As file systems get larger, this approach quickly becomes slow and frustrating---there might be hundreds of directories or files, and you won't always know their exact location. Fortunately, the command line provides a tool made just for this: **the `find` command**.
+
+---
+
+### What Is the `find` Command?
+
+The `find` command lets you search for files or directories anywhere in your current directory (and all its subdirectories) with a single command.
+**Note:** `find` only looks at file and directory names---not their contents.
+
+---
+
+### Basic `find` Syntax and Examples
+
+#### 1. **Find All Files**
+```sh
+find -type f
+```
+
+-   `find`: the command
+-   `-type`: the option specifying type
+-   `f`: parameter saying "look for files"
+
+* * * * *
+
+#### 2\. Find a Specific File by Name
+
+```
+find -type f -name log.txt
+```
+
+-   Adds the `-name` option to look for an exact (case-sensitive) match to `log.txt`.
+
+* * * * *
+
+#### 3\. Case-Insensitive Search
+
+```
+find -type f -iname log.txt
+```
+
+-   Use `-iname` to ignore case, matching `log.txt`, `LOG.TXT`, etc.
+
+* * * * *
+
+#### 4\. Wildcard Search (All .txt Files)
+
+```
+find -type f -iname '*.txt'
+```
+
+-   The `*` is a wildcard: matches any text.
+-   This finds any file ending in `.txt` or `.TXT` in or below your current directory.
+-   Tip: Always use single quotes `'` around the pattern when using wildcards to ensure Bash doesn't interpret them too soon.
+
+* * * * *
+
+#### 5\. More About Wildcards
+
+-   You can use wildcards *after* or *before* text:
+    -   `*.txt` matches all files ending in `.txt`.
+    -   `0517*` matches all files starting with `0517`.
+
+* * * * *
+
+#### 6\. Find in Another Directory
+
+```
+sudo find /root/desktop -type f -iname log.txt
+```
+
+-   Add the directory to the command:
+    -   Here, `/root/desktop` is searched (not just your current folder).
+    -   `sudo` might be necessary if you don't have permission.
+
+* * * * *
+
+### Finding Directories
+
+#### 1\. Find All Directories
+
+```
+find -type d
+```
+
+-   The `d` parameter for `-type` means "look for directories".
+
+#### 2\. Find a Directory by Name
+
+```
+find -type d -name logs
+```
+
+-   Finds any exact (case-sensitive) match for a directory called "logs".
+
+#### 3\. Case-Insensitive Search for Directories
+
+```
+find -type d -iname logs
+```
+
+-   Will match "logs" or "LOGS".
+
+#### 4\. Wildcard Example for Directories
+
+```
+find -type d -iname '*1013'
+```
+
+-   Finds all directories that end with "1013", such as:
+    -   `apache1013`
+    -   `textdata1013`
+
+* * * * *
+
+#### 5\. Find in a Different Directory
+
+```
+sudo find /root/desktop -type d -iname logs
+```
+
+-   This command looks for directories called "logs" anywhere under `/root/desktop`.
+
+* * * * *
+
+### Practice: Find Command Demonstration
+
+Imagine you're a security analyst at ACME Corp. Your manager instructs you to quickly find all Apache web server logs for October 13th.
+
+Your task:
+
+1.  Navigate into the demonstration directory:
+
+    ```
+    cd /03-instructor/day2/find_demonstration/
+    ```
+
+2.  Find the "apache" directory (case-insensitive):
+
+    ```
+    find -type d -iname apache
+    ```
+
+    -   Output should look like:
+
+        ```
+        ./apache
+        ```
+
+3.  Find log files containing '1013' in their name (case-insensitive, anywhere in the name):
+
+    ```
+    find -type f -iname '*1013*'
+    ```
+
+    -   Output may be:
+
+        ```
+        ./apache/1013_backuplogs
+        ./apache/apache_1013
+        ```
+
+* * * * *
+
+### Key Concepts Recap
+
+-   `find`: Command to search for files/directories
+-   `-type f`: Look for files
+-   `-type d`: Look for directories
+-   `-name`: Case-sensitive name search
+-   `-iname`: Case-insensitive name search
+-   Wildcards (`*`): Match patterns in names
+
+> Tip: Using single quotes around wildcard patterns is good practice to avoid issues with Bash interpreting the wildcards too early.
+
+* * * * *
+
+Next up: Get ready to use the `find` command in a hands-on activity---locate a secret Candy recipe hidden somewhere in Candy Corp's enormous file system!

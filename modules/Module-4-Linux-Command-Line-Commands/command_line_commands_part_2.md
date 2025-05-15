@@ -220,9 +220,222 @@ Look for activity like:
 **Next Steps:**  
 You’ll now use file preview commands to investigate possible evidence of Candy Corp’s rogue employees. Try each new command, and update your Class Notes with syntax and what you learned.
 
-If you have questions or see different results, write them down and find answers in the `man` pages (`man less`, `man head`) or on the class discussion forum!
-21,184ms
-55.8kt
-997t
+## Activity: Oh Henry, What Did You Do?
+
+You're continuing your role as a security analyst at Candy Corp, investigating insider threats. Your manager has pulled files from two suspected employees, Henry and Ruth, and wants you to check if these files contain any readable, useful evidence. Some files may just be gibberish, but others could hold critical secrets.
+
+### Your Task
+
+Using only the command line, complete the following steps **from inside the `/03-student/day1/oh_henry/` directory**:
+
+1. You will find two subfolders: one named for Henry and one for Ruth.
+2. Use **file preview commands** (`head`, `tail`, `more`, `less`) to examine the files in each folder and determine which files contain readable text data.
+3. Remove any files that contain non-readable (gibberish) data using the `rm` command.
+4. **Bonus:**
+   - Each readable file has a timestamp at the bottom.
+   - Use the `mv` command to rename each file by adding the date found on the bottom line of the file.
+     For example, if `File1` has a bottom line showing `October 11, 2019`, rename it to `file1-10_11_2019`.
+
+---
+
+### Guidance
+
+- Use commands like `ls` to see what files you have.
+- Use preview commands:
+  - `head <file>` --- To quickly check the start of the file.
+  - `tail <file>` --- To see the end of the file (and find the date).
+  - `more <file>` or `less <file>` --- To page through the content.
+- If the file looks like gibberish or isn't readable, remove it using:
+  ```sh
+  rm <filename>
+```
+
+-   If you need to rename a file, use:
+
+    ```
+    mv <old_filename> <new_filename>
+    ```
+
+    For example:
+
+    ```
+    mv File1 file1-10_11_2019
+    ```
+
+* * * * *
+
+### As You Work
+
+-   Write each command you use, what you observed, and what you deleted/renamed in your Class Notes Google Doc.
+-   Take screenshots of your terminal for your records if needed.
+-   Double-check each file before removing or renaming.
+-   If you have trouble previewing a file, try different commands or change the number of lines printed (e.g., `head -20 File1`).
+
+* * * * *
+
+### Next Steps
+
+After you've completed this activity, review your notes and be ready to discuss:
+
+-   Which files were readable, and how did you decide?
+-   Did you notice any patterns in the file contents or names?
+-   Were there any surprises as you worked through the commands?
+
+* * * * *
+
+Good luck, and remember---attention to detail is the key to effective digital investigations!
 
 
+
+# Solution Guide: Oh Henry, What Did You Do?
+
+This guide walks through the solution for the "Oh Henry, What Did You Do?" async activity. Use these steps and sample commands to check your work.
+
+---
+
+## 1. Navigate to the Activity Folder
+
+```sh
+cd /03-student/day1/oh_henry/
+```
+
+* * * * *
+
+2\. Review Henry's Files
+------------------------
+
+```
+cd henry
+ls
+```
+
+You will see many files in this directory. To preview a file, use `head`, `more`, or `less`. For example:
+
+```
+head do.txt
+more do.txt
+```
+
+-   Observation: Most files contain non-ASCII data (gibberish) because they're actually image files.
+-   The three files that contain readable text data are:
+    -   `do.txt`
+    -   `sp.txt`
+    -   `wp.txt`
+
+* * * * *
+
+3\. Delete Non-Text Files in Henry's Directory
+----------------------------------------------
+
+Remove the files that are NOT readable (gibberish):
+
+```
+rm dj.txt bb.txt b7.txt sd.txt ta.txt
+```
+
+Now, check that only the correct text files remain:
+
+```
+ls
+```
+
+You should see:
+
+```
+do.txt  sp.txt  wp.txt
+```
+
+* * * * *
+
+4\. Repeat Steps for Ruth's Folder
+----------------------------------
+
+Go back, enter Ruth's folder, and check files:
+
+```
+cd ../ruth
+ls
+```
+
+Preview and check for readability:
+
+```
+head l8.txt
+head hy.txt
+head ud.txt
+```
+
+The files with readable text data in Ruth's folder:
+
+-   `l8.txt`
+-   `hy.txt`
+-   `ud.txt`
+
+Remove the others:
+
+```
+rm dj.txt bb.txt b7.txt sd.txt ta.txt
+```
+
+Check your result:
+
+```
+ls
+```
+
+You should see:
+
+```
+l8.txt  hy.txt  ud.txt
+```
+
+* * * * *
+
+Bonus: Rename Files Using the Timestamp on the Last Line
+--------------------------------------------------------
+
+Use `tail` to see the date on the bottom of each text file, then use `mv` to rename accordingly.
+
+For Henry:
+
+```
+tail do.txt        # shows date: October 13, 2019
+mv do.txt do.txt_10_13_2019
+
+tail sp.txt       # shows date: October 14, 2019
+mv sp.txt sp.txt_10_14_2019
+
+tail wp.txt       # shows date: October 15, 2019
+mv wp.txt wp.txt_10_15_2019
+
+ls
+# Final files: do.txt_10_13_2019  sp.txt_10_14_2019  wp.txt_10_15_2019
+```
+
+For Ruth:
+
+```
+tail l8.txt       # shows date: October 13, 2019
+mv l8.txt l8.txt_10_13_2019
+
+tail hy.txt       # shows date: October 14, 2019
+mv hy.txt hy.txt_10_14_2019
+
+tail ud.txt       # shows date: October 15, 2019
+mv ud.txt ud.txt_10_15_2019
+
+ls
+# Final files: l8.txt_10_13_2019  hy.txt_10_14_2019  ud.txt_10_15_2019
+```
+
+* * * * *
+
+Summary
+-------
+
+-   Use preview commands (`head`, `more`, `less`) to identify readable files.
+-   Use `rm` to delete gibberish/non-text files.
+-   Use `tail` to find dates, and `mv` to rename files accordingly.
+-   After these steps, you should only have files with readable content, renamed with their respective dates.
+
+Well done!

@@ -758,3 +758,171 @@ head Candy-evidence.txt
 * * * * *
 
 Great job! You've successfully gathered and organized the evidence to stop the Kit Kat burglar!
+
+## Understanding Command Structure and Options 
+
+Before you start the next set of activities, take a moment to reflect on what you've learned so far: many IT and security tasks are performed at the command line by following a specific structure. To get the results you want, your commands must be structured correctly and sometimes require *options* to modify how they work.
+
+### The Structure of a Command
+
+The typical form is:
+```
+
+<command> <argument>
+
+```
+- **Command:** The program you want to run (e.g., `touch`)
+- **Argument:** The input for the command (e.g., `myfile` in `touch myfile`)
+
+Sometimes, you'll need the command to do more than what the default provides. This is where **options** come in---they tweak how the command works.
+
+---
+
+### Using Options to Modify Commands
+
+#### Method 1: Add an Option
+
+For example, suppose you want to list files by size to clean up the largest ones from your server. The default `ls` doesn't do this, but you can use an **option**:
+
+```sh
+ls -S
+```
+
+-   `ls` is the command.
+-   `-S` is an option that sorts files by size, largest first.
+-   Options always start with a hyphen.
+-   Options are case sensitive (`-s` ≠ `-S`).
+
+Try also:
+
+```
+ls -s    # lists with size shown for each file (different behavior!)
+```
+
+Each command has its own set of options, and the same option may mean something different in different commands. For example:
+
+-   `ls -s` and `cat -s` use `-s` differently.
+
+* * * * *
+
+#### Method 2: Add an Option and an Argument
+
+Some commands let you pair an option with a file or directory name:
+
+```
+cat -n logfile1.txt
+```
+
+-   Shows all the lines of `logfile1.txt` with line numbers.
+-   `cat` is the command.
+-   `-n` is the option (show line numbers).
+-   `logfile1.txt` is the argument (the file).
+
+* * * * *
+
+#### Method 3: Options that Take a Parameter
+
+Some options require an additional parameter:
+
+```
+head -n 4 logfile1.txt
+```
+
+-   `head` is the command (shows start of file).
+-   `-n` is the option (number of lines).
+-   `4` is the parameter ("show 4 lines").
+-   `logfile1.txt` is the argument (the file).
+
+Try changing the parameter to display different numbers of lines.
+
+* * * * *
+
+ Activity: Practice Options
+--------------------------------
+
+Scenario: You are a security analyst at ACME Corp. Your manager wants you to help clean up server files, but you must be sure not to delete anything needed for future investigations.
+
+Your steps:
+
+1.  Navigate to the directory:
+
+    ```
+    cd /03-instructor/day2/options/
+    ls
+    ```
+
+2.  Use `ls -S` to list files largest to smallest.
+3.  Preview the top 40 lines of the largest three files (use `head -n 40 filename`).
+4.  Only delete the files if they do not mention "Sheila".
+
+    ```
+    rm fileE fileB   # Only if you're sure Sheila is not mentioned in these!
+    ```
+
+Record your commands and findings in your Class Notes.
+
+* * * * *
+
+Reading Man Pages --- Your Terminal's Built-in Help
+-------------------------------------------------
+
+In IT, no one remembers every option! That's why professionals use man pages (manual pages) to look up command details.
+
+-   `man <command>` shows the manual for a command.
+-   Each man page includes the command's:
+    -   Name and brief summary
+    -   Syntax (how to use it)
+    -   Description
+    -   List of options and parameters
+
+* * * * *
+
+### Man Pages Activity
+
+Scenario: Your manager asks you to count the number of server logins on October 13, 2019, using the `wc` command---but you don't know how to use it!
+
+Your Steps:
+
+1.  Navigate to the activity directory:
+
+    ```
+    cd /03-instructor/day2/manpages/
+    ```
+
+2.  Use a man page to learn what `wc` does:
+
+    ```
+    man wc
+    ```
+
+    -   Scroll with up/down arrows or space bar.
+    -   Look for the section that describes the `-l` (line count) option.
+    -   Press `q` to exit the man page.
+3.  Count the number of lines in the given file:
+
+    ```
+    wc -l 10_13_logs.txt
+    ```
+
+    -   Your result will look something like:
+
+        ```
+        53 10_13_logs.txt
+        ```
+
+        (53 is the number of logins/lines.)
+
+Add what you learned about the `wc` command and its options to your Class Notes.
+
+* * * * *
+
+### Key Takeaways
+
+-   Command-line options (starting with `-`) customize how a command runs.
+-   Some options require an argument or additional parameter.
+-   If you're unsure about a command or its options, use its man page: `man <command>`
+-   Practice makes perfect---explore, experiment, and log your findings!
+
+* * * * *
+
+➡️ Move on to the next activity, where you'll use these skills to uncover more clues in the investigation!

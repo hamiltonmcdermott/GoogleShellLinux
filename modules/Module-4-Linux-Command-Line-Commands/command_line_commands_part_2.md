@@ -631,8 +631,7 @@ Ready? Go stop that recipe leak!
 
 * * * * *
 
-Solution Guide: Internal Investigation---Find the Kit Kat Burglar
----------------------------------------------------------------
+
 
 ```
 # Solution Guide: Internal Investigation---Find the Kit Kat Burglar

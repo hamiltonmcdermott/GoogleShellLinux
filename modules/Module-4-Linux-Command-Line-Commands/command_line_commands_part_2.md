@@ -464,7 +464,7 @@ In this lesson, you'll learn to use the `cat` command to concatenate (link toget
 - **Example:**
   ```sh
   cat 1.txt 2.txt
-```
+
 
 This command displays the contents of both `1.txt` and `2.txt` one after another, but does not save the output as a new file.
 

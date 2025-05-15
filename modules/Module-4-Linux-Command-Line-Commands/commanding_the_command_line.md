@@ -476,7 +476,8 @@ Tips:
 
 Congratulations! You've now efficiently searched a nested file system and located even the most well-hidden recipes---just like a real-life security investigator.
 
-```
+---
+
 # Activity: find Your Way
 
 It's time to put your new skills to use! As a security analyst at Candy Corp, you've just learned that Henry hid a secret candy recipe somewhere in the PeanutButtery.net file system, and Sugar Corp was after it. Your manager needs you to search the server to find traces of secret recipes.

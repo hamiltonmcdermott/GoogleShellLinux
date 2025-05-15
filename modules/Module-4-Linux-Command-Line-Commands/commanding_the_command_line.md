@@ -586,3 +586,143 @@ Sample Output:
 * * * * *
 
 Congrats! You've found Henry's secret stash of recipes and mastered complex command-line searches---the kind of skill a real-world cyber analyst uses every day.
+
+---
+
+## The `grep` Command --- Find Anything, Anywhere
+
+Welcome back! Now that you've mastered finding files by name with `find`, let's learn to search *inside* files. As an IT or security professional, you'll often be asked to find data hidden somewhere within log files, user reports, or even code. The `grep` command is your go-to tool for searching for specific words, phrases, or data points within files.
+
+---
+
+### Why Not Just Preview Files?
+
+- **Preview commands** (`head`, `more`, `tail`, `less`) are great for glancing at small files, but...
+  - Large files take forever to scroll.
+  - Searching through many files by hand is inefficient.
+  - Humans overlook things---even pros make mistakes with large amounts of data.
+
+Whenever you need to search for a string *inside* one or many files, use `grep`.
+
+---
+
+## How Does `grep` Work?
+
+- `grep` stands for "**global regular expression print**."
+- It searches one or more files for a pattern (text or data point) and **prints every line where it finds a match**.
+- By default, `grep` works only in the current directory.
+
+---
+
+### Basic Syntax for `grep`
+
+```
+
+grep data_point File_to_search_inside
+
+```
+- `grep`: the command
+- `data_point`: what you want to find (e.g., a username, keyword, or value)
+- `File_to_search_inside`: the file(s) you want to search
+
+---
+
+### Practice Examples
+
+#### 1. **Search within a file**
+
+```sh
+grep bob log1.txt
+```
+
+-   Finds all lines in `log1.txt` containing "bob".
+-   If there are no matches, nothing is returned.
+
+#### 2\. Search within multiple files
+
+```
+grep bob *.txt
+```
+
+-   Searches for "bob" in all files ending with `.txt` in this directory.
+-   Shows each matching line and the filename.
+
+#### 3\. Case-insensitive search
+
+```
+grep -i bob *.txt
+```
+
+-   Finds "bob", "BOB", or "Bob" in all `.txt` files (case doesn't matter).
+-   `-i` means ignore case.
+
+#### 4\. Show only the file names that contain the search term
+
+```
+grep -il bob *.txt
+```
+
+-   `-l` (lowercase L) says "list only filenames."
+-   Shows which `.txt` files contain "bob" (any case).
+
+Tip: You can combine options under a single hyphen, like `-il`.
+
+* * * * *
+
+Async Practice Scenario: Using `grep` for Security Investigations
+-----------------------------------------------------------------
+
+Imagine you're again working for ACME Corp. Your manager is investigating illegal money transfers made on May 17. Suspect: Sally Stealer.
+
+Goal: Prove (or disprove) that Sally Stealer logged in and made a transfer on May 17, by searching through `banklogs` files.
+
+#### Steps to Follow:
+
+1.  Navigate to the grep demonstration folder:
+
+    ```
+    cd /03-instructor/day2/grep_demonstration/
+    ```
+
+2.  List all log files:
+
+    ```
+    ls
+    ```
+
+    -   You will see files such as `banklogs0517`, `banklogs0519`, etc.
+3.  Find out in which logs Sally Stealer appears:
+
+    ```
+    grep -il Sallystealer *
+    ```
+
+    -   Finds any file containing "SallyStealer" (any case) and lists only the filenames.
+4.  Check if Sally transferred funds on May 17:
+
+    -   If you found `banklogs0517` as one file from the previous command, check for transfers:
+
+    ```
+    grep -i transfer banklogs0517
+    ```
+
+    -   This shows every line that mentions "transfer" (any case).
+5.  Interpret the output:
+
+    -   If you see a line such as `SALLYSTEALER : Transfer funds : $1,000,754 ...` --- then Sally did the transfer!
+
+* * * * *
+
+### Key Takeaways
+
+-   `grep` helps you search *inside* files quickly and accurately.
+-   Use wildcards (`*`) to search multiple files.
+-   Add options like `-i` for case-insensitive search and `-l` for just filenames.
+-   Combine options: `grep -il SEARCHTERM *`
+
+* * * * *
+
+Your Turn: Grep Hands-On
+------------------------
+
+In the next async activity, you'll use `grep` to search through Candy Corp recipes for secret ingredients. Add new `grep` commands and your findings to your Class Notes as you experiment!

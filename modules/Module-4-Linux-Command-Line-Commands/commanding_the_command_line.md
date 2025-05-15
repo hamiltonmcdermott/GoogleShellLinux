@@ -624,3 +624,113 @@ Goal: Prove (or disprove) that Sally Stealer logged in and made a transfer on Ma
 
 * * * * *
 
+# Activity: Secret Ingredient Sleuthing with `grep`
+
+Continue your investigation as a security analyst for Candy Corp! Even though Sugar Corp may have stolen some secret recipes, they can't produce the candy without a rare plant---**guavaberries**---which only Candy Corp can access. Your manager wants to know **which secret recipes include guavaberries** in the ingredients list.
+
+## Instructions
+
+Using only the command line, complete the following steps in the `/03-student/day2/finding_your_way/` folder on your Ubuntu virtual machine:
+
+1\. **Navigate back into the `PeanutButtery.net` directory** that contains the secret recipes.
+    - Recall: `grep` by default does **not** search subdirectories. Be sure you're in the directory where the secret recipes are.
+    - **Bonus:** Use the man page for `grep` to find an option that lets you search through subdirectories recursively.
+
+2\. **Find all recipe files that include the word `guavaberries`** in their list of ingredients.
+
+3\. **Bonus:**
+   Your manager just realized that some recipes list guavaberries as *optional*---those are a risk, too.
+   - Write a single command to find **all files that mention `guavaberries` OR `optional`** in the recipe.
+
+---
+
+## Tips
+
+- Use `ls`, `cd`, and `grep` to help with your search.
+- `grep "guavaberries" *` searches for "guavaberries" in all files in the current directory.
+- To search subdirectories, check the `-r` or `-R` option using `man grep`.
+- To match lines with "guavaberries" **or** "optional", look up pattern alternation in `man grep` (hint: use the `-E` option).
+
+---
+
+## Document Your Work
+
+In your Class Notes, record:
+- The commands you tried.
+- Which files you found that contain `guavaberries`.
+- How you approached the bonus challenge.
+- Any new `grep` options you discovered from the man page.
+
+Scroll down to check your answers with the solution.
+
+---
+
+---
+
+# Solution: Secret Ingredient Sleuthing with `grep`
+
+## 1. Navigate to the Directory
+
+```sh
+cd /03-student/day2/finding_your_way/PeanutButtery.net
+```
+
+2\. Search for `guavaberries` in All Files (Current Directory Only)
+-------------------------------------------------------------------
+
+```
+grep "guavaberries" *
+```
+
+-   This lists all lines containing "guavaberries" and shows the names of the recipe files that mention the ingredient.
+
+Bonus: Search Recursively in Subdirectories
+-------------------------------------------
+
+```
+grep -r "guavaberries" .
+```
+
+-   `-r` or `--recursive` tells grep to search in the current directory and all subdirectories.
+
+(Possible output:)
+------------------
+
+```
+super_secret_recipe.txt:Ingredients: cocoa, sugar, guavaberries, vanilla bean
+archive/old_recipe.txt:Ingredients: flour, caramel, guavaberries (optional)
+bonus/bonus_recipe.txt:Ingredients: peanuts, honey, guavaberries
+```
+
+The filenames before the colon indicate which recipes contain guavaberries.
+
+* * * * *
+
+Bonus: Search for `guavaberries` OR `optional` (Current Directory Only)
+-----------------------------------------------------------------------
+
+```
+grep -E "guavaberries|optional" *
+```
+
+-   `-E` lets you use "extended regular expressions" (enabling the `|` OR operator).
+-   This finds lines with either "guavaberries" or "optional".
+
+Bonus: Search Recursively for Either Word (In Subdirectories)
+-------------------------------------------------------------
+
+```
+grep -r -E "guavaberries|optional" .
+```
+
+-   Finds "guavaberries" or "optional" in any file within the directory tree.
+
+* * * * *
+
+Summary
+
+-   Use `grep "pattern" *` to search all files in the current directory.
+-   Use `grep -r "pattern" .` to search all subdirectories.
+-   Use `grep -E "word1|word2" *` (or with `-r`) to search for multiple patterns.
+
+Congrats---now you know exactly which secret recipes Sugar Corp can, and can't, reproduce!

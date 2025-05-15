@@ -25,12 +25,12 @@ By the end of this lesson, you will be able to:
 
 ---
 
-## Warm-Up Activity
-
 Now is a great time to get your hands on the keyboard and start this lesson with a warmup activity. Hands-on practice not only refreshes what you’ve previously learned, but also prepares your mind for the new commands and techniques you’ll tackle later in the lesson. This warmup will help you build confidence and set the pace for deeper command-line problem solving.
 
+---
+## Warm-Up Activity
 
-- Put yourself back in the role of a security analyst at Candy Corp. Thanks to your sleuthing so far, the main suspects have been apprehended! Now, you're assisting the authorities by gathering physical access logs as further evidence.
+Put yourself back in the role of a security analyst at Candy Corp. Thanks to your sleuthing so far, the main suspects have been apprehended! Now, you're assisting the authorities by gathering physical access logs as further evidence.
 
 ### Scenario
 

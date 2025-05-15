@@ -926,3 +926,176 @@ Add what you learned about the `wc` command and its options to your Class Notes.
 * * * * *
 
 ➡️ Move on to the next activity, where you'll use these skills to uncover more clues in the investigation!
+
+# Activity: Learn New Commands
+
+Continue your journey as a security analyst at Candy Corp! The company has experienced a network attack targeting its websites, and your task is to analyze website logs to determine which site was hit the hardest.
+
+---
+
+## Scenario
+
+Your manager has provided **log files for each Candy Corp website** in the `/03-student/day2/learning_new_commands/` directory on your Ubuntu VM.
+**Each file contains multiple lines:**
+- Each line represents an hour.
+- Each line contains several IP addresses that connected to the website during that hour.
+
+**Your goal:**
+Count the total number of IP addresses in each file to determine which website was targeted the most.
+
+---
+
+## Instructions
+
+1. **Navigate to the Activity Directory**
+
+    ```sh
+    cd /03-student/day2/learning_new_commands/
+    ls
+    ```
+
+2. **Preview the Log Files**
+
+    - Use `head`, `less`, or `cat` to look at sample lines and confirm the format.
+
+3. **Research with Man Pages**
+
+    - Since each line may contain multiple IP addresses, simply counting lines with `wc -l` is NOT enough.
+    - Use the `man` command to learn how `wc` can count **words** instead of lines.
+
+    ```sh
+    man wc
+    ```
+    - Look for options that count words (instead of lines). Exit with `q`.
+
+4. **Count the Total IP Addresses**
+
+    - Use the correct `wc` option to count all the IP addresses (treating each as a "word").
+    - Run the command for each website's log file.
+    - Determine which file has the highest number (the main target!).
+
+5. **Bonus:**
+   Use **redirection** to save the totals for all files into a single summary file called `Connections_by_website`.
+   - Hint: You can use a wildcard (`*`) and output redirection (`>`) to save all results at once.
+
+---
+
+### What to Record in Your Class Notes
+
+- Which `wc` option you used and why.
+- The IP counts for each log file.
+- Which website had the highest count.
+- The command you used for the bonus.
+- Any man page discoveries or surprises.
+
+---
+
+## Next Steps
+
+Once you've finished, check your results against the solution below.
+Well done on using man pages and command-line techniques like a true security analyst!
+```
+
+* * * * *
+
+Solution Guide: Learn New Commands
+==================================
+
+```
+# Solution: Learn New Commands
+
+Here is how you can solve the "Learn New Commands" activity step by step.
+
+---
+
+## Step 1. Navigate to the Folder
+
+```sh
+cd /03-student/day2/learning_new_commands/
+ls
+```
+
+You should see the website log files (e.g., `candy1.log`, `candy2.log`, ...).
+
+* * * * *
+
+Step 2. Preview the Log Files
+-----------------------------
+
+```
+head candy1.log
+```
+
+This shows examples of multiple IP addresses per line.
+
+* * * * *
+
+Step 3. Use Man Pages to Research `wc`
+--------------------------------------
+
+```
+man wc
+```
+
+-   You'll see that the `-w` option counts words.
+-   IP addresses are considered "words," so `wc -w filename` will count all IP addresses in a file.
+
+* * * * *
+
+Step 4. Count IP Addresses in Each File
+---------------------------------------
+
+```
+wc -w candy1.log
+wc -w candy2.log
+wc -w candy3.log
+# ...repeat for each file
+```
+
+-   The result will look like:
+
+    ```
+    45 candy1.log
+    103 candy2.log
+    76 candy3.log
+    ```
+
+-   The website with the largest number is likely the attack target (e.g., `candy2.log` if it has the largest count).
+
+* * * * *
+
+Bonus: Redirect All Results Into One File
+-----------------------------------------
+
+Use a wildcard and redirect all counts into a summary file.
+
+```
+wc -w * > Connections_by_website
+```
+
+-   This saves output like:
+
+    ```
+    45 candy1.log
+    103 candy2.log
+    76 candy3.log
+    ...
+    ```
+
+You can then view the summary:
+
+```
+cat Connections_by_website
+```
+
+* * * * *
+
+Summary
+-------
+
+-   `wc -w <filename>` counts all IP addresses (word count).
+-   Use `man wc` whenever you need to check options for `wc`.
+-   The website with the highest IP address tally is the most likely target of the attack.
+-   Use redirection (`>`) to save your command output for reporting or later analysis.
+
+Great work!

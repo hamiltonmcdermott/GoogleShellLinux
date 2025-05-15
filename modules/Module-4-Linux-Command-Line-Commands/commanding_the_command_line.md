@@ -371,12 +371,31 @@ Continue your journey as a security analyst at Candy Corp! This time, you're inv
 
 Complete the following steps using only the command line, working in the `/03-student/day2/finding_your_way/` folder on your Ubuntu VM:
 
-1\. **Navigate into the `PeanutButtery.net` directory.**
-2\. **Find all directories that include the word "secret" in their names.**
-3\. **Find all files that include the word "recipe" in their filenames.**
-4\. **Bonus:**
-   - Narrow your search: Find all files that have BOTH "recipe" and "peanut" in their filename (case-insensitive).
-   - *Hint:* Research how to use the AND functionality with the `find` command, or how to chain multiple `-name` conditions.
+1. **Navigate into the `PeanutButtery.net` directory.**
+   - Use:
+     ```sh
+     cd /03-student/day2/finding_your_way/PeanutButtery.net
+     ```
+
+2. **Find all directories that include the word "secret" in their names.**
+   - Use:
+     ```sh
+     find . -type d -iname '*secret*'
+     ```
+
+3. **Find all files that include the word "recipe" in their filenames.**
+   - Use:
+     ```sh
+     find . -type f -iname '*recipe*'
+     ```
+
+4. **Bonus:**  
+   - **Narrow your search:** Find all files that have BOTH "recipe" and "peanut" in their filename (case-insensitive).
+     - *Hint:* Research how to use the AND functionality with the `find` command, or how to chain multiple `-name` or `-iname` conditions.
+   - Example command:
+     ```sh
+     find . -type f -iname '*recipe*' -a -iname '*peanut*'
+     ```
 
 ---
 

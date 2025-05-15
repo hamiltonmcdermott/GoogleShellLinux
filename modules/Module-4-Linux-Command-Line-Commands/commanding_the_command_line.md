@@ -359,3 +359,229 @@ Your task:
 * * * * *
 
 Next up: Get ready to use the `find` command in a hands-on activity---locate a secret Candy recipe hidden somewhere in Candy Corp's enormous file system!
+
+
+# Activity: find Your Way
+
+Continue your journey as a security analyst at Candy Corp! This time, you're investigating the PeanutButtery.net server, which was targeted because Henry hid a secret, revolutionary candy recipe somewhere in the file system. Your mission: **uncover the hidden recipes using your command-line search skills**.
+
+---
+
+## Instructions
+
+Complete the following steps using only the command line, working in the `/03-student/day2/finding_your_way/` folder on your Ubuntu VM:
+
+1\. **Navigate into the `PeanutButtery.net` directory.**
+2\. **Find all directories that include the word "secret" in their names.**
+3\. **Find all files that include the word "recipe" in their filenames.**
+4\. **Bonus:**
+   - Narrow your search: Find all files that have BOTH "recipe" and "peanut" in their filename (case-insensitive).
+   - *Hint:* Research how to use the AND functionality with the `find` command, or how to chain multiple `-name` conditions.
+
+---
+
+### Tips for Success
+
+- Review the `find` command syntax and use wildcards as needed:
+  - Use `-type d` to search for directories
+  - Use `-type f` to search for files
+  - Use `-iname` for case-insensitive searches
+  - Wildcard example: `*secret*` will find names containing "secret"
+- Whenever you're stuck, try `man find` for options and extra tips.
+
+---
+
+### Record Your Process
+
+- Write down the commands you use and your results in your Class Notes.
+- Take note of any directories or files you discover and what clues they reveal.
+
+---
+
+When finished, compare your steps and answers with the solution file below.
+
+---
+
+# Solution Guide: find Your Way
+
+## 1. Navigate into the Target Directory
+
+```sh
+cd /03-student/day2/finding_your_way/PeanutButtery.net
+```
+
+* * * * *
+
+2\. Find All "Secret" Directories
+---------------------------------
+
+```
+find . -type d -iname '*secret*'
+```
+
+-   This command searches from the current directory (`.`) down, looking for directories (`-type d`) whose names include "secret" (anywhere in the name, case-insensitive).
+-   Sample Output:
+
+    ```
+    ./top_secret
+    ./public/secret_vault
+    ./archive/secrets/old_secret_lab
+    ```
+
+* * * * *
+
+3\. Find All "Recipe" Files
+---------------------------
+
+```
+find . -type f -iname '*recipe*'
+```
+
+-   Searches for all files (`-type f`) containing "recipe" in the name, case-insensitive.
+-   Sample Output:
+
+    ```
+    ./recipes/classic_recipe.txt
+    ./public/secret_vault/next_recipe.pdf
+    ./archive/secrets/old_secret_lab/banana_recipe.doc
+    ```
+
+* * * * *
+
+4\. Bonus: Find All Files with BOTH "recipe" AND "peanut" in their Name
+-----------------------------------------------------------------------
+
+To find files with *both* "recipe" and "peanut" in their names (case-insensitive), chain two `-iname` conditions with `-a` (AND):
+
+```
+find . -type f -iname '*recipe*' -a -iname '*peanut*'
+```
+
+-   `-a` is AND logic: both patterns must match.
+-   Sample Output:
+
+    ```
+    ./recipes/peanut_recipe.doc
+    ./public/secret_vault/peanutbutter_recipe.txt
+    ```
+
+* * * * *
+
+Tips:
+
+-   Chaining `-iname` with `-a` requires both patterns to be present in the name (in any order).
+-   You can also use single quotes to wrap patterns to avoid shell expansion.
+
+* * * * *
+
+Congratulations! You've now efficiently searched a nested file system and located even the most well-hidden recipes---just like a real-life security investigator.
+
+```
+# Activity: find Your Way
+
+It's time to put your new skills to use! As a security analyst at Candy Corp, you've just learned that Henry hid a secret candy recipe somewhere in the PeanutButtery.net file system, and Sugar Corp was after it. Your manager needs you to search the server to find traces of secret recipes.
+
+---
+
+## Instructions
+
+Using only the command line, complete the following steps **from within `/03-student/day2/finding_your_way/`**:
+
+1. **Navigate into the `PeanutButtery.net` directory.**
+
+2. **Find all directories that have the word "secret" in their directory name.**
+
+3. **Find all files that have the word "recipe" in their file name.**
+
+4. **Bonus:**
+    - Narrow your search to files that have *both* "recipe" and "peanut" in their file name (case-insensitive).
+    - *Hint:* Look up how to do an AND search with `find`---you may need to combine conditions.
+
+---
+
+### Tips
+
+- Use `find . -type d -iname '*secret*'` for directories containing "secret".
+- Use `find . -type f -iname '*recipe*'` for files containing "recipe".
+- For the bonus, try reading the `man find` page, or search online for "find with multiple -iname".
+
+---
+
+### As You Work
+
+- Take note of every command you run and what output you get in your Class Notes.
+- If you run into errors, write them down---solving them is part of the learning process.
+
+---
+
+After you finish, scroll down to see the solution for each part.
+
+---
+
+---
+
+# Solution: find Your Way
+
+## 1. Go into the PeanutButtery.net directory
+
+```sh
+cd /03-student/day2/finding_your_way/PeanutButtery.net
+```
+
+* * * * *
+
+2\. Find all "secret" directories
+---------------------------------
+
+```
+find . -type d -iname '*secret*'
+```
+
+*This lists all directories with "secret" (case-insensitive) anywhere in the name.*
+
+Sample Output:
+
+```
+./top_secret
+./archive/secret_labs
+./data/SECRETFILES
+```
+
+* * * * *
+
+3\. Find all "recipe" files
+---------------------------
+
+```
+find . -type f -iname '*recipe*'
+```
+
+Sample Output:
+
+```
+./public/classic_recipe.txt
+./docs/secret_recipe.pdf
+./archive/secret_labs/peanut_recipe.doc
+```
+
+* * * * *
+
+4\. Bonus: Find files with both "recipe" and "peanut" in the name
+-----------------------------------------------------------------
+
+```
+find . -type f -iname '*recipe*' -a -iname '*peanut*'
+```
+
+*This finds files with "recipe" AND "peanut" in the name.*
+
+Sample Output:
+
+```
+./archive/secret_labs/peanut_recipe.doc
+./public/classic_peanutbutter_recipe.txt
+```
+
+* * * * *
+
+Congrats! You've found Henry's secret stash of recipes and mastered complex command-line searches---the kind of skill a real-world cyber analyst uses every day.

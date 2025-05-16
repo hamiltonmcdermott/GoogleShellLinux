@@ -126,6 +126,7 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 1. **Launching the Shell:**
     - After logging in, it may take several seconds for your Cloud Shell environment to initialize.
     - When ready, you will see a split-screen: the top shows your project info, the bottom is a terminal/command line window.
+    - The red arrow points to the command prompt, this is where you will enter in your commands from this course.
 
 [//]: # (Insert Image: Google Cloud Shell Interface)
 ![Google Cloud Shell Interface](images/cloud_shell1.png)
@@ -135,36 +136,70 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 
 # 🖥️ Exploring Google Cloud Shell: GUI Tour (Sections 2-4)
 
-Welcome to the heart of your new cloud-based Linux environment! In this lesson, you'll take a guided tour through the main interface of [Google Cloud Shell](https://shell.cloud.google.com/), focusing on three crucial sections: the **Top Bar**, the **Cloud Shell Toolbar**, and the **Main Terminal Window**.
+Welcome to the heart of your new cloud-based Linux environment! In this lesson, you'll take a guided tour through the main interface of [Google Cloud Shell](https://shell.cloud.google.com/), focusing on three crucial sections: the **File Menu Options**, the **Cloud Shell Toolbar**, and the **Main Terminal Window**.
 
 ---
 
-## 2. 🔝 The Top Bar: Project & Account Controls
+# 2. Saving and Accessing Your Work
 
-At the very top of the Cloud Shell interface, you’ll see a **Top Bar** that’s similar to other Google Cloud products. Let’s break down its elements:
-
-- **Google Cloud Platform Logo**  
-  - Click to return to the main Google Cloud Console dashboard.
-
-- **Project Selector**  
-  - Shows your currently active project’s name.  
-  - Click to view project details, switch between projects, or create a new project (if allowed).
-
-- **Navigation Menu ("Hamburger" Icon — three horizontal lines)**  
-  - Opens the main Google Cloud Platform product & service list.
-
-- **Notifications (Bell Icon)**  
-  - View alerts about your Cloud resources or actions in progress.
-
-- **Account Controls (Circle or Initial, top right corner)**  
-  - Click here to manage your Google account, sign out, or switch accounts.
-
-- **Help (? or Help Menu)**  
-  - Directs you to Google Cloud documentation and support resources—very useful if you get stuck!
+Knowing how to use the **File** menu effectively will help you keep your work safe and organized.
 
 ---
 
-**[PLACEHOLDER: Insert screenshot of the full Top Bar. Consider highlighting or labeling the items above with arrows or numbers.]**
+## Why Save Your Work?
+
+- **Prevents Data Loss:** Unsaved changes can be lost if your session expires or browser closes.
+- **Continue Anytime:** Saved files can be reopened or edited later from any device.
+- **Easy Sharing:** Share or use files in version control once they're saved.
+
+---
+
+## Important "File" Menu Options
+
+Here are a few of the most useful options under the **File** dropdown:
+
+![file_menu](images/file_menu.png)
+
+### Save (`Ctrl+S` or `Cmd+S`)
+
+- **What:** Write your current changes to disk.
+- **Why:** Prevents losing work—do this frequently!
+
+---
+
+### Save As...
+
+- **What:** Create a copy of your file under a different name or location.
+- **Why:** Useful for versioning (like `script_v2.sh`) or making a backup before making major changes.
+
+---
+
+### Open File...
+
+- **What:** Open any file saved in your Cloud Shell environment.
+- **Why:** Lets you start working again on older files or see previous work.
+
+---
+
+### Open Recent
+
+- **What:** Shows your most recently accessed files.
+- **Why:** Fast way to continue working on recently closed files without searching for them.
+
+---
+
+## How to Save and Access Your Work
+
+1. **To Save:**  
+   - Click **File > Save** *(or press Ctrl+S / Cmd+S)* after editing.
+   - This saves your changes to the file on your persistent Cloud Shell disk.
+
+2. **To Access Saved Work Later:**  
+   - Use **File > Open File...** to browse and open files you saved earlier.
+
+---
+
+![toolbar](images/toolbar.png)
 
 ---
 
@@ -176,18 +211,21 @@ At the very top of the Cloud Shell interface, you’ll see a **Top Bar** that’
 
 ## 3. 🛠️ The Cloud Shell Toolbar
 
-Beneath the Top Bar, you’ll find a **toolbar** with several important icons and controls.
+On the top right of your screen, you’ll find a **toolbar** with several important icons and controls.
 
 Let’s go step by step:
 
 ### Key Toolbar Features:
 
-1. **Open Terminal (Terminal icon or "+")**
+1. **Open/Close Terminal (Terminal icon or "+")**
    - Click to open a new terminal session (additional shell window or tab).
 2. **Open Editor (Pencil icon)**
    - Click to launch the web-based Cloud Shell code editor (opens in a new tab).
 3. **Web Preview (Square with Arrow)**
    - Use this when you run a web app in Cloud Shell—you can preview its output in a separate browser tab.
+
+When you Click on the 3 stacked dots you will see these other choices  
+     
 4. **Upload Files (Up Arrow)**
    - Upload files from your local computer to your Cloud Shell environment.
 5. **Download Files (Down Arrow)**

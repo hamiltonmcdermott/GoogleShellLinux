@@ -158,7 +158,6 @@ Knowing how to use the **File** menu effectively will help you keep your work sa
 
 Here are a few of the most useful options under the **File** dropdown:
 
-![file_menu](images/file_menu.png)
 
 ### Save (`Ctrl+S` or `Cmd+S`)
 
@@ -199,7 +198,7 @@ Here are a few of the most useful options under the **File** dropdown:
 
 ---
 
-![toolbar](images/toolbar.png)
+![filemenu](images/file_menu.png)
 
 ---
 
@@ -212,6 +211,9 @@ Here are a few of the most useful options under the **File** dropdown:
 ## 3. 🛠️ The Cloud Shell Toolbar
 
 On the top right of your screen, you’ll find a **toolbar** with several important icons and controls.
+
+![toolbar](images/toolbar.png)
+
 
 Let’s go step by step:
 

@@ -776,7 +776,7 @@ command1 | command2 | command3
 
 ---
 
-### Guided Pipe Example
+### Lets Practice with Pipes
 
 **Scenario:**  
 You're investigating Sally Stealer at ACME Corp. All large transfers over $1,000,000 are stored in `largetransfers.txt`.  

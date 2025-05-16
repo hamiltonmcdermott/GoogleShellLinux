@@ -159,6 +159,8 @@ Knowing how to use the **File** menu effectively will help you keep your work sa
 Here are a few of the most useful options under the **File** dropdown:
 
 
+![filemenu](images/file_menu.png)
+
 ### Save (`Ctrl+S` or `Cmd+S`)
 
 - **What:** Write your current changes to disk.
@@ -187,26 +189,7 @@ Here are a few of the most useful options under the **File** dropdown:
 
 ---
 
-## How to Save and Access Your Work
 
-1. **To Save:**  
-   - Click **File > Save** *(or press Ctrl+S / Cmd+S)* after editing.
-   - This saves your changes to the file on your persistent Cloud Shell disk.
-
-2. **To Access Saved Work Later:**  
-   - Use **File > Open File...** to browse and open files you saved earlier.
-
----
-
-![filemenu](images/file_menu.png)
-
----
-
-**📝 Activity:**
-- Hover over each icon in the top bar to see what it does.
-- Click on the project name—notice how you can see or switch projects.
-
----
 
 ## 3. 🛠️ The Cloud Shell Toolbar
 
@@ -386,7 +369,7 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
     (This tells your system where to find the latest software.)
 
     ```sh
-    apt update
+    sudo apt update
     ```
 
     - `apt` is the package manager for Ubuntu and many other Linux systems.
@@ -396,17 +379,18 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
     Now install the program:
 
     ```sh
-    apt install cmatrix
+    sudo apt install cmatrix
     ```
 
     - You may be asked to confirm the installation—type `Y` and press Enter if prompted.
+    - If you are prompted to select your language, you can enter in '35' for english
 
 3. **Verify Installation**
 
     You can check if the program is ready to use by typing:
 
     ```sh
-    cmatrix --version
+    sudo cmatrix --version
     ```
 
     - You should see a version message or "cmatrix version ...".
@@ -422,8 +406,8 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
     - You’ll see a green “falling code” rain filling your terminal window!  
     - To stop it and return to the command line, press `Ctrl` + `C`.
 
-[//]: # (Insert Image: Show cmatrix running and stopping with Ctrl+C)
-![CMatrix Running and Stopping](PLACEHOLDER_IMAGE_CMATRIX_RUNNING)
+
+![CMatrix Running and Stopping](images/cmatrix.png)
 
 ---
 

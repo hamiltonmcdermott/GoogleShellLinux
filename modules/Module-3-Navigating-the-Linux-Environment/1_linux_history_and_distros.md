@@ -1,4 +1,4 @@
-Introduction to Linux (Asynchronous Module)
+Introduction to Linux OS and Distributions
 --------------------------------------------
 
 * * * * *

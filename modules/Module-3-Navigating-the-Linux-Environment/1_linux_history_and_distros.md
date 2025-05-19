@@ -144,6 +144,8 @@ Match the OS with the year it was launched:
 
 A Linux distribution (often called a "distro") is a package that bundles together the Linux kernel with a collection of software and tools to create a complete operating system.
 
+- The **Linux kernel** is the core part of the Linux operating system. It acts like the “brain” that controls and manages all the hardware—such as the CPU, memory, and storage—on your computer or device. The kernel makes sure that software applications can safely and efficiently use the computer’s resources, acting as a bridge between the hardware and everything else you run on your system. Without the kernel, the computer’s hardware and programs wouldn’t be able to talk to each other.
+
 Think of a distro as a custom "flavor" of Linux, built for a specific purpose or user group.
 
 * * * * *

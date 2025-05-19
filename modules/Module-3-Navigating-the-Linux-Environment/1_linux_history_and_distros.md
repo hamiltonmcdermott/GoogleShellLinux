@@ -249,7 +249,7 @@ Quick Reflection: Why might a company *not* want a GUI on its servers? (Hint: Se
 
 * * * * *
 
-📝 Async Activity: Linux Distribution Research
+Activity: Linux Distribution Research
 ==============================================
 
 Scenario: Your company has experienced several security breaches, all involving servers running outdated Linux distributions. The IT department is upgrading these servers, and you've been chosen as the systems administrator to recommend which Linux distribution to install on each machine.

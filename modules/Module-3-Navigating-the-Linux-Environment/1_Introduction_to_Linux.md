@@ -2,7 +2,7 @@
 
 ### Overview
 
-In today's lesson you will be introduced to the Linux and its place in the cyber landscape. The knowledge of Linux is essential for all IT professionals because of the widespread presence of Linux machines on modern computing infrastructure
+In today's lesson you will be introduced to the Linux operating system and its place in the cyber landscape. The knowledge of Linux is essential for all IT professionals because of the widespread presence of Linux machines on modern computing infrastructure
 
 * * * * *
 

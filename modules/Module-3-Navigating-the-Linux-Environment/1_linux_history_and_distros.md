@@ -93,22 +93,6 @@ Take 2--5 minutes to jot down thoughts or share in the course chat/discussion to
 
 * * * * *
 
-### Supplemental Timeline: UNIX and Linux
-
-| Year | Milestone |
-| --- | --- |
-| 1969-70 | Unix created at AT&T Bell Labs |
-| 1978 | First commercial versions of Unix |
-| 1983 | GNU Project (Free Software Foundation) begins |
-| 1989 | GNU General Public License (GPL) released |
-| 1991 | Linux kernel created by Linus Torvalds |
-| 1992 | Linux + GNU userland = fully Free OS |
-| ~1993 | Debian, Slackware, Red Hat founded |
-| 2004 | Ubuntu founded (user-friendly Linux) |
-| 2008 | Android (Linux-based) debuts |
-| 2020s | Linux powers cloud, AI, IoT, supercomputers |
-
-* * * * *
 
 ### Section E:What is an Operating System?
 

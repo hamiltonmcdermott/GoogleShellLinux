@@ -249,5 +249,87 @@ Quick Reflection: Why might a company *not* want a GUI on its servers? (Hint: Se
 
 * * * * *
 
-### Next Step
+📝 Async Activity: Linux Distribution Research
+==============================================
 
+Scenario: Your company has experienced several security breaches, all involving servers running outdated Linux distributions. The IT department is upgrading these servers, and you've been chosen as the systems administrator to recommend which Linux distribution to install on each machine.
+
+This activity will guide you through independent research on major Linux distributions and help you practice making decisions based on real-world needs.
+
+* * * * *
+
+🔗 Step 1: Research Resources
+-----------------------------
+
+Use these official/project pages and articles for your research:
+
+-   [Debian Linux](https://www.debian.org/intro/about)
+-   [Ubuntu Linux](https://ubuntu.com/download)
+-   [Kali Linux](https://www.kali.org/)
+-   [RedHat](https://www.redhat.com/en/technologies)
+-   [Fedora](https://getfedora.org/)
+-   [CentOS](https://www.centos.org/about/)
+-   [SELinux](https://selinuxproject.org/page/Main_Page)
+-   [Mint Breach Article](https://www.infoworld.com/article/3036178/lesson-from-linux-mint-breach-trust-is-not-enough.html)
+
+* * * * *
+
+📋 Step 2: Answer Distribution Questions
+----------------------------------------
+
+Research the following and record your answers in your notes or a document:
+
+1.  Which distribution is most flexible and best suited for day-to-day and administrative tasks?
+
+2.  Which distribution is built specifically for penetration testers?
+
+3.  Which distributions would you use to set up a web or data server?
+
+4.  What is the most widely used Linux desktop environment?
+
+* * * * *
+
+🖥️ Step 3: Distribution Use Cases
+----------------------------------
+
+For *each situation* below, choose (and briefly explain) which distribution(s) you would recommend. *More than one answer may be valid.*
+
+-   Central Data Server: Stores sensitive HR and payroll data, doesn't need a GUI (monitor/desktop interface).
+
+-   Public Web Server: Hosts the main company website, must be reliable and fast, no GUI needed.
+
+-   IT Audit Workstation: Used to run network scans and security audits throughout the year.
+
+-   User Workstations: Needs a desktop environment and basic productivity software (like LibreOffice and email).
+
+* * * * *
+
+🏆 Bonus Questions & Critical Thinking
+--------------------------------------
+
+Reflect and research to answer the following:
+
+1.  What is a "headless server"? Does Ubuntu offer a headless variant? What about Fedora and CentOS?
+
+2.  Which distribution is Ubuntu based on? And what about Kali?
+
+3.  Which distribution is CentOS based on? And Fedora?
+
+4.  What is SELinux? Which distributions implement SELinux by default?
+
+5.  If choosing between Ubuntu Server versions, which would you pick for long-term stability---and why?
+
+6.  What are some security implications of using free and open-source software, or forks of popular Linux distributions?
+
+* * * * *
+
+💡 Guidance & Reflection
+------------------------
+
+-   If you find something confusing or have questions, use your discussion board, course chat, or email your instructor or TA for help.
+-   Take 5 minutes after answering to reflect on what you found surprising or new. What factors might influence your decision in a real IT job?
+-   Save your answers: You'll refer to them in upcoming class discussions or projects!
+
+* * * * *
+
+Good luck---your research will help keep your company's data safe!

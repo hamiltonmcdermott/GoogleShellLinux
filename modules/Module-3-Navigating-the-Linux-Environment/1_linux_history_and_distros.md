@@ -125,17 +125,33 @@ Linux and FOSS transformed the industry by:
 -   Enabling global collaboration and faster security patching
 -   Encouraging innovation and transparency
 
-##### Activity---Knowledge Check (3 minutes)
+🔍 Operating Systems Timeline Matching Game
+-------------------------------------------
 
-Match the OS with the year it was launched:
+Instructions: You may need to do a little research on the web to find the correct years! Match each term in Column A with the year it was launched or made public in Column B. Write your chosen year in Column C.
 
--   Unix ---
--   GNU Project ---
--   Linux kernel ---
--   Ubuntu ---
--   Android ---
+* * * * *
 
-(Answers: 1970, 1983, 1991, 2004, 2008)
+| Term | Year Choices | Your Answer | Answer Key |
+| --- | --- | --- | --- |
+| Unix |  |  | 1970 |
+| GNU Project |  |  | 1983 |
+| Linux kernel |  |  | 1991 |
+| Ubuntu |  |  | 2004 |
+| Android |  |  | 2008 |
+| Windows 1.0 |  |  | 1985 |
+| macOS (Mac OS X) |  |  | 2000 |
+| Red Hat Linux |  |  | 1994 |
+| Debian |  |  | 1993 |
+| BSD (Berkeley Software Distribution) |  |  | 1989 |
+| Free Software Foundation (FSF) |  |  | 1984 |
+| Fedora |  |  | 2003 |
+| Kali Linux |  |  | 2013 |
+
+* * * * *
+
+Possible years to use: 1970, 1983, 1984, 1985, 1989, 1991, 1993, 1994, 2000, 2003, 2004, 2008, 2013
+
 
 * * * * *
 

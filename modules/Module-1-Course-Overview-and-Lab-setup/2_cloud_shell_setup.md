@@ -356,8 +356,6 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
 
 [`cmatrix`](https://github.com/abishekvashok/cmatrix) is a small, fun program that creates a “falling code” screen effect, just like in the movie *The Matrix*. It’s harmless, but it’s a perfect example for learning installation and running commands on Linux.
 
-[//]: # (Insert Image: Screenshot of cmatrix in action)
-![CMatrix Example](PLACEHOLDER_IMAGE_CMATRIX)
 
 ---
 

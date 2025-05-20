@@ -38,7 +38,9 @@ Tip: Use `pwd` ("print working directory") any time to display your current loca
 Section 2: Exploring the Root Directory `/`
 -------------------------------------------
 
-The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other folders branching from it.
+Before you can fully understand how Linux organizes its files and folders, it’s important to start at the very top of the file system: the root directory, represented simply as /. Every file and directory on a Linux system is connected back to this single “root” point, much like the trunk of a tree. In this section, we’ll begin our guided tour by stepping inside the root directory and examining what’s kept here. You’ll see how all major components of the operating system branch off from this hub, and you’ll start to recognize the key directories that you’ll encounter throughout your work with Linux.
+
+- The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other folders branching from it.
 
 > Try:
 >

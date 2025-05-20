@@ -21,7 +21,7 @@ By the end of this module, you will be able to:
 
 * * * * *
 
-01\. Self-Study: Why Linux? (10 minutes)
+01\. Self-Study: Why Linux? 
 ----------------------------------------
 
 #### Read & Reflect
@@ -49,7 +49,7 @@ No matter your answer, a deep understanding of Linux is essential!
 
 * * * * *
 
-02\. Self-Study: Unix & Linux History -- A Deep Dive (18 minutes)
+02\. Self-Study: Unix & Linux History -- A Deep Dive 
 ----------------------------------------------------------------
 
 #### Section A: The Origins: UNIX (1969--1990)

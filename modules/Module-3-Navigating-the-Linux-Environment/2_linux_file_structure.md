@@ -144,159 +144,262 @@ For files needed only briefly (deleted at reboot).
 
 * * * * *
 
-Section 4: Directory Structure Mapping Activity
------------------------------------------------
+Linux File System Exploration Activity
+======================================
 
-Goal: Create a *visual* map showing the relationships between at least five main directories and their subfolders, noting one important file or use for each.
+Objective: Practice using `ls` and `cd` to navigate the Linux file system. Discover important directories and files, research unfamiliar items, build a directory map, and explore some advanced system directories.
 
-### Steps:
+* * * * *
 
-1.  Using `ls` and `cd`, explore the top-level (`/`) folders.
-2.  For each of these, use `ls` to look inside and identify one or two subfolders or important files.
-3.  Draw a simple tree diagram (on paper or digitally) such as:
+Instructions
+------------
+
+Rules:
+
+-   Use only the `ls` and `cd` commands to navigate.
+-   When you find a file you don't recognize or that seems important, write down its name and use the web or man pages to briefly research what it does.
+
+* * * * *
+
+### Part 1: Getting Oriented
+
+1.  Open your terminal window.
+2.  Make sure you're at the system root.
+    -   Run: `cd /`
+3.  List all directories in root.
+    -   Run: `ls`
+
+#### Questions to Answer:
+
+-   Write down at least five top-level directories you see.
+
+* * * * *
+
+### Part 2: Exploring /bin and /sbin
+
+1.  Change to the `/bin` directory:
+
+    -   `cd /bin`
+2.  List all files:
+
+    -   `ls`
+3.  Choose three commands you've never used before (e.g., `date`, `echo`, `kill`).
+
+4.  Write down their names and research what they do.
+
+5.  Repeat for `/sbin`:
+
+    -   `cd /sbin`
+    -   `ls`
+    -   Pick two files that start with either an `i` or an `m`. Look them up.
+
+* * * * *
+
+### Part 3: Users and Home Directories
+
+1.  Change to the `/home` directory:
+
+    -   `cd /home`
+    -   `ls`
+2.  Make note of any user directories you see.
+
+3.  Pick one directory, `cd` into it, and list what's inside.
+
+* * * * *
+
+### Part 4: Configuration and Security---/etc
+
+1.  Go to `/etc`:
+
+    -   `cd /etc`
+    -   `ls`
+2.  Find these files or directories:
+
+    -   `passwd`
+    -   `shadow`
+    -   `group`
+    -   `ssh`
+    -   `hostname`
+3.  Write down what you think each file is for, and then research to confirm or correct your guess.
+
+4.  Bonus: Find any other file in `/etc` you don't recognize, write its name, and research its purpose.
+
+* * * * *
+
+### Part 5: Investigating /var/log
+
+1.  Go to `/var/log`:
+    -   `cd /var/log`
+    -   `ls`
+2.  Make note of at least three log files you see (for example, `syslog`, `auth.log`, `kern.log`).
+3.  Research: What kind of information does each log file contain? Why might it be important for security?
+
+* * * * *
+
+### Part 6: Exploring /tmp
+
+1.  Go to `/tmp`:
+    -   `cd /tmp`
+    -   `ls`
+2.  Are any files or folders present? Pick one, write down its name, and try to figure out what type of program might use it.
+
+* * * * *
+
+### Part 7: Directory Structure Mapping
+
+Use what you have explored so far to build a simple visual map of the file system:
+
+1.  Draw (on paper, whiteboard, or digitally) the structure of `/` and at least five main directories, including at least one subdirectory for each where possible.
+2.  Next to each folder in your map, make a brief note of its purpose or an interesting file you discovered inside.
+3.  Example (use tree diagrams or nested bullet points):
 
 ```
 /
-├── bin            # system commands
-├── boot           # system boot files
+├── bin         # essential user commands
+├── sbin        # system binaries
 ├── etc
-│   ├── passwd     # users
-│   └── shadow     # password hashes
+│   ├── passwd  # user info
+│   └── shadow  # passwords (hashes)
 ├── home
-│   └── alice      # Alice's files
+│   └── yourusername # personal files
 ├── var
-│   └── log        # system logs
-...
+│   └── log     # logs
+├── tmp         # temp files
 ```
 
-4\. Next to each folder or file, note a short phrase about its purpose or a fact you learned.
-
-### Discussion:
-
--   Why do you think Linux keeps logs in a separate place from user files?
--   What could go wrong if system folders were cluttered with user files or random apps?
-
 * * * * *
 
-Section 5: Hands-On File System Exploration
--------------------------------------------
+### Part 8: Bonus Activity -- Explore /proc and /boot (Advanced/Optional)
 
-### Instructions:
+#### /proc
 
--   Use only the `ls` and `cd` commands to navigate.
--   When you find a file you don't recognize or that seems important, write down its name and use web/man pages to briefly research what it does.
-
-#### Steps:
-
-1.  Getting Oriented
-
-    -   `cd /`
+-   Go to `/proc`:
+    -   `cd /proc`
     -   `ls`
-    -   Write down at least five top-level directories you see.
-2.  Exploring /bin and /sbin
+-   Pick one file (like `cpuinfo`, `meminfo`, or `uptime`).
+-   Research: What kind of information does this file provide? Why might it be useful to a system admin or security analyst?
 
-    -   `cd /bin`, `ls`
-    -   Pick three commands you've never used before and write down what they do.
-    -   `cd /sbin`, `ls`
-    -   Pick two files starting with `i` or `m` and research.
-3.  Users and Home Directories
+#### /boot
 
-    -   `cd /home`, `ls`
-    -   Note user folders, pick one, and `ls` inside.
-4.  Configuration and Security --- /etc
+-   Go to `/boot`:
+    -   `cd /boot`
+    -   `ls`
+-   Pick one file (like `vmlinuz` or `initrd.img`).
+-   Research: What is its purpose in the system?
 
-    -   `cd /etc`, `ls`
-    -   Find: `passwd`, `shadow`, `group`, `ssh`, `hostname`
-    -   Guess/Research: what is each for?
-5.  Investigating /var/log
-
-    -   `cd /var/log`, `ls`
-    -   Note at least three log files. Research what information each contains.
-6.  Exploring /tmp
-
-    -   `cd /tmp`, `ls`
-    -   Are any files/folders present? Pick one and try to determine its purpose.
-7.  Directory Mapping
-
-    -   Complete or update your directory tree map from Section 4 as you explore!
+Record your findings!
 
 * * * * *
 
-Bonus Activity: Explore /proc and /boot
----------------------------------------
+### Part 9: Reflection
 
-### /proc
-
--   `cd /proc`, `ls`
--   Pick one file (like `cpuinfo`, `meminfo`, `uptime`). What kind of information does it show? Research its purpose.
-
-### /boot
-
--   `cd /boot`, `ls`
--   List some files. Research what `vmlinuz` or `initrd.img` are for.
-
-Record your findings for each.
-
-* * * * *
-
-Section 6: Reflection
----------------------
-
--   Write down one directory, file, or fact that surprised you or that you want to learn more about.
--   Why is it important to know what files and directories exist on your system?
+-   Write down one directory or file that surprised you or that you want to learn more about.
+-   Why do you think it's important to know what files and directories exist on your system?
 
 * * * * *
 
 Submission
 ----------
 
--   Your directory tree map (photo, scan, or digital version)
--   Research notes on files and folders explored
--   Your reflection and bonus findings
-
-* * * * *
+-   Your list of files and directories explored.
+-   Notes/research on each unknown or important file you found.
+-   Your completed directory tree map.
+-   Your reflection.
+-   (Optional) Bonus findings for `/proc` and `/boot`.
 
 * * * * *
 
 Solution File: Sample Answers for Instructor
 ============================================
 
+Note: Answers will vary by system! Here is a sample solution for a typical Ubuntu/Debian system:
+
 * * * * *
 
-Directory Map (Sample)
+Part 1: Root Directories
+------------------------
+
+Directories found: bin, boot, dev, etc, home, lib, media, mnt, opt, proc, root, run, sbin, srv, tmp, usr, var
+
+* * * * *
+
+Part 2: /bin and /sbin
 ----------------------
+
+-   `/bin/date`: shows or sets system date/time
+-   `/bin/kill`: ends processes
+-   `/bin/ls`: lists files
+-   `/sbin/ifconfig`: configures network interfaces
+-   `/sbin/mkswap`: creates swap file for memory
+
+* * * * *
+
+Part 3: /home
+-------------
+
+User directories: alice, bob Contents of `/home/alice`: Documents, Downloads, Pictures, .bashrc
+
+* * * * *
+
+Part 4: /etc research
+---------------------
+
+-   passwd: user info (no passwords)
+-   shadow: hashed passwords (root-only)
+-   group: user groups
+-   ssh: SSH config
+-   hostname: system hostname
+
+* * * * *
+
+Part 5: /var/log
+----------------
+
+-   syslog: system events and errors
+-   auth.log: login and authentication events
+-   kern.log: kernel (system core) messages
+
+* * * * *
+
+Part 6: /tmp
+------------
+
+Finds files like `.X0-lock`, temp installer files, etc.
+
+* * * * *
+
+Part 7: Directory Mapping Example
+---------------------------------
 
 ```
 /
-├── bin            # Essential system commands (e.g., ls, cp)
-├── boot           # Files for booting the OS (vmlinuz, initrd.img)
+├── bin         # basic user commands
+├── sbin        # system/admin commands
 ├── etc
-│   ├── passwd     # User accounts
-│   └── shadow     # Encrypted passwords
+│   ├── passwd
+│   ├── shadow
 ├── home
-│   └── alice      # User Alice's files
-├── root           # Admin's home directory
-├── sbin           # System/admin commands (e.g., shutdown, mkswap)
-├── tmp            # Temporary files, deleted at reboot
-├── usr
-│   ├── bin        # Extra commands/apps
-│   └── share      # Shared data
+│   └── alice
 ├── var
-│   └── log        # Log files (auth.log, syslog, ...)
+│   └── log
+├── tmp
 ```
 
-* * * * *
-
-/bin and /sbin
---------------
-
--   `/bin/date`: Shows or sets system date.
--   `/bin/ls`: Lists directory contents.
--   `/bin/kill`: Ends processes.
--   `/sbin/ifconfig`: Shows/sets network configuration.
--   `/sbin/mkswap`: Sets up swap space.
+(Each with brief notes, as instructed.)
 
 * * * * *
 
-**
---
+Part 8: Bonus
+-------------
+
+-   `/proc/cpuinfo`: info about CPU
+-   `/proc/meminfo`: info about RAM
+-   `/boot/vmlinuz`: compressed Linux kernel
+-   `/boot/initrd.img`: RAM disk image used at boot
+
+* * * * *
+
+Part 9: Reflection
+------------------
+
+Sample: "I learned that `/etc/shadow` is especially important for password security, and `/var/log` can help track system intrusions. Understanding this structure is key for detecting attacks or troubleshooting."

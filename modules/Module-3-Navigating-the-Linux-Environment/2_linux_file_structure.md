@@ -8,7 +8,7 @@ Introduction
 
 Welcome to your hands-on introduction to the Linux file system! In this lesson, you'll learn how Linux organizes its files and why this structure is crucial---especially for anyone interested in IT or cybersecurity. Navigating and understanding the Linux directory structure will help you spot misconfigurations, find evidence of cyberattacks, or simply locate your own files with ease.
 
-You'll also learn to use two foundational commands in Linux: `cd` (change directory) and `ls` (list directory contents). We'll break these down, practice using them, and explore (step-by-step) the most important files and folders on a Linux system. You'll even create a visual directory map and explore some advanced system directories as a bonus!
+In this lesson, we’ll introduce you to two essential Linux commands—cd (change directory) and ls (list directory contents). You’ll use these foundational commands right away as you explore key files and folders on a Linux system. Don’t worry if you’re not familiar with them yet; for this activity, we’ll provide simple instructions to help you get started. In our upcoming lesson, we’ll dive much deeper into how these and many other Linux commands work so you can confidently navigate and manage systems on your own.  You'll even create a visual directory map and explore some advanced system directories as a bonus!
 
 * * * * *
 

@@ -228,6 +228,66 @@ This ensures that no single device is overburdened.
 10. A cybercriminal launches a DDoS attack that floods a website with unwanted traffic from multiple computers and takes the site offline.
 - Solution: Availability
 
+Lesson: Cultivating the Security Mindset --- The Unattended iPhone
+----------------------------------------------------------------
+
+* * * * *
+
+### Introduction
+
+Cybersecurity isn't just about understanding technical tools and concepts---it's also about seeing the world differently. One of the most important skills is thinking like both a defender and an attacker. To be effective in this field, you must train yourself to spot vulnerabilities and imagine how they could be exploited.
+
+This next activity will help you develop that "security mindset." By putting yourself in the shoes of a malicious actor, you'll begin to understand how even everyday situations can present unexpected risks.
+
+* * * * *
+
+### Activity: The Unattended iPhone
+
+#### Scenario
+
+Imagine the following situation:
+
+> You just found an unattended iPhone left on the table in a restaurant. The iPhone is *not* locked with a password---every feature and app is accessible.
+
+Your task: Think like a malicious actor. Develop a list of 5--10 actions someone could take to misuse this iPhone or the data and access it provides.
+
+-   Be Creative: Not all malicious acts involve hacking or specialized tech skills.
+-   Think Like an Attacker: Consider both digital and non-technical approaches.
+-   Put Yourself in the Adversary's Shoes: What information or opportunities does this phone offer?
+
+* * * * *
+
+#### Write-Up Instructions
+
+1.  List 5--10 potential malicious actions that could be taken with the unlocked iPhone. (Number your list.)
+    -   For each, add *one sentence* describing why this action could be harmful to the owner or others.
+2.  Reflection: In 2--3 sentences, explain what this exercise taught you about thinking like a cybersecurity professional.
+    -   Did anything surprise you?
+    -   Why is this kind of creative, "adversarial" thinking important in cybersecurity?
+
+* * * * *
+
+
+
+#### Example Solution (for reference only---try this on your own first!):
+
+1.  Read private messages and emails --- Could access sensitive or confidential information.
+2.  Access banking apps and transfer money --- Financial theft could occur instantly.
+3.  Send fake messages to contacts --- Could lead to social engineering, harming owner and others.
+4.  View and leak private photos/videos --- Invades privacy, potential for blackmail or harassment.
+5.  Install malicious apps --- May compromise the device for ongoing surveillance or attacks.
+6.  Save credit card and password info from saved data --- Stealing identity or enabling fraud.
+7.  Use navigation history to learn about owner's home/work --- Physical theft or stalking.
+8.  Post false content on social media --- Reputation damage, misinformation.
+9.  Change security settings or disable Find My iPhone --- Harder for the owner to recover phone or data.
+10. Call premium-rate numbers --- Runs up charges without owner's knowledge.
+
+Reflection: This exercise made me realize how much damage can come from physical access to a device---even with no hacking skills. Thinking like an attacker helps highlight everyday vulnerabilities and reminds me that good cybersecurity starts with strong habits, not just high-tech defenses.
+
+* * * * *
+
+When you're finished, keep these ideas in mind as we move into technical skills---the right mindset is your foundation for cybersecurity success.
+
 ### Wrapping Up
 
 Congratulations on completing this module and taking your first real steps into the world of cybersecurity. What you’ve just explored: threat analysis, emerging risks, and the foundational CIA Triad, are more than just academic topics. They are the building blocks of a mindset, a way of seeing the digital world with clarity, curiosity, and caution. You’ve started to shift your thinking from that of a passive user to someone who questions, analyzes, and anticipates.

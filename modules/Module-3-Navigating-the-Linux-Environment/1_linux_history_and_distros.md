@@ -95,6 +95,26 @@ Take 2--5 minutes to jot down thoughts in your notes.
 
 * * * * *
 
+### What is "FOSS" and Open Source, and Why Is It Important in Cybersecurity?
+
+Free and Open Source Software (FOSS) refers to software that is not only free to use, but has openly available source code---meaning anyone can view, modify, and share it. "Open source" describes software released with a license that allows its source code to be publicly accessible and freely distributed.
+
+#### Key Features of FOSS and Open Source:
+
+-   Transparency: The inner workings of the software are open for examination. Anyone---not just the creators---can see how it functions.
+-   Collaboration: Developers around the world can contribute improvements, identify bugs, and suggest security fixes.
+-   Freedom: Users have the right to modify the software to suit their specific needs, without waiting for a vendor's permission.
+
+#### Why Is This So Important in Cybersecurity?
+
+-   Greater Trust: In open source, security through obscurity doesn't work---code can be audited by anyone, including independent experts and security researchers. This makes it easier to spot hidden vulnerabilities, backdoors, or malicious code.
+-   Rapid Patching: With many eyes examining code, vulnerabilities often get discovered and fixed quickly, reducing the window of opportunity for attackers.
+-   Community Defense: A global community responds faster to new threats than a single organization could, contributing patches and sharing threat intelligence.
+-   No Vendor Lock-in: Organizations can respond to security issues independently, even if the original developer is slow or unavailable.
+
+In summary: FOSS and open source tools are the foundation of modern cybersecurity. Their openness leads to faster discovery of problems, stronger security practices, and a global network of defenders working together to keep systems secure. This is why so many security tools, operating systems, and protocols in IT and cybersecurity are open source.
+
+* * * * *
 
 ### Section E:What is an Operating System?
 

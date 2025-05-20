@@ -333,3 +333,78 @@ Reflect and research to answer the following:
 * * * * *
 
 Good luck---your research will help keep your company's data safe!
+
+Linux Distribution Research -- Solution
+======================================
+
+* * * * *
+
+Step 2: Distribution Questions
+------------------------------
+
+1\. Which distribution is most flexible and best suited for day-to-day and administrative tasks? Debian is known for its flexibility and stability, making it ideal for both server and workstation tasks. However, Ubuntu (based on Debian) is often chosen for its ease of use and large community support, which also makes it well-suited for day-to-day and administrative tasks.
+
+2\. Which distribution is built specifically for penetration testers? Kali Linux is specifically designed for penetration testing, security assessments, and digital forensics. It comes pre-loaded with hundreds of security testing tools.
+
+3\. Which distributions would you use to set up a web or data server? Common choices are:
+
+-   Ubuntu Server: Popular for web and data servers, with strong community support and long-term support (LTS) options.
+-   Red Hat Enterprise Linux (RHEL): Preferred in enterprise settings for its stability and support.
+-   CentOS (now replaced by CentOS Stream): Used in business environments as a free RHEL alternative.
+-   Debian: Known for stability and reliability as a server OS.
+
+4\. What is the most widely used Linux desktop environment? GNOME is the most widely used desktop environment, especially as the default for major distributions like Fedora and Ubuntu.
+
+* * * * *
+
+Step 3: Distribution Use Cases
+------------------------------
+
+Central Data Server (Sensitive HR & Payroll Data, No GUI): Recommended: Red Hat Enterprise Linux (RHEL) or CentOS Reason: RHEL and CentOS offer enterprise-grade security, SELinux integration for enforcing security policies, and are widely used in critical business environments.
+
+Public Web Server (Company Website, Reliable & Fast, No GUI): Recommended: Ubuntu Server or Debian Reason: Both are stable, secure, and easy to configure for web hosting. Ubuntu Server is particularly popular with cloud providers.
+
+IT Audit Workstation (Network Scans & Security Audits): Recommended: Kali Linux Reason: Designed for penetration testing, comes with pre-installed tools for auditing, scanning, and security assessments.
+
+User Workstations (Desktop Environment & Productivity Software): Recommended: Ubuntu Desktop or Linux Mint Reason: Both provide user-friendly desktop environments (GNOME/Cinnamon), easy installation of productivity apps, and strong community support.
+
+* * * * *
+
+Bonus Questions & Critical Thinking
+-----------------------------------
+
+1\. What is a "headless server"? Does Ubuntu offer a headless variant? What about Fedora and CentOS? A headless server operates without a graphical user interface (GUI); it is managed via command line (typically SSH).
+
+-   Ubuntu: Yes, Ubuntu Server is headless by default (no GUI).
+-   Fedora: Fedora Server is also headless.
+-   CentOS: CentOS installs without a GUI unless specifically added.
+
+2\. Which distribution is Ubuntu based on? And what about Kali?
+
+-   Ubuntu: Based on Debian.
+-   Kali: Based on Debian as well.
+
+3\. Which distribution is CentOS based on? And Fedora?
+
+-   CentOS: Based on Red Hat Enterprise Linux (RHEL).
+-   Fedora: Serves as an upstream source for RHEL (newer features tested here before RHEL).
+
+4\. What is SELinux? Which distributions implement SELinux by default? SELinux (Security-Enhanced Linux) is a kernel security module enforcing access control policies.
+
+-   Implemented by default in: Red Hat Enterprise Linux, Fedora, CentOS.
+
+5\. If choosing between Ubuntu Server versions, which would you pick for long-term stability---and why? Pick the Long Term Support (LTS) version (eg. Ubuntu 22.04 LTS), as it receives security and maintenance updates for 5 years, ensuring stability and reliability for critical systems.
+
+6\. What are some security implications of using free and open-source software, or forks of popular Linux distributions?
+
+-   Open-source code is auditable, but vulnerabilities may go unnoticed if not actively reviewed.
+-   Forks may not receive the same frequent security updates.
+-   Supply chain attacks (like the Linux Mint breach) are possible if distribution integrity is not strictly managed.
+-   Trust in the maintainer community is crucial; poorly maintained forks can quickly become insecure.
+
+* * * * *
+
+Guidance & Reflection
+---------------------
+
+Reflection: I was surprised by how many major distributions trace their roots to Debian. Selecting a distribution depends on required security, stability, software availability, and support needs. In a real IT job, enterprise support, documentation, and community activity are just as important as technical features.

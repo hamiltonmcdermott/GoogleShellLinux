@@ -91,7 +91,7 @@ In this section, you’ll explore the fascinating origins and evolution of Unix 
 2.  How did the philosophy of "free software" help create today's open and secure internet?
 3.  How has Unix---and later Linux---influenced the operating systems we use on desktops, servers, phones, and the cloud?
 
-Take 2--5 minutes to jot down thoughts or share in the course chat/discussion tool.
+Take 2--5 minutes to jot down thoughts in your notes.
 
 * * * * *
 

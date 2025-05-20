@@ -309,8 +309,8 @@ Submission
 
 * * * * *
 
-Solution File: Sample Answers for Instructor
-============================================
+Solution File:
+===============
 
 Note: Answers will vary by system! Here is a sample solution for a typical Ubuntu/Debian system:
 

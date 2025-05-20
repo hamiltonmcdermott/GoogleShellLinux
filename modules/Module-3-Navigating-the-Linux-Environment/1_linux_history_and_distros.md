@@ -402,9 +402,6 @@ Bonus Questions & Critical Thinking
 -   Supply chain attacks (like the Linux Mint breach) are possible if distribution integrity is not strictly managed.
 -   Trust in the maintainer community is crucial; poorly maintained forks can quickly become insecure.
 
-* * * * *
 
-Guidance & Reflection
----------------------
 
-Reflection: I was surprised by how many major distributions trace their roots to Debian. Selecting a distribution depends on required security, stability, software availability, and support needs. In a real IT job, enterprise support, documentation, and community activity are just as important as technical features.
+

@@ -1,31 +1,23 @@
 
-# Welcome to the Cybersecurity Mindset
+Welcome to The Cybersecurity Mindset
+------------------------------------
 
-## The Cybersecurity Mindset
+This module is your first step into the world of cybersecurity. You'll explore not just what cybersecurity is, but how to think like a cybersecurity professional---learning to see digital risks and opportunities from the inside out.
 
-Welcome to **The Cybersecurity Mindset**
+> A Note About This Week's Approach: These modules are unique: they're the only ones in the course that don't ask you to get hands-on with technical labs or tools. While you won't be typing commands or configuring systems just yet, this week is just as critical as any technical practice. Why? Because everything hands-on you'll do later---analyzing attacks, defending systems, building secure habits---starts with the *why* behind the *how*.
+>
+> Developing a strong security mindset will help you understand the reasoning and goals behind every technical task, and empower you to approach upcoming activities with the perspective of a true cybersecurity professional.
 
-This module is your first step into the world of cybersecurity. You’ll explore not just what cybersecurity is, but how to think like a cybersecurity professional. 
+Get ready to set the foundation for your journey. By the end of this module, you'll not only know what cybersecurity means---you'll start to *see* and *think* the way a security expert does.
 
-Key Takeaways:
+### Module Objectives
+
 - Cybersecurity Defined: More than just tech and tools, cybersecurity is about assessing threats and mitigating risk in an ever-evolving landscape.
 - Emerging Threats: You’ll get up to speed on modern attack vectors like AI-powered attacks, deepfakes, supply chain infiltration, and fileless malware.
 - CIA Triad: You’ll explore confidentiality, integrity, and availability—the three pillars of information security—through real-world examples and analysis.
 
 You’re not just learning skills—you’re joining a dynamic field where curiosity, creativity, and critical thinking are your greatest assets. Ready to think like a cybersecurity professional? Let’s begin.
  
-
-### Module Objectives
-
-By the end of this module, you will  be able to: 
-
-- Recognize the high-level security strategies and tools covered in class.
-
-- Define cybersecurity as the assessment of threats and mitigation of risk.
-
-- Give a clear definition of the CIA triad and its elements.
-
-
 
 ### Emerging Cyber Threats 
 

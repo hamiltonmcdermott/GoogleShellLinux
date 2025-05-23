@@ -496,7 +496,7 @@ Choose **any 3** you think look fun or interesting!
 For each program you pick:
 
 - Figure out which command(s) to use to install it.  
-  *(Hint: Search “install `<program>` on Linux”, or check the program's official page.)*
+  *(Hint: Search “install `<program>` on Debian Linux”, or check the program's official page.)*
 
 
 ---

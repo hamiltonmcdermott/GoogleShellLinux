@@ -2,7 +2,7 @@
 
 ## What is Google Cloud Shell?
 
-**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Debian based Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
+**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured "Debian based" Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
 
 ## Wait, what is Linux, and what does it mean it’s Debian based?
 

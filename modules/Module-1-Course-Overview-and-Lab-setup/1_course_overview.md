@@ -2,7 +2,7 @@
 
 ## Course Introduction
 
-Welcome to **Cyber Fundamentals 1**, the gateway to your cybersecurity education journey. Whether you aspire to become a security analyst, penetration tester, system administrator, or any IT professional, a true mastery of the fundamentals—Linux, cyber concepts, and system operations—is absolutely essential. This course has been designed as a practical, hands-on introduction to skills and concepts that lay the foundation for all advanced security learning.
+Welcome to **Cyber Fundamentals 1**, the gateway to your cybersecurity education journey. Whether you aspire to become a security analyst, penetration tester, system administrator, or any IT professional, a true mastery of the linux of fundamentals, cyber concepts, and system operations—is absolutely essential. This course has been designed as a practical, hands-on introduction to skills and concepts that lay the foundation for all advanced security learning.
 
 ---
 
@@ -10,7 +10,7 @@ Welcome to **Cyber Fundamentals 1**, the gateway to your cybersecurity education
 
 Cybersecurity is a vast, challenging, and continually evolving field. It touches every aspect of modern life—from protecting personal data and securing hospital systems, to defending global finance and critical infrastructure. Because the threats and technologies change rapidly, there is no substitute for a strong foundation.
 
-Before diving into specialized arenas like ethical hacking, digital forensics, cloud security, malware analysis, or blue team operations, it’s essential to understand the building blocks that make all these advanced topics possible. Mastery of the basics is what allows top professionals not just to use tools, but to understand and innovate with them.
+Before diving into specialized areas like ethical hacking, digital forensics, cloud security, malware analysis, or blue team operations, it’s essential to understand the building blocks that make all these advanced topics possible. Mastery of the basics is what allows top professionals not just to use tools, but to understand and innovate with them.
 
 **By starting here, you are investing in the habits, knowledge, and confidence that will open doors to every advanced cybersecurity class, certification, and job role you encounter in the future.** No matter your background, this course is the foundation that elevates beginners to professionals—and gives experienced practitioners the edge they need to lead and innovate.
 
@@ -18,7 +18,7 @@ Before diving into specialized arenas like ethical hacking, digital forensics, c
 
 **Cyber Fundamentals 1** provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
 
-Here’s what you’ll gain—a toolkit that will empower you throughout your entire career:
+Here’s what you’ll gain, a toolkit that will empower you throughout your entire career:
 
 ---
 
@@ -155,7 +155,7 @@ Security at scale cannot be manual. Automating repetitive tasks, scheduled scans
 
 #### ☁️ Cloud Security & DevOps
 
-Leading cloud platforms—**AWS, Azure, Google Cloud (GCP)**—and container technologies like **Docker** and **Kubernetes** are built on Linux. Securing, deploying, and managing applications in these environments means using the Linux CLI, managing permissions, and controlling deployments with code.
+Leading cloud platforms—**AWS (Amazons Cloud SOlution), Azure (Microsofts Cloud Solution), GCP (Googles Cloud solution) **—and container technologies like **Docker** and **Kubernetes** are built on Linux. Securing, deploying, and managing applications in these environments means using the Linux CLI, managing permissions, and controlling deployments with code.
 
 - **Example:** Creating and securing a cloud server, writing startup scripts, and troubleshooting deployment issues demand a strong Linux foundation.
 
@@ -177,7 +177,7 @@ The journey to becoming an advanced security professional starts here. The tools
 
 This course is just the first step on your cybersecurity journey. The field is incredibly broad, and there are **many different paths** you can take depending on your interests, skills, and goals.
 
-Over the coming weeks, you’ll get an introduction to the many roles and specialties within cybersecurity, including:
+In our next lesson, you’ll get an introduction to the many roles and specialties within cybersecurity, including:
 
 - **Offensive Security (Red Teaming/Penetration Testing):** Professionals who think like attackers—testing systems for weaknesses before the bad guys do.
 - **Defensive Security (Incident Response, Blue Team):** Guardians who defend, detect, and respond to threats—keeping systems and data safe.

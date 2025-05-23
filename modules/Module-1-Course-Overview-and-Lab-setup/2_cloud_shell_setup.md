@@ -72,24 +72,12 @@ Google Cloud Shell is much more than just a browser-based terminal—it’s a po
 - **Sandbox projects:** Try out deploying web servers, learning basic networking, or testing cloud APIs without affecting your personal computer.
 - **Free monthly quota:** Run your labs without worrying about unexpected charges (just use the free tier).
 
----
-
-### 6. **Collaborate and Share Code**
-
-- **Git and GitHub:** Use git to version control your code, clone public repositories, or push your scripts to GitHub.
-- **Copy/share code snippets:** Collaborate with classmates by exchanging scripts and config files.
 
 ---
 
-### 7. **Experiment Boldly—Break It and Fix It**
+### 6. **Experiment Boldly—Break It and Fix It**
 
 - **No-risk learning:** Make mistakes, try new installations, or practice risky commands—if things break, it’s easy to reset your environment or just start over.
-
----
-
-### 8. **Automate and Schedule Tasks**
-
-- **Practice cron jobs:** Use Cloud Shell to set up automated tasks and scheduled jobs, perfect for scripting learners.
 
 ---
 

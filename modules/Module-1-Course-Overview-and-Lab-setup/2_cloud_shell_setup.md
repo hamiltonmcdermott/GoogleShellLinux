@@ -128,7 +128,7 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 
 ### Tour of the Google Cloud Shell
 
-# 🖥️ Exploring Google Cloud Shell: GUI Tour (Sections 2-4)
+# 🖥️ Exploring Google Cloud Shell: Interface Tour (Sections 2-4)
 
 Welcome to the heart of your new cloud-based Linux environment! In this lesson, you'll take a guided tour through the main interface of [Google Cloud Shell](https://shell.cloud.google.com/), focusing on three crucial sections: the **File Menu Options**, the **Cloud Shell Toolbar**, and the **Main Terminal Window**.
 

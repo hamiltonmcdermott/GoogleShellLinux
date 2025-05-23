@@ -360,7 +360,11 @@ sudo apt update
 
 Breaking down the command:
 
--   `sudo`: This stands for "SuperUser DO." It lets you run commands with administrator rights (which are required to update software lists and install programs).
+-   `sudo`: This stands for "SuperUser DO." It lets you run commands with administrator rights (which are required to update software lists and install programs in our environment).
+
+  > **Note:**  
+  > `sudo` will be explained and covered in much more detail in an upcomming lesson.  For now, just note it is used before certain commands to help complete tasks with more privileges.
+
 -   `apt`: This is the package manager for many Linux distributions, including Ubuntu and Debian. It helps you find, install, update, and remove software.
 -   `update`: This sub-command tells `apt` to update its local database with the latest information about available software from configured sources.
 

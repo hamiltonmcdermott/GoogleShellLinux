@@ -336,7 +336,7 @@ On Linux, **installing a program** means adding new software to your system, so 
 - Utilities for viewing or managing files
 - Fun programs and games
 
-Linux systems do not come with every program pre-installed. Instead, you add what you need using special installation commands.
+Linux systems do not come with every program pre-installed. Instead, you add what you need using special installation commands. Think of it like your phone, where you have to add apps and programs yourself.
 
 ### Why Install Programs from the Terminal?
 

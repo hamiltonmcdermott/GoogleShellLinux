@@ -366,7 +366,7 @@ Breaking down the command:
   > `sudo` will be explained and covered in much more detail in an upcomming lesson.  For now, just note it is used before certain commands to help complete tasks with more privileges.
 
 -   `apt`: This is the package manager for many Linux distributions, including Ubuntu and Debian. It helps you find, install, update, and remove software.
-  - *Think of apt as the Apple app store or the Google Play store, except for apps for your Linux environment*
+   - *Think of **apt** as the Apple app store or the Google Play store, except for apps for your Linux environment*
 -   `update`: This sub-command tells `apt` to update its local database with the latest information about available software from configured sources.
 
 In short: This command refreshes your computer's knowledge of available programs and updates.

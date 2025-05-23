@@ -2,7 +2,13 @@
 
 ## What is Google Cloud Shell?
 
-**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
+**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Debian based Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
+
+## Wait, what is Linux, and what does it mean it’s Debian based?
+
+**Linux** is an operating system—just like Windows or macOS—that runs programs and manages files on many computers and servers around the world.  
+**Debian** is a popular type (or "distribution") of Linux. When we say something “runs Debian" or is "debian based," it means the computer is using Debian as its version of Linux, which controls how it works and what commands you use.
+
 
 ## What is the Linux Command Line?
 
@@ -365,7 +371,7 @@ Breaking down the command:
   > **Note:**  
   > `sudo` will be explained and covered in much more detail in an upcomming lesson.  For now, just note it is used before certain commands to help complete tasks with more privileges.
 
--   `apt`: This is the package manager for many Linux distributions, including Ubuntu and Debian. It helps you find, install, update, and remove software.
+-   `apt`: This is the package or application manager for the version of Linux we are in, **Debian**. It helps you find, install, update, and remove software. There are different package managers for different versions of Linux.
  > **Note:**   Think of **apt** as the Apple app store or the Google Play store, except for apps for your Linux environment
 -   `update`: This sub-command tells `apt` to update its local database with the latest information about available software from configured sources.
 
@@ -489,7 +495,7 @@ For each program you pick:
 
 - Figure out which command(s) to use to install it.  
   *(Hint: Search “install `<program>` on Linux”, or check the program's official page.)*
-- Your computer might have **Ubuntu, Debian, Pop!_OS, or similar**. Search accordingly!
+
 
 ---
 
@@ -531,7 +537,7 @@ For each program, write down:
 ## 🕵️‍♂️ Hints & Help
 
 - Use a search engine:
-  - `how to install <program name> on ubuntu`
+  - `how to install <program name> on debian`
 - If you get stuck, write down your error—you may be able to solve it with a quick search!
 
 ---

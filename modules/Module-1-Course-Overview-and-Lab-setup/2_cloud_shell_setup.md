@@ -8,6 +8,8 @@
 
 **Linux** is an operating system—just like Windows or macOS—that runs programs and manages files on many computers and servers around the world.  
 **Debian** is a popular type (or "distribution") of Linux. When we say something “runs Debian" or is "debian based," it means the computer is using Debian as its version of Linux, which controls how it works and what commands you use.
+> **Note:**  
+> In an upcoming module, we’ll further cover Linux distributions and how they differ,  and how to choose the right one for your needs.
 
 
 ## What is the Linux Command Line?

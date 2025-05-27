@@ -132,8 +132,7 @@ Review the following statistics:
   - **IT support specialists**, **computer help desk specialists**, and other similar titles are entry-level jobs for all cybersecurity domains. 
     
   - **Systems administrator** and **network administrator** jobs are also entry-level jobs in the networking space. 
-    
-      - Technical cybersecurity roles require a strong foundation in networking, which our program covers. We also provide relevant cybersecurity context to our networking modules, so they are still relevant for those who already have sysadmin or networking experience. These roles are within reach for career switchers and starters.
+
     
       - Networking roles focus on configuring and maintaining networks, and often include security-related tasks, such as monitoring logs, implementing firewalls, and maintaining network-based backups. 
 
@@ -171,7 +170,7 @@ Review the following statistics:
 
   - **Chief information officers (CIO)** and **chief information security officers (CISO)** are advanced managerial roles in cybersecurity. Certifications such as CISSP+ are often required.
 
-  - Explain that the cybersecurity landscape is constantly changing, and new jobs are regularly being created (i.e., integrating artificial intelligence and machine learning into cyber). Examples of emerging cybersecurity jobs include:
+  - The cybersecurity landscape is constantly changing, and new jobs are regularly being created (i.e., integrating artificial intelligence and machine learning into cyber). Examples of emerging cybersecurity jobs include:
 
     - **IoT security specialist:** As the Internet of Things (IoT) continues to expand, the need for specialists who can secure connected devices is increasing. IoT security specialists focus on protecting networks that include smart devices in homes, factories, and cities from attacks and vulnerabilities.
 
@@ -207,7 +206,7 @@ Certification is especially useful when you’re just starting out or pivoting f
 
 ### Introduction to Information Security Certifications 
 
-Certifications provide prospective professionals an advantage in the information security job market. They tell potential employers that the candidate has the specific skill sets needed to perform daily tasks associated on the job. Point out that earning your certification has the following additional benefits:
+Certifications provide prospective professionals an advantage in the information security job market. They tell potential employers that the candidate has the specific skill sets needed to perform daily tasks associated on the job. Earning your certification has the following additional benefits:
 
 1. Further education 
     - While preparing for a certification, even before the certification is formally awarded, individuals learn new skills related to the subjects covered in the certification. While achieving credentials is often the objective, the material learned studying for the exam can expand upon existing knowledge and improve job performance.
@@ -260,28 +259,24 @@ Below is only a partial list of potential cybersecurity certifications to pursue
 **GIAC Security Essentials (GSEC)** is a certification offered by the Global Information Assurance Certification (GIAC).
 
 - GSEC covers a broad spectrum of topics ranging from active defense to cryptography.
-- We will not cover GSEC this week. Share the following link in case students are interested: https://www.giac.org/certification/security-essentials-gsec.
-    
     
 **Systems Security Certified Professional (SSCP)** is a certification offered by ISC2.
 
 - SSCP covers security best practices for setting up, monitoring, and administering IT infrastructure.
 - While SSCP is one of the entry-level certifications offered by (ISC)², they do request one year of professional cybersecurity experience.
-- We will not cover SSCP this week. Share the following link in case students are interested: https://www.isc2.org/Certifications/SSCP.
   
-Explain that while it is not recommended for security professionals to obtain multiple beginner cybersecurity certifications, many professionals do obtain the Security+ and the CEH, since they cover different domains.   
+While it is not recommended for security professionals to obtain multiple beginner cybersecurity certifications, many professionals do obtain the Security+ and the CEH, since they cover different domains.   
 
-- Ask the class if they have any questions about cybersecurity beginner certifications before proceeding to advanced and specialized certifications.
             
 For many cyber professionals, the next step in advancing a career is obtaining advanced and specialized certifications. 
   
 ### Advanced Cybersecurity Certifications
 
-Explain that there are several advanced cybersecurity certifications that do not have a specialized focus.
+There are several advanced cybersecurity certifications that do not have a specialized focus.
 
   - Many of these are obtained by cybersecurity managers.
   
-Introduce the following advanced certifications:  
+Note the following advanced certifications:  
 
 **Certified Information Systems Security Professional (CISSP)** is an advanced certification offered by ISC2.
 
@@ -290,17 +285,14 @@ Introduce the following advanced certifications:
 **Certified Information Security Manager (CISM)** is a certification offered by ISACA.
 
 - It covers information security management topics.
-- We will not cover CISM this week. Share the following link in case students are interested: https://www.isaca.org/credentialing/cism.
 
 ## Specialized Certifications
 
-Explain that there are hundreds of specialized certifications available for those interested in mastering their specific cybersecurity domain.
+There are hundreds of specialized certifications available for those interested in mastering their specific cybersecurity domain.
 
 **Offensive Security Certified Pentester (OSCP)** is a specialized pen testing certification offered by Offensive Security. 
 
 - It is a hands-on penetration testing exam consisting of two parts: a 24-hour penetration testing exam and a documentation report due 24 hours after the exam.
-
-- Share the following link in case students are interested: https://www.offensive-security.com/pwk-oscp/.
     
 **Certified Information Privacy Professional (CIPP)** is a specialized privacy certification offered by IAPP.
 
@@ -314,7 +306,7 @@ Explain that there are hundreds of specialized certifications available for thos
 
 - https://www.opentext.com/products-and-solutions/services/training-and-learning-services/encase-training/examiner-certification.
 
-As you begin your cybersecurity journey, it’s natural to focus on Security+ as your first certification, it’s foundational, widely recognized, and covers a broad range of essential topics. But it’s not the only starting point. There are several other beginner-friendly certifications that also provide solid grounding in cybersecurity domains, and some of them may align more closely with your specific interests. Before we explore advanced and specialized paths, we’ll take a moment to introduce a few of these alternative entry-level certifications so you can begin thinking about what fits your goals best.
+As you begin your cybersecurity journey, it’s natural to focus on Security+ as your first certification, it’s foundational, widely recognized, and covers a broad range of essential topics. But it’s not the only starting point. There are several other beginner-friendly certifications that also provide solid grounding in cybersecurity domains, and some of them may align more closely with your specific interests. Before you explore advanced and specialized paths, take a moment to note a few of these alternative entry-level certifications so you can begin thinking about what fits your goals best.
 
 Certifications like the **Certified Ethical Hacker (CEH)** and **GIAC Security Essentials (GSEC)** offer generalist training while leaning into different aspects of the field—penetration testing and defensive operations, respectively. Likewise, the **Systems Security Certified Practitioner (SSCP)** from ISC2 introduces best practices for system and network administration with a security lens. While each has its own strengths and focus areas, it’s important to understand that stacking multiple beginner certifications is usually unnecessary. However, many professionals do pair Security+ with CEH to complement foundational knowledge with ethical hacking skills.
 
@@ -359,7 +351,6 @@ Now that you’ve explored entry-level certifications and seen how they align wi
 
 In this activity, you’ll take a closer look at the certification landscape and tailor it to your personal interests. Start by identifying a general cybersecurity certification and a management-focused certification to establish a solid baseline. Then, dive deeper into a domain that excites you—whether that’s cloud security, threat intelligence, application security, or another area you want to explore. You’ll use publicly available resources to research relevant certifications and evaluate what skills, experience, or prerequisites they require.
 
-As you reflect in the Advanced Certs, consider how your selected certifications might stack over time. Could one lead naturally into the next? Do they reflect where you want to be in one year, or five? When you’re done, be ready to share your discoveries—especially with others who have similar interests. Collaborating on research can help expand everyone’s view of the cybersecurity terrain and reveal new possibilities you might not have found alone.
 
 - [Wikipedia: List of InfoSec Certifications](https://en.wikipedia.org/wiki/List_of_computer_security_certifications)
 
@@ -672,7 +663,7 @@ In this activity, you’ll either create or update your LinkedIn profile to refl
 
 ### Conclusion
 
-As we close out this module on cybersecurity career preparation, it’s important to reflect on the journey you’ve just begun. Cybersecurity isn’t a single path, it’s a sprawling network of domains, disciplines, and opportunities. From SOC analysts to penetration testers, each role plays a critical part in defending and understanding the digital world. This module was designed to help you map that terrain, giving you a clearer sense of the roles available and the steps required to get there.
+As you close out this module on cybersecurity career preparation, it’s important to reflect on the journey you’ve just begun. Cybersecurity isn’t a single path, it’s a sprawling network of domains, disciplines, and opportunities. From SOC analysts to penetration testers, each role plays a critical part in defending and understanding the digital world. This module was designed to help you map that terrain, giving you a clearer sense of the roles available and the steps required to get there.
 
 Throughout the module, you’ve explored how industry certifications serve as practical milestones in your development. Security+, CEH, SSCP, and many others not only validate your knowledge but open doors to new opportunities. But the real takeaway here is not just which certifications you pursue, it’s how you approach your learning with intent. By aligning your study and training with your desired role, you begin crafting a strategic path rather than wandering through options.
 

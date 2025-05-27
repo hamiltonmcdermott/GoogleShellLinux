@@ -48,15 +48,15 @@ As you look through the Mindmap at [Source: TaoSecurity](https://taosecurity.blo
 
 Here are just a small subsection of options you can pursue:
 
-- **Security architecture:** A unified security design that addresses the necessities and potential risks involved in a certain scenario or environment. It also specifies when and where to apply security controls. The design process is generally reproducible. ([Source](https://www.oreilly.com/library/view/effective-cybersecurity-a/9780134772929/))
+- **Security architecture:** A unified security design that addresses the necessities and potential risks involved in a certain scenario or environment. It also specifies when and where to apply security controls. The design process is generally reproducible.
+  
+- **Security operations:** The process that identifies critical information to determine if friendly actions can be observed by enemy intelligence and if information obtained by adversaries could be useful to them, and then executes selected measures that eliminate or reduce adversary exploitation of friendly critical information. 
 
-- **Security operations:** The process that identifies critical information to determine if friendly actions can be observed by enemy intelligence and if information obtained by adversaries could be useful to them, and then executes selected measures that eliminate or reduce adversary exploitation of friendly critical information. ([Source](https://fas.org/irp/doddir/dod/jp3_13_3.pdf))
+- **Governance:** The framework for managing performance and risk, oversight of compliance and control responsibilities, and defining the cyber mission by mapping the structure, authority, and processes to create an effective program. 
 
-- **Governance:** The framework for managing performance and risk, oversight of compliance and control responsibilities, and defining the cyber mission by mapping the structure, authority, and processes to create an effective program. ([Source](https://bluelance.com/cybersecurity-governance))
+- **Physical security:** The protection of personnel, hardware, software, networks, and data from physical actions and events that could cause serious loss or damage to an enterprise, agency, or institution. This includes protection from fire, flood, natural disasters, burglary, theft, vandalism, and terrorism. 
 
-- **Physical security:** The protection of personnel, hardware, software, networks, and data from physical actions and events that could cause serious loss or damage to an enterprise, agency, or institution. This includes protection from fire, flood, natural disasters, burglary, theft, vandalism, and terrorism. ([Source](https://books.google.com/books/about/HIMSS_Dictionary_of_Healthcare_Informati.html?id=AEowBQAAQBAJ))
-
-- **Threat intelligence:** Evidence-based knowledge, including context, mechanisms, indicators, implications, and actionable advice, about an existing or emerging threat to assets, which can be used to inform decisions about responding to that threat. ([Source](https://www.gartner.com/en/documents/2487216/definition-threat-intelligence))
+- **Threat intelligence:** Evidence-based knowledge, including context, mechanisms, indicators, implications, and actionable advice, about an existing or emerging threat to assets, which can be used to inform decisions about responding to that threat. 
 
 - **Career development:** Training of future cybersecurity professionals.
 

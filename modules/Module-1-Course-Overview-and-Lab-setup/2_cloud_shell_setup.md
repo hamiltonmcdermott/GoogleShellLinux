@@ -159,29 +159,29 @@ Here are a few of the most useful options under the **File** dropdown:
 
 ### Save (`Ctrl+S` or `Cmd+S`)
 
-- **What:** Write your current changes to disk.
-- **Why:** Prevents losing work—do this frequently!
+- **What it does:** Write your current changes to disk.
+- **Why its helpful:** Prevents losing work—do this frequently!
 
 ---
 
 ### Save As...
 
-- **What:** Create a copy of your file under a different name or location.
-- **Why:** Useful for versioning (like `script_v2.sh`) or making a backup before making major changes.
+- **What it does:** Create a copy of your file under a different name or location.
+- **Why its helpful:** Useful for versioning (like `script_v2.sh`) or making a backup before making major changes.
 
 ---
 
 ### Open File...
 
-- **What:** Open any file saved in your Cloud Shell environment.
-- **Why:** Lets you start working again on older files or see previous work.
+- **What it does:** Open any file saved in your Cloud Shell environment.
+- **Why its helpful:** Lets you start working again on older files or see previous work.
 
 ---
 
 ### Open Recent
 
-- **What:** Shows your most recently accessed files.
-- **Why:** Fast way to continue working on recently closed files without searching for them.
+- **What it does:** Shows your most recently accessed files.
+- **Why its helpful:** Fast way to continue working on recently closed files without searching for them.
 
 ---
 
@@ -400,7 +400,8 @@ What will happen:
 
 -   Your computer will download and set up `cmatrix`.
 -   You may be asked [Y/n] to confirm the installation---type `Y` and press Enter.
--   (If a language selection appears, entering `35` will set it to English.)
+  -   (If a language selection appears, entering `35` will set it to English.)
+-   You also may be prompted one more time for Keyboard layout. Selection is “1”
 
 * * * * *
 
@@ -485,7 +486,7 @@ Here are your options:
 - `neofetch`  
 - `sl`  
 - `figlet`  
-- `cowsay`
+
 
 Choose **any 3** you think look fun or interesting!
 
@@ -513,7 +514,7 @@ For each of your 3 programs:
 
 3. **Run and Experiment**  
     - Run the program. What does it do? Can you make it do something fun or interesting?
-    - If it’s interactive, try stopping it (Hint: Usually `Ctrl + C`).
+    - If it’s interactive, try stopping it (Hint: Usually `Ctrl + C` or `q`).
 
 ---
 

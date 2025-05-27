@@ -124,10 +124,6 @@ Review the following statistics:
   - 60% of enterprises report experiencing difficulties in retaining qualified cybersecurity professionals.  
   
   - 82% of respondents believe that leadership sees value in conducting cyber-risk assessments (but only 41% perform annual assessments).
- 
-- Also, according to [ISC2](https://www.isc2.org/Insights/2023/11/ISC2-Cybersecurity-Workforce-Study-Looking-Deeper-into-the-Workforce-Gap?queryID=389b9de4d6af04b8a045c6bcdcc4a64c) (2018), 87% of all cybersecurity professionals started their careers in a different field. This means that the majority of cybersecurity professionals have backgrounds similar to your students.
-
-Transition to a discussion of career pathways and explain that, while it’s possible to jump between levels, in general the cybersecurity industry wants candidates with proven experience when hiring. If you’re new to the field, you will need to put in work to get started.
 
 - However, it's important to note that because of the increased demand for security professionals, you can probably skip some of the years of required experience for certain jobs. Complete beginners can get jobs as network administrators, SOC analysts, and security analysts. 
 

@@ -187,7 +187,6 @@ You are now "inside" your capstone Linux server.
 
 -   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal (unless your instructor says otherwise).
 -   Always double-check your instructions to make sure you're saving files in the correct locations.
--   If you're unsure whether your changes are persistent, ask your instructor or TA.
 
 * * * * *
 

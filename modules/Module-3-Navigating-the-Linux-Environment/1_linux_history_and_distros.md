@@ -21,7 +21,7 @@ By the end of this module, you will be able to:
 
 * * * * *
 
-01\. Self-Study: Why Linux? 
+Self-Study: Why Linux? 
 ----------------------------------------
 
 #### Read & Reflect
@@ -49,12 +49,12 @@ No matter your answer, a deep understanding of Linux is essential!
 
 * * * * *
 
-02\. Self-Study: Unix & Linux History -- A Deep Dive 
+Self-Study: Unix & Linux History -- A Deep Dive 
 ----------------------------------------------------------------
 
 In this section, you’ll explore the fascinating origins and evolution of Unix and Linux—the powerful operating systems that shape today’s technology landscape. By understanding where Linux comes from and how its community-driven philosophy grew, you’ll gain insight into why Linux has become the backbone of everything from web servers to smartphones and smart devices. This historical perspective will help you appreciate not only the technical features of Linux, but also the ideals of openness and collaboration that continue to influence IT, cybersecurity, and software development across the globe.
 
-#### Section A: The Origins: UNIX (1969--1990)
+#### The Origins: UNIX (1969--1990)
 
 -   1969: A handful of AT&T Bell Labs engineers, notably Ken Thompson and Dennis Ritchie, frustrated with the complexity and licensing of previous operating systems like Multics, set out to design a clean, flexible, multiuser OS: Unix.
 -   Their goals: minimalism, modularity, and portability between hardware.
@@ -64,19 +64,19 @@ In this section, you’ll explore the fascinating origins and evolution of Unix 
 -   1980s: Commercial vendors (Sun, HP, IBM, DEC) each released proprietary Unix systems, often incompatible with one another, leading to "Unix wars."
 -   Proprietary restrictions: Unix source code became expensive or restricted for commercial use.
 
-#### Section B: Free Software and the GNU Project
+#### Free Software and the GNU Project
 
 -   1983: Richard Stallman and the Free Software Foundation started the GNU Project---building free, open, Unix-compatible software: compilers, shells, core utilities.
 -   License: The GNU General Public License (GPL) ensured continued openness and collaboration.
 -   By the end of the `80s, GNU had almost everything needed for an OS---except the kernel (the central piece).
 
-#### Section C: The Birth of Linux
+#### The Birth of Linux
 
 -   1991: In Finland, student Linus Torvalds released the initial version of a Unix-like kernel, "Linux," inspired by the limitations of his university's computers.
 -   He combined his kernel with GNU userland tools: the result was the first fully free, open-source Unix-like OS---GNU/Linux (often just called "Linux" for short).
 -   Rapid adoption: The open model encouraged passionate volunteers worldwide to contribute. Portability, community, and the spirit of "free software" attracted researchers, hobbyists, and soon, corporations.
 
-#### Section D: Growth and the Modern Era (1990s--Today)
+#### Growth and the Modern Era (1990s--Today)
 
 -   1990s--2000s: Linux matured, with community and enterprise distros appearing: Debian, Red Hat, Slackware, and others.
 -   Linux for the masses: In the 2000s, distros like Ubuntu made Linux more accessible.
@@ -116,7 +116,7 @@ In summary: FOSS and open source tools are the foundation of modern cybersecurit
 
 * * * * *
 
-### Section E:What is an Operating System?
+### What is an Operating System?
 
 An Operating System (OS) is the core software that manages hardware resources, provides basic services for all programs, and allows users and software to interact with the device.
 
@@ -255,7 +255,7 @@ Both are based on Debian, which is respected for stability and flexibility.
 
 * * * * *
 
-### Section F: Why Learn the Command Line?
+###  Why Learn the Command Line?
 
 Even though Linux GUIs are available, in security, cloud, and IT work, you will mostly use the command line. Most servers have no GUI ("headless"). Command-line skills are essential for remote administration, automation, and forensics.
 
@@ -263,7 +263,7 @@ Quick Reflection: Why might a company *not* want a GUI on its servers? (Hint: Se
 
 * * * * *
 
-### Section G: Optional Reading/Viewing
+### Optional Reading/Viewing
 
 -   [History of Unix (Wikipedia)](https://en.wikipedia.org/wiki/History_of_Unix)
 -   [A Brief History of Linux](https://opensource.com/article/18/8/history-linux)
@@ -361,7 +361,7 @@ Linux Distribution Research -- Solution
 
 * * * * *
 
-Step 2: Distribution Questions
+Distribution Questions
 ------------------------------
 
 1\. Which distribution is most flexible and best suited for day-to-day and administrative tasks? Debian is known for its flexibility and stability, making it ideal for both server and workstation tasks. However, Ubuntu (based on Debian) is often chosen for its ease of use and large community support, which also makes it well-suited for day-to-day and administrative tasks.
@@ -379,7 +379,7 @@ Step 2: Distribution Questions
 
 * * * * *
 
-Step 3: Distribution Use Cases
+Distribution Use Cases
 ------------------------------
 
 Central Data Server (Sensitive HR & Payroll Data, No GUI): Recommended: Red Hat Enterprise Linux (RHEL) or CentOS Reason: RHEL and CentOS offer enterprise-grade security, SELinux integration for enforcing security policies, and are widely used in critical business environments.

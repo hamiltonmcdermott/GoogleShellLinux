@@ -21,7 +21,7 @@ By the end of this module, you will be able to:
 
 * * * * *
 
-Self-Study: Why Linux? 
+Why Linux? 
 ----------------------------------------
 
 #### Read & Reflect
@@ -49,7 +49,7 @@ No matter your answer, a deep understanding of Linux is essential!
 
 * * * * *
 
-Self-Study: Unix & Linux History -- A Deep Dive 
+Unix & Linux History -- A Deep Dive 
 ----------------------------------------------------------------
 
 In this section, you’ll explore the fascinating origins and evolution of Unix and Linux—the powerful operating systems that shape today’s technology landscape. By understanding where Linux comes from and how its community-driven philosophy grew, you’ll gain insight into why Linux has become the backbone of everything from web servers to smartphones and smart devices. This historical perspective will help you appreciate not only the technical features of Linux, but also the ideals of openness and collaboration that continue to influence IT, cybersecurity, and software development across the globe.

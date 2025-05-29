@@ -1,5 +1,5 @@
-Exploring the Linux File System Structure --- A Guided Hands-On Walkthrough
-=========================================================================
+Exploring the Linux File System Structure 
+=========================================
 
 * * * * *
 

@@ -122,6 +122,8 @@ Write your answers in a short paragraph for each technology. Focus on being clea
 
 ### Defining the CIA Triad
 
+!CIA Triad Image should go here
+
 The CIA Triad is one of the most fundamental concepts in cybersecurity, and no—it has nothing to do with spies or secret agents. CIA stands for **Confidentiality, Integrity, and Availability** The three core principles that guide how we protect information and systems. These principles act like a compass, helping cybersecurity professionals make decisions about where to focus their defenses and how to respond when things go wrong.
 
 Each part of the triad addresses a different kind of risk. **Confidentiality** means keeping information secret and ensuring only authorized people have access. **Integrity** is about making sure that data isn’t changed, tampered with, or corrupted without permission. And **Availability** ensures that systems and data are accessible when needed. Together, these principles help us evaluate and prioritize security efforts in real-world scenarios, from protecting personal health data to keeping banking systems online during a cyberattack.

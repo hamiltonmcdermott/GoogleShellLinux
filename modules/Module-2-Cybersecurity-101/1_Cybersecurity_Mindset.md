@@ -237,6 +237,8 @@ This next activity will help you develop that "security mindset." By putting you
 
 ### Activity: The Unattended iPhone
 
+!Picture of a thief Stealing a phone
+
 #### Scenario
 
 Imagine the following situation:

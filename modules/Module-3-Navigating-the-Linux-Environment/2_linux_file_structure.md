@@ -35,6 +35,8 @@ Tip: Use `pwd` ("print working directory") any time to display your current loca
 
 * * * * *
 
+!Place an image here of the file directory structure
+
 Section 2: Exploring the Root Directory `/`
 -------------------------------------------
 

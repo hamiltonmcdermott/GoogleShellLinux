@@ -44,8 +44,6 @@ Let's start this section with a quote about entering the cybersecurity field fro
 
 The field of cybersecurity is so vast that it is often hard to get straightforward advice on how to enter the industry. This is because the advice of each professional will vary depending on their background and tastes.
 
-As you look through the Mindmap at [Source: TaoSecurity](https://taosecurity.blogspot.com/2017/03/cybersecurity-domains-mind-map.html), you will notice that the sheer number of potential career opportunties in cybersecurity is huge.  
-
 Here are just a small subsection of options you can pursue:
 
 - **Security architecture:** A unified security design that addresses the necessities and potential risks involved in a certain scenario or environment. It also specifies when and where to apply security controls. The design process is generally reproducible.

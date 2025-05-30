@@ -88,6 +88,9 @@ Linux organizes its files into a set of major directories, each with a specific,
 
 The `/etc` directory is a *crucial* area of the filesystem. It contains all system-wide configuration files and directories that tell your system how to behave, how services should run, and who is allowed to use what.
 
+> Tip:
+> etc is often pronounced “Etsy” like the online retailer
+
 #### Key Files for Cybersecurity: /etc/passwd and /etc/shadow
 
 * * * * *

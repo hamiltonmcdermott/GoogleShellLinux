@@ -368,16 +368,6 @@ Record your findings!
 -   Write down one directory or file that surprised you or that you want to learn more about.
 -   Why do you think it's important to know what files and directories exist on your system?
 
-* * * * *
-
-Submission
-----------
-
--   Your list of files and directories explored.
--   Notes/research on each unknown or important file you found.
--   Your completed directory tree map.
--   Your reflection.
--   (Optional) Bonus findings for `/proc` and `/boot`.
 
 * * * * *
 

@@ -223,6 +223,9 @@ Linux File System Exploration Activity
 
 Objective: Practice using `ls` and `cd` to navigate the Linux file system. Discover important directories and files, research unfamiliar items, build a directory map, and explore some advanced system directories.
 
+> Tip:
+> While `cd` can be used to navigate into a directory, you can use `cd ..` to navigate out of a directory.
+
 * * * * *
 
 Instructions

@@ -34,7 +34,7 @@ Section 1: Understanding Basic Navigation Commands
 Tip: Use `pwd` ("print working directory") any time to display your current location in the file system.
 
 > Note:
-> The terms `directories` and `directories` can be used interchangeably.
+> The terms `folders` and `directories` can be used interchangeably.
 
 * * * * *
 

@@ -120,7 +120,7 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
     -   Any user can read `/etc/passwd` (this is required for the system to operate normally).
     -   Attackers sometimes add "backdoor" user accounts here to ensure persistent access.
 
-> Hands-on: Run: `ls -l /etc/passwd` (check permissions), and `less /etc/passwd` (see the contents).
+
 
 * * * * *
 
@@ -142,7 +142,6 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
     -   Strong permissions (typically `-rw-r----- root shadow`) are vital. Any misconfiguration can expose all user credentials.
     -   Forensic analysts check timestamps, new accounts, or suspicious password hashes here after suspected breaches.
 
-> Hands-on: Run: `ls -l /etc/shadow` (You'll notice only root can read it.) Try: `sudo less /etc/shadow` (if you have administrator access).
 
 * * * * *
 

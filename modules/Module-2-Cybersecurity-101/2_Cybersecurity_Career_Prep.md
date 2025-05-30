@@ -11,7 +11,7 @@ But technical skills alone donâ€™t define success in cybersecurity. Soft skillsâ
 ---
 
 
-### Class Objectives
+### Module Objectives
 
 By the end of this module, you will be able to:
 

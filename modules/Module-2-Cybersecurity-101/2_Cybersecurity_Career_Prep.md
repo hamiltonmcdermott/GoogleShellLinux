@@ -115,14 +115,6 @@ Review the following statistics:
 
 - According to [the US Bureau of Labor Statistics](https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm), there will be a 35% growth in employment for Information Security Analysts between the years 2021 and 2031. 
 
-- The 2022 State of Cybersecurity report by [ISACA](https://www.isaca.org/-/media/files/isacadp/project/isaca/resources/infographics/state-of-cybersecurity-2022-part-1-infographic_0322.pdf?utm_source=twitter.com/thewebvy) states:
-
-  - 63% of respondent enterprises have unfilled cybersecurity positions.
-
-  - 60% of enterprises report experiencing difficulties in retaining qualified cybersecurity professionals.  
-  
-  - 82% of respondents believe that leadership sees value in conducting cyber-risk assessments (but only 41% perform annual assessments).
-
 - However, it's important to note that because of the increased demand for security professionals, you can probably skip some of the years of required experience for certain jobs. Complete beginners can get jobs as network administrators, SOC analysts, and security analysts. 
 
 - Let's look at some common job titles and where they fit in different pathways.

@@ -234,7 +234,7 @@ Instructions
 Rules:
 
 -   Use only the `ls` and `cd` commands to navigate.
--   When you find a file you don't recognize or that seems important, write down its name and use the web or man pages to briefly research what it does.
+-   When you find a file you don't recognize or that seems important, write down its name and use the web to briefly research what it does.
 
 * * * * *
 

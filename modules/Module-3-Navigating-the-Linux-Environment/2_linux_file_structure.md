@@ -8,7 +8,7 @@ Introduction
 
 Welcome to your hands-on introduction to the Linux file system! In this lesson, you'll learn how Linux organizes its files and why this structure is crucial---especially for anyone interested in IT or cybersecurity. Navigating and understanding the Linux directory structure will help you spot misconfigurations, find evidence of cyberattacks, or simply locate your own files with ease.
 
-In this lesson, we’ll introduce you to two essential Linux commands—cd (change directory) and ls (list directory contents). You’ll use these foundational commands right away as you explore key files and folders on a Linux system. Don’t worry if you’re not familiar with them yet; for this activity, we’ll provide simple instructions to help you get started. In our upcoming lesson, we’ll dive much deeper into how these and many other Linux commands work so you can confidently navigate and manage systems on your own.  You'll even create a visual directory map and explore some advanced system directories as a bonus!
+In this lesson, we’ll introduce you to two essential Linux commands—cd (change directory) and ls (list directory contents). You’ll use these foundational commands right away as you explore key files and directories on a Linux system. Don’t worry if you’re not familiar with them yet; for this activity, we’ll provide simple instructions to help you get started. In our upcoming lesson, we’ll dive much deeper into how these and many other Linux commands work so you can confidently navigate and manage systems on your own.  You'll even create a visual directory map and explore some advanced system directories as a bonus!
 
 * * * * *
 
@@ -24,17 +24,17 @@ Section 1: Understanding Basic Navigation Commands
 
 ### `ls` --- List Directory Contents
 
--   Use to see what files and folders are inside a directory.
+-   Use to see what files and directories are inside a directory.
 -   Syntax: `ls [options] [directory]`
     -   `ls` (just the command alone) lists files where you are.
     -   `ls /home` lists what's inside `/home`.
     -   `ls -l` gives a more detailed listing with permissions.
-    -   `ls -a` shows hidden files and folders (those that start with a dot).
+    -   `ls -a` shows hidden files and directories (those that start with a dot).
 
 Tip: Use `pwd` ("print working directory") any time to display your current location in the file system.
 
 > Note:
-> The terms `folders` and `directories` can be used interchangeably.
+> The terms `directories` and `directories` can be used interchangeably.
 
 * * * * *
 
@@ -43,9 +43,9 @@ Tip: Use `pwd` ("print working directory") any time to display your current loca
 Section 2: Exploring the Root Directory `/`
 -------------------------------------------
 
-Before you can fully understand how Linux organizes its files and folders, it’s important to start at the very top of the file system: the root directory, represented simply as /. Every file and directory on a Linux system is connected back to this single “root” point, much like the trunk of a tree. In this section, we’ll begin our guided tour by stepping inside the root directory and examining what’s kept here. You’ll see how all major components of the operating system branch off from this hub, and you’ll start to recognize the key directories that you’ll encounter throughout your work with Linux.
+Before you can fully understand how Linux organizes its files and directories, it’s important to start at the very top of the file system: the root directory, represented simply as /. Every file and directory on a Linux system is connected back to this single “root” point, much like the trunk of a tree. In this section, we’ll begin our guided tour by stepping inside the root directory and examining what’s kept here. You’ll see how all major components of the operating system branch off from this hub, and you’ll start to recognize the key directories that you’ll encounter throughout your work with Linux.
 
-- The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other folders branching from it.
+- The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other directories branching from it.
 
 > Try:
 >
@@ -157,7 +157,7 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
 
 -   Purpose: Personal "space" for each user, with documents, downloads, custom settings, etc.
 -   Path: `/home/username` (e.g., `/home/alice`)
--   Security: Users generally can only access their own home directories. Sensitive documents are usually here, and attackers often target home folders for credential/data theft.
+-   Security: Users generally can only access their own home directories. Sensitive documents are usually here, and attackers often target home directories for credential/data theft.
 
 > Hands-on: Try: `ls /home` Try: `ls /home/yourusername`
 
@@ -313,7 +313,7 @@ Rules:
 1.  Go to `/tmp`:
     -   `cd /tmp`
     -   `ls`
-2.  Are any files or folders present? Pick one, write down its name, and try to figure out what type of program might use it.
+2.  Are any files or directories present? Pick one, write down its name, and try to figure out what type of program might use it.
 
 * * * * *
 

@@ -339,9 +339,11 @@ For a network administrator managing multiple users, especially across multiple 
 - If you inherited this system, how would you prioritize remediating these issues?
 - What password aging policy do you believe balances security and usability—and why?
 - How would you adapt this script for systems with service accounts or special access needs?
- 
 
-Now that you’ve identified which user accounts have weak or missing password policies, the next step is tightening control, starting with secure user account configuration. In the next section, you’ll learn how to create user accounts with enforced expiration rules, limit shell access for service accounts, and ensure each user adheres to a baseline of security from the moment they’re added to the system. It’s not just about finding problems—it’s about building systems that avoid them altogether.
+  
+Now that you’ve identified which user accounts have weak or missing password policies, the next step is tightening control, starting with secure user account configuration. In the next section, you’ll learn how to create user accounts with enforced expiration rules, limit shell access for service accounts, and ensure each user adheres to a baseline of security from the moment they’re added to the system. It’s not just about finding problems—it’s about building systems that avoid them altogether. 
+
+
 ---
 
 ### Secure User Account Configuration

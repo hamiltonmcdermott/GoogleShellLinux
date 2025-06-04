@@ -1,23 +1,25 @@
 # Module 6: Password Security and Secure Account Practices on Linux
 
+
 ## Overview
 
-mIn today’s increasingly digital world, passwords remain one of the most common, but also most vulnerable, forms of authentication. Despite advancements in biometrics and multifactor solutions, the humble password continues to guard everything from your email to critical infrastructure. This module begins by dissecting that thin line between a strong defense and a catastrophic breach, your password choices. You’ll explore not just how passwords work behind the scenes on a Linux system, but how attackers think when trying to break them.
+In today’s increasingly digital world, passwords remain one of the most common—yet also most vulnerable—forms of authentication. Despite advancements in biometrics and multifactor solutions, the humble password continues to guard everything from your email to critical infrastructure. This module begins by dissecting that thin line between a strong defense and a catastrophic breach: your password choices. You’ll explore not just how passwords work behind the scenes on a Linux system, but also how attackers think when trying to break them.
 
-Much of what makes a password weak is not the string itself, but the human behavior behind it. Password reuse, poor complexity, and a reliance on memory all feed into a cycle of vulnerability. If you’ve ever used the same password on more than one site, or know someone who has, you’ve already experienced the risk firsthand. Through real-world breach analysis and personal reflection, this module invites you to confront the consequences of password laziness head-on. Expect to walk away uncomfortable with your old habits—and empowered to build better ones.
+Much of what makes a password weak is not the string itself, but the human behavior behind it. Password reuse, poor complexity, and a reliance on memory all contribute to a cycle of vulnerability. If you’ve ever used the same password on more than one site—or know someone who has—you’ve already experienced the risk firsthand. Through real-world breach analysis and personal reflection, this module invites you to confront the consequences of password complacency head-on. Expect to walk away uncomfortable with your old habits—and empowered to build better ones.
 
 But awareness alone isn’t enough. To truly secure a system, you need to think like both the attacker and the defender. You’ll use tools like `john the ripper` to crack passwords in a controlled environment, revealing how quickly poor choices fall apart under pressure. Then you’ll pivot to hardening your own system, scripting password audits, and implementing aging policies that create friction for attackers while maintaining usability for real users. You’ll build scripts, tweak settings, and watch the lines of code become lines of defense.
 
 This isn’t about checking a box or memorizing theory. It’s about walking through a simulation that mirrors the choices system administrators and security professionals make every day:
+
 - What should a default password policy look like?
 - Who gets shell access?
-- How do you spot and fix account misconfigurations before they become entry points? 
-  
+- How do you spot and fix account misconfigurations before they become entry points?
+
 Each step in this lesson is designed to deepen your technical fluency and sharpen your instincts—two things that matter far more than memorizing flags and commands.
 
-By the end of this module, you’ll not only understand how passwords are stored, managed, and attacked on a Linux system; you’ll have the skills to evaluate and strengthen any environment you’re given. Most importantly, you’ll gain a personal lens: one that reexamines your own digital habits through the eyes of both a hacker and a protector. And once you see the world that way, you can’t unsee it. 
+By the end of this module, you’ll not only understand how passwords are stored, managed, and attacked on a Linux system; you’ll have the skills to evaluate and strengthen any environment you’re given. Most importantly, you’ll gain a personal lens: one that reexamines your own digital habits through the eyes of both a hacker and a protector. And once you see the world that way, you can’t unsee it.
 
-Ready to step behind the curtain?
+**Ready to step behind the curtain?**
 
 ## Learning Objectives
 

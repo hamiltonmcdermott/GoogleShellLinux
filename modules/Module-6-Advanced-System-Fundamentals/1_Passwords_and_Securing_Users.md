@@ -201,7 +201,7 @@ Mathematically, password strength comes down to entropy - a measure of unpredict
 
 The intersection of math and psychology is where most security breakdowns occur. Systems can enforce complexity and length, but they can’t control for the patterns people fall back on when they’re in a rush or under stress. That’s why understanding how John the Ripper and other tools exploit those tendencies is so important: it teaches you to think like an attacker while defending like a strategist. You’ll begin to see that password security isn’t just a technical issue—it’s a deeply human one, built on the tension between convenience and unpredictability.
 
-#### Activity - John the Ripper
+### Activity - John the Ripper
 
 Now that you understand how passwords are stored, reused, and eventually targeted, it’s time to step into the attacker’s shoes and see how password cracking works in practice. In this activity, you’ll use `John the Ripper` to simulate real-world attacks on test user accounts with intentionally weak passwords. You’ll learn how to prepare the system, extract password hashes using the unshadow command, and launch cracking attempts using both default and custom wordlists. The goal isn’t just to break passwords—it’s to see how fast common choices fall apart when put under pressure.
 

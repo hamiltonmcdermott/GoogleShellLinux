@@ -2,7 +2,15 @@
 
 ## What is Google Cloud Shell?
 
-**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
+**Google Cloud Shell** is a free, browser-based terminal environment provided by Google. It lets you access and run a full-featured "Debian based" Linux command line directly from your web browser—no installation or setup is required beyond a Google account.
+
+## Wait, what is Linux, and what does it mean it’s Debian based?
+
+**Linux** is an operating system—just like Windows or macOS—that runs programs and manages files on many computers and servers around the world.  
+**Debian** is a popular type (or "distribution") of Linux. When we say something “runs Debian" or is "debian based," it means the computer is using Debian as its version of Linux, which controls how it works and what commands you use.
+> **Note:**  
+> In an upcoming module, we’ll further cover Linux distributions and how they differ,  and how to choose the right one for your needs.
+
 
 ## What is the Linux Command Line?
 
@@ -72,24 +80,12 @@ Google Cloud Shell is much more than just a browser-based terminal—it’s a po
 - **Sandbox projects:** Try out deploying web servers, learning basic networking, or testing cloud APIs without affecting your personal computer.
 - **Free monthly quota:** Run your labs without worrying about unexpected charges (just use the free tier).
 
----
-
-### 6. **Collaborate and Share Code**
-
-- **Git and GitHub:** Use git to version control your code, clone public repositories, or push your scripts to GitHub.
-- **Copy/share code snippets:** Collaborate with classmates by exchanging scripts and config files.
 
 ---
 
-### 7. **Experiment Boldly—Break It and Fix It**
+### 6. **Experiment Boldly—Break It and Fix It**
 
 - **No-risk learning:** Make mistakes, try new installations, or practice risky commands—if things break, it’s easy to reset your environment or just start over.
-
----
-
-### 8. **Automate and Schedule Tasks**
-
-- **Practice cron jobs:** Use Cloud Shell to set up automated tasks and scheduled jobs, perfect for scripting learners.
 
 ---
 
@@ -134,7 +130,7 @@ Before you use Cloud Shell, you’ll need an active Google Account (Gmail). If y
 
 ### Tour of the Google Cloud Shell
 
-# 🖥️ Exploring Google Cloud Shell: GUI Tour (Sections 2-4)
+# 🖥️ Exploring Google Cloud Shell: Interface Tour (Sections 2-4)
 
 Welcome to the heart of your new cloud-based Linux environment! In this lesson, you'll take a guided tour through the main interface of [Google Cloud Shell](https://shell.cloud.google.com/), focusing on three crucial sections: the **File Menu Options**, the **Cloud Shell Toolbar**, and the **Main Terminal Window**.
 
@@ -163,29 +159,29 @@ Here are a few of the most useful options under the **File** dropdown:
 
 ### Save (`Ctrl+S` or `Cmd+S`)
 
-- **What:** Write your current changes to disk.
-- **Why:** Prevents losing work—do this frequently!
+- **What it does:** Write your current changes to disk.
+- **Why its helpful:** Prevents losing work—do this frequently!
 
 ---
 
 ### Save As...
 
-- **What:** Create a copy of your file under a different name or location.
-- **Why:** Useful for versioning (like `script_v2.sh`) or making a backup before making major changes.
+- **What it does:** Create a copy of your file under a different name or location.
+- **Why its helpful:** Useful for versioning (like `script_v2.sh`) or making a backup before making major changes.
 
 ---
 
 ### Open File...
 
-- **What:** Open any file saved in your Cloud Shell environment.
-- **Why:** Lets you start working again on older files or see previous work.
+- **What it does:** Open any file saved in your Cloud Shell environment.
+- **Why its helpful:** Lets you start working again on older files or see previous work.
 
 ---
 
 ### Open Recent
 
-- **What:** Shows your most recently accessed files.
-- **Why:** Fast way to continue working on recently closed files without searching for them.
+- **What it does:** Shows your most recently accessed files.
+- **Why its helpful:** Fast way to continue working on recently closed files without searching for them.
 
 ---
 
@@ -340,7 +336,7 @@ On Linux, **installing a program** means adding new software to your system, so 
 - Utilities for viewing or managing files
 - Fun programs and games
 
-Linux systems do not come with every program pre-installed. Instead, you add what you need using special installation commands.
+Linux systems do not come with every program pre-installed. Instead, you add what you need using special installation commands. Think of it like your phone, where you have to add apps and programs yourself.
 
 ### Why Install Programs from the Terminal?
 
@@ -356,58 +352,114 @@ Linux systems do not come with every program pre-installed. Instead, you add wha
 
 [`cmatrix`](https://github.com/abishekvashok/cmatrix) is a small, fun program that creates a “falling code” screen effect, just like in the movie *The Matrix*. It’s harmless, but it’s a perfect example for learning installation and running commands on Linux.
 
-[//]: # (Insert Image: Screenshot of cmatrix in action)
-![CMatrix Example](PLACEHOLDER_IMAGE_CMATRIX)
 
 ---
 
-### Step-by-Step: Installing and Running `cmatrix`
+Step-by-Step: Installing and Running `cmatrix` (With Command Explanations)
+--------------------------------------------------------------------------
 
-1. **Update Your Package Details**
+### 1\. Update Your Package List (Check for Latest Software Versions)
 
-    Start by making sure your package information is up to date.  
-    (This tells your system where to find the latest software.)
+Before installing any new software, it's a good idea to make sure your system knows about the latest versions available. This avoids problems and ensures you're getting the newest software.
 
-    ```sh
-    sudo apt update
-    ```
+```
+sudo apt update
+```
 
-    - `apt` is the package manager for Ubuntu and many other Linux systems.
+Breaking down the command:
 
-2. **Install cmatrix**
+-   `sudo`: This stands for "SuperUser DO." It lets you run commands with administrator rights (which are required to update software lists and install programs in our environment).
 
-    Now install the program:
+  > **Note:**  
+  > `sudo` will be explained and covered in much more detail in an upcomming lesson.  For now, just note it is used before certain commands to help complete tasks with more privileges.
 
-    ```sh
-    sudo apt install cmatrix
-    ```
+-   `apt`: This is the package or application manager for the version of Linux we are in, **Debian**. It helps you find, install, update, and remove software. There are different package managers for different versions of Linux.
+ > **Note:**   Think of **apt** as the Apple app store or the Google Play store, except for apps for your Linux environment
+-   `update`: This sub-command tells `apt` to update its local database with the latest information about available software from configured sources.
 
-    - You may be asked to confirm the installation—type `Y` and press Enter if prompted.
-    - If you are prompted to select your language, you can enter in '35' for english
+In short: This command refreshes your computer's knowledge of available programs and updates.
 
-3. **Verify Installation**
+* * * * *
 
-    You can check if the program is ready to use by typing:
+### 2\. Install cmatrix (The Matrix Terminal Effect)
 
-    ```sh
-    sudo cmatrix --version
-    ```
+Next, install `cmatrix`:
 
-    - You should see a version message or "cmatrix version ...".
+```
+sudo apt install cmatrix
+```
 
-4. **Run cmatrix**
+Breaking down the command:
 
-    To start the program, type:
+-   `sudo`: Again, runs the command with administrator privileges (required to make system changes).
+-   `apt`: The package manager.
+-   `install`: Tells `apt` you want to install something.
+-   `cmatrix`: The name of the program you want to install.
 
-    ```sh
-    cmatrix
-    ```
+What will happen:
 
-    - You’ll see a green “falling code” rain filling your terminal window!  
-    - To stop it and return to the command line, press `Ctrl` + `C`.
+-   Your computer will download and set up `cmatrix`.
+-   You may be asked [Y/n] to confirm the installation---type `Y` and press Enter.
+  -   (If a language selection appears, entering `35` will set it to English.)
+-   You also may be prompted one more time for Keyboard layout. Selection is “1”
+
+* * * * *
+
+### 3\. Check If cmatrix Is Installed
+
+You can check that `cmatrix` installed correctly by asking it which version is present:
+
+```
+cmatrix --version
+```
+
+Breaking down the command:
+
+-   `cmatrix`: This is the command to run the program you just installed.
+-   `--version`: This is an *option* (sometimes called a "flag") you add after the command to tell it to show which version is installed, and confirm that it's ready to use.
+
+*Note:*
+
+-   You do not need `sudo` to run most programs you just installed!
+-   If you see output like `cmatrix version 2.0...`, the installation was successful.
+
+* * * * *
+
+### 4\. Run cmatrix (See the Effect!)
+
+Now try running the program itself:
+
+```
+cmatrix
+```
+
+Breaking down the command:
+
+-   `cmatrix`: This runs the program. No extra options needed for the default effect!
+
+What happens:
+
+-   You'll see a green "Matrix rain" effect in your terminal.
+
+To stop it:
+
+-   Hold down the `Ctrl` key, then press `C` (`Ctrl+C`). This is the usual way to interrupt/stop a running command in the terminal.
+
+  ![CMatrix Running and Stopping](images/cmatrix.png)
 
 
-![CMatrix Running and Stopping](images/cmatrix.png)
+* * * * *
+
+### Quick Summary Table
+
+| Step | Command | Purpose |
+| --- | --- | --- |
+| 1 | `sudo apt update` | Update your system's knowledge about available software |
+| 2 | `sudo apt install cmatrix` | Download and install cmatrix |
+| 3 | `cmatrix --version` | Make sure cmatrix is installed and check its version |
+| 4 | `cmatrix` | Run cmatrix and see the Matrix rain in your terminal
+
+
 
 ---
 
@@ -434,7 +486,7 @@ Here are your options:
 - `neofetch`  
 - `sl`  
 - `figlet`  
-- `cowsay`
+
 
 Choose **any 3** you think look fun or interesting!
 
@@ -445,8 +497,8 @@ Choose **any 3** you think look fun or interesting!
 For each program you pick:
 
 - Figure out which command(s) to use to install it.  
-  *(Hint: Search “install `<program>` on Linux”, or check the program's official page.)*
-- Your computer might have **Ubuntu, Debian, Pop!_OS, or similar**. Search accordingly!
+  *(Hint: Search “install `<program>` on Debian Linux”, or check the program's official page.)*
+
 
 ---
 
@@ -462,7 +514,7 @@ For each of your 3 programs:
 
 3. **Run and Experiment**  
     - Run the program. What does it do? Can you make it do something fun or interesting?
-    - If it’s interactive, try stopping it (Hint: Usually `Ctrl + C`).
+    - If it’s interactive, try stopping it (Hint: Usually `Ctrl + C` or `q`).
 
 ---
 
@@ -488,7 +540,7 @@ For each program, write down:
 ## 🕵️‍♂️ Hints & Help
 
 - Use a search engine:
-  - `how to install <program name> on ubuntu`
+  - `how to install <program name> on debian`
 - If you get stuck, write down your error—you may be able to solve it with a quick search!
 
 ---

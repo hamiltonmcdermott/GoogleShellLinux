@@ -8,7 +8,7 @@ Throughout this course, you’ll be building the knowledge and skills necessary 
 > *Hardening* is the process of making something more resistant to attack, damage, or misuse. In cybersecurity, hardening means strengthening a computer system, application, or network by reducing its vulnerabilities—removing what’s unnecessary, blocking risky features, and securing what remains.  
 > While this course focuses on hardening a Linux server, you can also harden things like web applications, Windows servers, networks, or even physical locations (like securing a building).
 
-For the capston project, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
+For the capstone project, you’ll be given a poorly configured Linux environment—representing the kind of real-world scenarios faced by security professionals every day. Your challenge will be to identify, fix, and document security issues so that the server meets professional security standards.
 
 ---
 
@@ -61,7 +61,7 @@ Operating system hardening is a top priority in cybersecurity because:
 - **Attackers often target the lowest-hanging fruit:** Default settings, weak passwords, unused accounts, and unnecessary services make systems easy to breach.
 - **Every misconfiguration is a potential doorway:** A single overlooked permission could let in an attacker or enable malware to spread.
 - **Hardening reduces the “attack surface”:** By removing what’s not needed and securing what is, organizations lower their risk dramatically.
-- **Demonstrates compliance and maturity:** Many standards and laws require OS hardening, so it’s important for business credibility too.
+- **Demonstrates compliance and maturity:** Many standards and laws require OS (Operating System) hardening, so it’s important for business credibility too.
 
 > In short, companies want to know their employees (that’s you!) can defend systems from both obvious and subtle problems—and that starts with hardening the operating system.
 
@@ -114,7 +114,7 @@ Before you can work on your Capstone project, you need to know how to access and
 
 ### 1\. **Open Your Terminal**
 
-You’ll be working from the command line—just like a real security pro. This might be in Google Cloud Shell, in a virtual machine, or another lab terminal.
+You’ll be working from the command line—just like a real security pro. This will be your Google Cloud Shell.
 
 ---
 
@@ -136,6 +136,7 @@ wget <URL-to-setup-script> && bash <script-name>.sh
 ### 3\. **Navigate to the Capstone Directory**
 
 Your capstone project folder is called `capstone`. First, we need to move into that directory:
+> Note: folder is synonymous with directory.
 
 ```sh
 cd ~/capstone
@@ -186,7 +187,6 @@ You are now "inside" your capstone Linux server.
 
 -   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal (unless your instructor says otherwise).
 -   Always double-check your instructions to make sure you're saving files in the correct locations.
--   If you're unsure whether your changes are persistent, ask your instructor or TA.
 
 * * * * *
 

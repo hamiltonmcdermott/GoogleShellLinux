@@ -98,24 +98,35 @@ sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
 tar [option(s)] [archive_name] [objects_to_archive]
 ```
 1. **sudo**
+
 What: Allows you to run the command as an administrator.
+
 Why: /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
 
 2. **tar**
+
 What: The Linux command used to create and manage archive files.
+
 Why: It lets you group many files into one archive file.
 
 3. **Options**
+
 c: Create a new archive (we always need this to make a backup).
+
 v: Verbose mode. Lists files being archived on the screen. Not required, but helpful for checking.
+
 f: Use this archive file (the next word must be the name of your new archive).
 
 4. **2018-10-11-hurricane-backup.tar**
+
 What: This is the name of your archive file.
+
 Why: The .tar extension tells you it's a tar archive.
 
 5. **/var/log**
+
 What: This is the directory being backed up (all log files).
+
 Why: These files record system activities and are important to keep.
 
 ### Syntax Restatement

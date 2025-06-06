@@ -1,0 +1,249 @@
+Module 7: Space Management (Zip, tar, and archiving)
+
+
+## Overview!
+
+In today’s digital world, efficient data management is as crucial as data protection. Archiving not only preserves information for disaster recovery and compliance but also helps organizations make the most of limited storage resources. This module introduces essential Linux utilities—tar and zip—that empower system administrators to consolidate, compress, and safeguard files and directories. Effective archiving policies reduce storage costs, enable fast recovery, and mitigate the impact of cyberthreats and hardware failures, while also aligning with data retention regulations.
+
+You will practice using both tar and zip utilities, explore their differences, and learn space-saving techniques. The module also addresses backup automation, archive verification, and essential security practices. By the end, you’ll be able to design space management workflows adaptable to both enterprise and personal use cases.
+
+## Learning Objectives
+
+By the end of this module, you should be able to:
+
+- dentify and describe full, incremental, and differential backups and their implications for storage use.
+- Use  tar to create, list, extact and compress archives.
+- Use zip and unzip to manage cross-platform archives.
+- Restore data from both full and incremental backups.
+- Estimate storage savings from different compression tools and techniques.
+- Explain tar and backup-related security exploits and recommend mitigations.
+- Connect backup practices to compliance requirements (SOX, HIPAA, MiFID II, etc.).
+
+
+
+
+## Getting Started
+
+1. Make sure you have your **Cloud Shell** or other terminal environment ready.
+2. Open your **Class Notes** Google Doc.
+3. Work through each activity, trying commands on your own. Record what you learn or notice.
+
+### The Problem: Storage Sprawl
+
+As your system accumulates user files, system logs, or project assets, disk usage climbs. If unmanaged, this leads to higher costs, degraded performance, and failed services due to full partitions.
+
+Archiving (and compressing) infrequently used files:
+
+Reduces clutter on high-speed storage (SSD, active work directories).
+Saves costs by moving archives to cheaper or offsite storage.
+Makes long-term retention and regulatory compliance feasible.
+
+
+## Why Are Backups Important?
+
+Regularly backing up data ensures you can recover important files if they are lost due to hardware failure, accidental deletion, theft, viruses, or disasters. Backups protect your work, reduce downtime, and give peace of mind.
+
+### Types of Backups Explained
+
+- Full Backup: Copies all data to a backup location. Simple recovery, but slower and uses more storage.
+
+- Incremental Backup: Only backs up data changed since the last backup of any type. Faster and uses less storage, but restoration may take longer.
+
+- Differential Backup: Backs up all changes since the last full backup. Balances speed, storage, and recovery time.
+Backup Strategies:
+
+3-2-1 Rule: Keep three copies of your data, on two different media, with one copy stored offsite (e.g., cloud).
+Automated Backups: Schedule backups to run automatically to reduce the risk of forgetting.
+Test Your Backups: Regularly verify that backups can be restored successfully.
+
+Reading & Reflection
+
+Read: [Wired: Ransomware Attacks on the Rise](<https://www.wired.com/story/ransomware-attacks-rise-2023/#:~:text=This%20would%20make%202023%20the,attacks%20has%20spiked%20this%20year.>)
+
+Case Study: [Hurricane Michael & Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>)
+
+#### Reflection Question:
+
+When are backups more critical—during cyberattack events or natural disasters? Give examples from the readings.
+
+Write a one-sentence scenario where each backup type would be the best solution (use Google Doc, forum thread, or journal).
+
+## Using tar for Backups
+
+### What is tar?
+
+tar is the standard for UNIX/Linux backups. It can collect files into a single file (archive), preserve directory structure, store file permissions, and optionally compress the archive. tar does not compress files by default; compression is added with options like z, j, or J
+
+
+### Commonly used tar options
+
+- c : Create a new archive
+- x : Extract files from an archive
+- v : Verbose (shows process)
+- f : Use archive file (must be followed by the filename)
+- z : Compress through gzip
+- j : Compress through bzip2
+- J : Compress through xz
+- t : List contents of archive
+
+
+## Guided Scenario
+
+When Hurricane Michael approached, the Systems Operations Center at [Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>) likely made a backup of all system data. Here is an example of how they might have made a full backup of all log files in the /var/log directory using the tar command in Linux.
+
+```
+sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
+```
+
+### Command Breakdown
+
+#### Let’s see what each part of that command means.
+
+```
+tar [option(s)] [archive_name] [objects_to_archive]
+```
+1. sudo
+What: Allows you to run the command as an administrator.
+Why: /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
+
+2. tar
+What: The Linux command used to create and manage archive files.
+Why: It lets you group many files into one archive file.
+
+3. Options
+c: Create a new archive (we always need this to make a backup).
+v: Verbose mode. Lists files being archived on the screen. Not required, but helpful for checking.
+f: Use this archive file (the next word must be the name of your new archive).
+
+4. 2018-10-11-hurricane-backup.tar
+What: This is the name of your archive file.
+Why: The .tar extension tells you it's a tar archive.
+
+5. /var/log
+What: This is the directory being backed up (all log files).
+Why: These files record system activities and are important to keep.
+
+### Syntax Restatement
+
+**Remember, the command syntax is:**
+```
+tar [option(s)] [archive_name] [objects_to_archive]
+```
+### Example Command Without Verbose
+
+```
+sudo tar cf 2018-10-12-hurricane-backup.tar /var/log
+``
+This creates the archive, but you won’t see which files were added.
+```
+
+### Printing Archive Information
+
+#### Sometimes you need to see which files were archived.
+
+**Option 1: Verbose (v)**
+```
+sudo tar cvf 2018-10-12-hurricane-backup.tar /var/log
+```
+#### Example Output
+
+```
+/var/log/editor.log
+/var/log/kern.log
+/var/log/auth.log
+/var/log/warm.log
+/var/log/docker.log
+/var/log/postgresql/
+/var/log/postgresql/postgresql-16-main.log
+/var/log/supervisor/
+/var/log/redis/
+/var/log/journal/
+/var/log/private/
+/var/log/fontconfig.log
+```
+You see the names of files as they are added.
+
+**Option 2: Very Verbose (vv)**
+
+```
+sudo tar cvvf 2018-10-12-hurricane-backup.tar /var/log
+```
+#### Example Output:
+
+```
+-rw-r--r--  root/root      5784  2019-07-03  15:38   /var/log/fontconfig.log
+-rw-r-----  syslog/adm   141571  2019-07-1-  11:16   /var/log/kern.log.2.gz
+-rw-rw-r--  root/utmp     20352  2019-07-15  15:33   /var/log/wtmp
+-rw-r--r--  root/root       695  2019-07-05  21:09   /var/log/vboxadd-install.log
+```
+You see file permissions, owners, sizes, dates, and file names.
+
+## Compression with gzip/tar 
+
+### What is gzip ?
+
+gzip is a command-line utility used to compress files, often combined with tar archives to make file storage and transfer more efficient. Compressed tar archives typically have a .tar.gz or .tgz extension.
+
+#### Managing Archive Storage
+
+Compression Algorithms:
+gzip: Fast, decent compression (.tar.gz)
+bzip2: Higher compression, slower (.tar.bz2)
+xz: Highest compression, slowest (.tar.xz)
+zip: Widely supported, suitable for file exchange.
+
+**Note** This module will focus on gzip
+
+**Why use gzip?**
+
+Disk space savings: gzip compresses files, which is useful if you’re running low on disk space.
+Efficient transfers: Smaller files use less bandwidth and transfer faster across networks.
+
+Explanation:
+
+Running gzip 2018-10-12-hurricane-backup.tar compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
+
+### Uncompressing the Archive
+
+To decompress and restore the archive to its original state:
+
+gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.Run the following command:
+
+gunzip 2018-10-12-hurricane-backup.tar
+
+## Combining Archive and Compression with tar
+
+For convenience, the tar command can both archive and compress files in one step by adding the z option:
+
+```
+sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
+```
+- c: Create a new archive
+- z: Compress with gzip
+- v: Verbose output
+- v: (Optional) More verbosity
+- f: Use archive file
+- /var/log: Source directory
+
+### Extracting Compressed tar.gz Archive
+
+The tar command can also extract, decompressing with the z flag. Run the following command
+
+```
+sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
+```
+- x: Extract files from archive
+- zvvf: As above
+
+### Archiving Best Practices
+Prevent unauthorized writes: Make sure your archives are not writable by untrusted users.
+Review before archiving: Inspect your files for sensitive data (like passwords) before archiving, as archives preserve this data.
+Monitor output and errors: Always pay attention to tar's diagnostic messages and exit codes to catch issues during backup or restore.
+
+
+
+
+
+
+
+

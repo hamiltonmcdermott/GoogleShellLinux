@@ -1,5 +1,4 @@
-Module 7: Space Management (Zip, tar, and archiving)
-
+# Module 7: Space Management (Zip, tar, and archiving)
 
 ## Overview!
 
@@ -26,18 +25,18 @@ By the end of this module, you should be able to:
 
 ### The Problem: Storage Sprawl
 
-As your system accumulates user files, system logs, or project assets, disk usage climbs. If unmanaged, this leads to higher costs, degraded performance, and failed services due to full partitions.
+- As your system accumulates user files, system logs, or project assets, disk usage climbs. If unmanaged, this leads to higher costs, degraded performance, and failed services due to full partitions.
 
-Archiving (and compressing) infrequently used files:
+- Archiving (and compressing) infrequently used files:
 
-Reduces clutter on high-speed storage (SSD, active work directories).
+- Reduces clutter on high-speed storage (SSD, active work directories).
 Saves costs by moving archives to cheaper or offsite storage.
 Makes long-term retention and regulatory compliance feasible.
 
 
 ## Why Are Backups Important?
 
-Regularly backing up data ensures you can recover important files if they are lost due to hardware failure, accidental deletion, theft, viruses, or disasters. Backups protect your work, reduce downtime, and give peace of mind.
+- Regularly backing up data ensures you can recover important files if they are lost due to hardware failure, accidental deletion, theft, viruses, or disasters. Backups protect your work, reduce downtime, and give peace of mind.
 
 ### Types of Backups Explained
 
@@ -48,11 +47,11 @@ Regularly backing up data ensures you can recover important files if they are lo
 - Differential Backup: Backs up all changes since the last full backup. Balances speed, storage, and recovery time.
 Backup Strategies:
 
-3-2-1 Rule: Keep three copies of your data, on two different media, with one copy stored offsite (e.g., cloud).
+- 3-2-1 Rule: Keep three copies of your data, on two different media, with one copy stored offsite (e.g., cloud).
 Automated Backups: Schedule backups to run automatically to reduce the risk of forgetting.
 Test Your Backups: Regularly verify that backups can be restored successfully.
 
-Reading & Reflection
+### Reading & Reflection
 
 Read: [Wired: Ransomware Attacks on the Rise](<https://www.wired.com/story/ransomware-attacks-rise-2023/#:~:text=This%20would%20make%202023%20the,attacks%20has%20spiked%20this%20year.>)
 
@@ -68,7 +67,7 @@ Write a one-sentence scenario where each backup type would be the best solution 
 
 ### What is tar?
 
-tar is the standard for UNIX/Linux backups. It can collect files into a single file (archive), preserve directory structure, store file permissions, and optionally compress the archive. tar does not compress files by default; compression is added with options like z, j, or J
+- tar is the standard for UNIX/Linux backups. It can collect files into a single file (archive), preserve directory structure, store file permissions, and optionally compress the archive. tar does not compress files by default; compression is added with options like z, j, or J
 
 
 ### Commonly used tar options
@@ -98,24 +97,24 @@ sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
 ```
 tar [option(s)] [archive_name] [objects_to_archive]
 ```
-1. sudo
+1. **sudo**
 What: Allows you to run the command as an administrator.
 Why: /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
 
-2. tar
+2. **tar**
 What: The Linux command used to create and manage archive files.
 Why: It lets you group many files into one archive file.
 
-3. Options
+3. **Options**
 c: Create a new archive (we always need this to make a backup).
 v: Verbose mode. Lists files being archived on the screen. Not required, but helpful for checking.
 f: Use this archive file (the next word must be the name of your new archive).
 
-4. 2018-10-11-hurricane-backup.tar
+4. **2018-10-11-hurricane-backup.tar**
 What: This is the name of your archive file.
 Why: The .tar extension tells you it's a tar archive.
 
-5. /var/log
+5. **/var/log**
 What: This is the directory being backed up (all log files).
 Why: These files record system activities and are important to keep.
 
@@ -195,9 +194,11 @@ zip: Widely supported, suitable for file exchange.
 Disk space savings: gzip compresses files, which is useful if you’re running low on disk space.
 Efficient transfers: Smaller files use less bandwidth and transfer faster across networks.
 
-Explanation:
+**Explanation:**
 
-Running gzip 2018-10-12-hurricane-backup.tar compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
+Running ```gzip 2018-10-12-hurricane-backup.tar
+ ```  compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
+
 
 ### Uncompressing the Archive
 
@@ -205,7 +206,8 @@ To decompress and restore the archive to its original state:
 
 gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.Run the following command:
 
-gunzip 2018-10-12-hurricane-backup.tar
+```gunzip 2018-10-12-hurricane-backup.tar
+```
 
 ## Combining Archive and Compression with tar
 
@@ -329,12 +331,14 @@ f — specifies the archive filename
 ```
 ls -l restored_emails/backups/neurology/
 ```
-**Reflection**
+### Reflection
+
  Why is it useful to extract into a new directory, not the current working directory?
 
 ##  Wrap Up: Key Takeaways and Next Steps
 
-What You've Learned
+**What You've Learned**
+
 Congratulations on completing this lesson! You should now understand not only the technical details of using tar and zip for archiving and space management, but also the bigger-picture importance of backup and recovery for organizational resilience and security.
 
 ## Looking Ahead

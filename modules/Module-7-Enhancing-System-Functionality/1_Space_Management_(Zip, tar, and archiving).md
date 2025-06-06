@@ -15,11 +15,7 @@ By the end of this module, you should be able to:
 - Use  tar to create, list, extact and compress archives.
 - Use zip and unzip to manage cross-platform archives.
 - Restore data from both full and incremental backups.
-- Estimate storage savings from different compression tools and techniques.
 - Explain tar and backup-related security exploits and recommend mitigations.
-- Connect backup practices to compliance requirements (SOX, HIPAA, MiFID II, etc.).
-
-
 
 
 ## Getting Started
@@ -239,6 +235,118 @@ sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 Prevent unauthorized writes: Make sure your archives are not writable by untrusted users.
 Review before archiving: Inspect your files for sensitive data (like passwords) before archiving, as archives preserve this data.
 Monitor output and errors: Always pay attention to tar's diagnostic messages and exit codes to catch issues during backup or restore.
+
+### Restoring Data From Archived Backups
+**Required Reading:**
+Before continuing, please read GNU.org: 10.2 Tar Security for important background on archive file security.
+
+Before continuing, please read [GNU.org: 10.2 Tar Security](<https://www.gnu.org/software/tar/manual/html_section/Security.html>)  for important background on archive file security.
+
+**Medical Center Scenario**
+
+Healthcare organizations face high risk from cyberattacks. For example, in 2019, [Hackensack Meridian Health systems](https://www.app.com/story/news/health/2019/12/13/hackensack-meridian-ransom-hackers-cyber-attack-hospitals/2638701001/) suffered a ransomware attack where patient data was encrypted and a ransom demanded. Without recent, secure backups, the hospital was forced to pay the attackers.
+
+- The attackers offered to decrypt the data in exchange for payment, effectively ransoming the government's data. Unfortunately, in the case of Hackensack, the hospital had to pay.
+
+#### Instructions
+
+- You are going to do what the hospital should have done in preparation for potential cyberattacks.
+- You'll  respond to a ransomware attack that hit a hospital on the morning of May 11, 2019. Among the affected systems were:
+  - Doctors
+  - Patients
+  - Treatments
+
+- After taking the infected systems offline, you will:
+  - Restore the operating system and applications using the full backup.
+  - Restore email data using the full backup.
+
+- Restoring the email data will require using the `tar` command in order to:
+  - List the contents of the latest full backup to locate the email data.
+  - Extract the email data from the archive to a directory on the new system.
+
+  ### Document Your Steps
+
+- As always, record every command you use and your reasoning in your Class Notes.
+
+- When you're finished, compare your answers with the the steps below
+
+### Solution Guide
+
+- Open your terminal.
+- Navigate to the backup directory:
+```
+cd ~/Documents/epscript/treatments/backup/
+```
+- List the backup archive:
+```
+ls -l 10May2019-235536-0700.tar
+```
+**Explanation:**
+The archive filename (10May2019-235536-0700.tar) encodes the date and time—the backup was created the night before the attack.
+
+- Use the tar command to examine the archive’s contents.
+```
+tar tvvf 10May2019-235536-0700.tar | less
+```
+- **Sample Output:**
+```
+drwxr-xr-x root/root         0 2019-05-09 17:29 16:29 backups/
+drwxr-xr-x root/root         0 2019-05-09 17:29 backups/neurology/
+-rwxr-xr-x root/root      9465 2019-05-09 17:29 backups/neurology/treatments.18.csv
+-rwxr-xr-x root/root      9761 2019-05-09 17:29 backups/neurology/treatments.16.csv        
+...
+```
+**Explanation of Syntax:**
+
+t — list the archive’s contents
+vv — show extra detailed (verbose) output
+f — specify filename of the archive
+| less — page through the output for easy reading
+
+- If the archive cannot be found, you will see:
+```
+tar: <archive>: Not found
+tar: Exiting with failure due to previous errors
+```
+- Extract the Email Files
+- Create a Directory for Restored Files
+```
+mkdir restored_emails
+```
+- Extract .csv Files From the Archive
+```
+tar xvvf 10May2019-235536-0700.tar -C restored_emails --wildcards "*.csv"
+```
+Explanation of Syntax:
+
+x — extract files from the archive
+vv — extra verbose output
+f — specifies the archive filename
+-C restored_emails — extracts into the restored_emails directory
+--wildcards "*.csv" — only extract files ending in .csv
+
+- Verify the Extracted Files
+```
+ls -l restored_emails/backups/neurology/
+```
+**Reflection**
+ Why is it useful to extract into a new directory, not the current working directory?
+
+##  Wrap Up: Key Takeaways and Next Steps
+
+What You've Learned
+Congratulations on completing this lesson! You should now understand not only the technical details of using tar and zip for archiving and space management, but also the bigger-picture importance of backup and recovery for organizational resilience and security.
+
+## Looking Ahead
+
+In the real world, managing growing storage demands and still meeting compliance or operational requirements is an ongoing challenge. The skills you’ve built here—planning backup strategies, using Linux archiving tools securely, and understanding restoration workflows—are foundational for any sysadmin, developer, or security-conscious user.
+
+
+
+
+
+
+
 
 
 

@@ -220,20 +220,25 @@ Efficient transfers: Smaller files use less bandwidth and transfer faster across
 
 **Explanation:**
 
-Running ```gzip 2018-10-12-hurricane-backup.tar
- ```  compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
- ```
+Running 
+```
+gzip 2018-10-12-hurricane-backup.tar
+```
+compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
+
 
 
 ###  Uncompressing the Archive
 
 To decompress and restore the archive to its original state:
 
-gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.Run the following command:
+gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.
 
-```gunzip 2018-10-12-hurricane-backup.tar
+Run the following command:
+
 ```
-
+gunzip 2018-10-12-hurricane-backup.tar
+```
 
 ---
 

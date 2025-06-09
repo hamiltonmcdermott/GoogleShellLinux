@@ -1,10 +1,12 @@
-# Module 7: Space Management (Zip, tar, and archiving)
+# Space Management (Zip, tar, and archiving)
 
 ## Overview!
 
 In today’s digital world, efficient data management is as crucial as data protection. Archiving not only preserves information for disaster recovery and compliance but also helps organizations make the most of limited storage resources. This module introduces essential Linux utilities—tar and zip—that empower system administrators to consolidate, compress, and safeguard files and directories. Effective archiving policies reduce storage costs, enable fast recovery, and mitigate the impact of cyberthreats and hardware failures, while also aligning with data retention regulations.
 
 You will practice using both tar and zip utilities, explore their differences, and learn space-saving techniques. The module also addresses backup automation, archive verification, and essential security practices. By the end, you’ll be able to design space management workflows adaptable to both enterprise and personal use cases.
+
+---
 
 ## Learning Objectives
 
@@ -16,12 +18,16 @@ By the end of this module, you should be able to:
 - Restore data from both full and incremental backups.
 - Explain tar and backup-related security exploits and recommend mitigations.
 
+---
+
 
 ## Getting Started
 
 1. Make sure you have your **Cloud Shell** or other terminal environment ready.
 2. Open your **Class Notes** Google Doc.
 3. Work through each activity, trying commands on your own. Record what you learn or notice.
+
+---
 
 ### The Problem: Storage Sprawl
 
@@ -32,6 +38,8 @@ By the end of this module, you should be able to:
 - Reduces clutter on high-speed storage (SSD, active work directories).
 Saves costs by moving archives to cheaper or offsite storage.
 Makes long-term retention and regulatory compliance feasible.
+
+---
 
 
 ## Why Are Backups Important?
@@ -63,6 +71,8 @@ When are backups more critical—during cyberattack events or natural disasters?
 
 Write a one-sentence scenario where each backup type would be the best solution (use Google Doc, forum thread, or journal).
 
+---
+
 ## Using tar for Backups
 
 ### What is tar?
@@ -82,6 +92,9 @@ Write a one-sentence scenario where each backup type would be the best solution 
 - t : List contents of archive
 
 
+---
+
+
 ## Guided Scenario
 
 When Hurricane Michael approached, the Systems Operations Center at [Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>) likely made a backup of all system data. Here is an example of how they might have made a full backup of all log files in the /var/log directory using the tar command in Linux.
@@ -98,16 +111,14 @@ sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
 tar [option(s)] [archive_name] [objects_to_archive]
 ```
 1. **sudo**
+**What?** Allows you to run the command as an administrator.
 
-What: Allows you to run the command as an administrator.
-
-Why: /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
+**Why?** /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
 
 2. **tar**
+**What ?** The Linux command used to create and manage archive files.
 
-What: The Linux command used to create and manage archive files.
-
-Why: It lets you group many files into one archive file.
+**Why?** It lets you group many files into one archive file.
 
 3. **Options**
 
@@ -184,6 +195,8 @@ sudo tar cvvf 2018-10-12-hurricane-backup.tar /var/log
 ```
 You see file permissions, owners, sizes, dates, and file names.
 
+---
+
 ## Compression with gzip/tar 
 
 ### What is gzip ?
@@ -209,9 +222,10 @@ Efficient transfers: Smaller files use less bandwidth and transfer faster across
 
 Running ```gzip 2018-10-12-hurricane-backup.tar
  ```  compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
+ ```
 
 
-### Uncompressing the Archive
+###  Uncompressing the Archive
 
 To decompress and restore the archive to its original state:
 
@@ -219,6 +233,9 @@ gunzip will decompress the .gz file and remove the .gz extension, restoring the 
 
 ```gunzip 2018-10-12-hurricane-backup.tar
 ```
+
+
+---
 
 ## Combining Archive and Compression with tar
 
@@ -352,10 +369,14 @@ ls -l restored_emails/backups/neurology/
 
 Congratulations on completing this lesson! You should now understand not only the technical details of using tar and zip for archiving and space management, but also the bigger-picture importance of backup and recovery for organizational resilience and security.
 
+---
+
 ## Looking Ahead
 
 In the real world, managing growing storage demands and still meeting compliance or operational requirements is an ongoing challenge. The skills you’ve built here—planning backup strategies, using Linux archiving tools securely, and understanding restoration workflows—are foundational for any sysadmin, developer, or security-conscious user.
 
+
+---
 
 
 

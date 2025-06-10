@@ -1,14 +1,4 @@
-# Class Overview
---------------
 
-This week, you will work through a series of command line exercises in which you will:
-
--   Explore a Linux file system
--   Collect evidence of a security breach
--   Audit and reconfigure user and group permissions on a Linux machine
--   Take steps to harden (secure) the system
-
-* * * * *
 
 Class Objectives
 ----------------
@@ -357,191 +347,7 @@ Record your steps and findings in your notes.
 
 * * * * *
 
-Practice Monitoring and Killing a Malicious Process
----------------------------------------------------------------
-
-### Before You Begin: Opening Multiple Terminals in Google Cloud Shell
-
-#### How to Open Another Tab in Google Cloud Shell
-
-1.  Start Cloud Shell if it's not already running.
-2.  Open Additional Tabs:
-    -   Click the "+" (plus) sign in the Cloud Shell window's top-right corner ("Open a new session").
-    -   You'll now have two (or more) terminal tabs that can run separate commands in the same project.
-
-* * * * *
-
-### Step 1: Understand What You're Monitoring
-
-Now that you know how to read `top` and `ps` outputs, you'll observe what happens when a potentially malicious script runs. For demonstration, the script uses the `stress` utility to intentionally eat up CPU.
-
-> :warning: Heads Up: This script is designed to rapidly eat CPU resources! Do not run this on critical systems.
->
-> ⬇️ Self-Study: *Follow the steps to watch your own output in two terminals.*
-
-* * * * *
-
-### Step 2: Locate and Inspect the Script
-
-In your FIRST terminal tab:
-
--   You'll be running (but not editing) a script called `a9xk.sh` located in your `~/Documents/research` directory.
-
-```
-cat ~/Documents/research/a9xk.sh
-```
-
-What you'll see: The script should invoke the `stress` command, causing high CPU activity. Take note: *You'll be looking for the `stress` process in the next steps.*
-
-* * * * *
-
-### Step 3: Prepare to Observe and Run the Script
-
-#### In your SECOND terminal tab:
-
--   You'll use this to observe system changes with `top`.
-
-```
-top
-```
-
--   Press `x` to highlight and sort the processes by `%CPU`.
-
-* * * * *
-
-### Step 4: Run the Suspect Script
-
-Back in your FIRST terminal tab:
-
-```
-sudo bash ~/Documents/research/a9xk.sh
-```
-
--   *(You may be prompted for your password for `sudo`.)*
-
-* * * * *
-
-### Step 5: Monitor What Changes in `top`
-
-Switch to your SECOND terminal tab (where `top` is running):
-
--   Observe the output. In the COMMAND column, you'll spot `stress`. In the %CPU column, you'll see that it consumes a large amount of CPU.
-
-##### ![output pane](https://platform.openai.com/Images/Stress.png)
-
--   Use the `<` and `>` keys to change focus for sorting between CPU and Memory columns.
--   Note: you should see very high CPU usage for `stress`, but low memory usage.
-
-Takeaways:
-
--   This mirrors what happens when malicious or misbehaving software overwhelms your system.
--   High CPU or high memory *alone* can slow a computer significantly.
--   Security pros/admins should always check both.
-
-* * * * *
-
-### Step 6: Identify the Stressed Process and Its Owner
-
--   Press `u` (in `top`) to filter by a specific user (e.g., `sysadmin`).
--   Notice: `stress` (run by your script with `sudo`) appears under `root`, so it doesn't show up if filtering for non-root users.
--   The "PID" column will have the unique process ID for `stress`.
-
-* * * * *
-
-### Step 7: Get Ready to Stop the Process
-
-#### Option A: With `top`
-
--   Note the PID of the `stress` process directly from the `top` display.
-
-#### Option B: With `ps`
-
--   Press `q` to exit `top`.
--   In the SECOND tab, run:
-
-```
-ps aux | less
-```
-
--   This makes browsing long lists easier.
-
--   Or, for a trimmed list:
-
-```
-ps a
-```
-
--   Here you should clearly see one or more `stress` processes and their PIDs.
-
-* * * * *
-
-### Step 8: Kill the CPU-Hogging Process
-
--   Use the PID from your earlier step.
--   In either tab, stop the process:
-
-```
-sudo kill <PID-of-stress>
-```
-
--   If multiple `stress` processes exist, repeat for each.
-
--   Run `ps a` again to verify they're gone.
-
-* * * * *
-
-### Step 9: (Optional) Stop All with `killall`
-
-If the process spawns multiple child processes (some software does!), you can use:
-
-```
-sudo killall stress
-```
-
--   This stops all `stress` processes, regardless of PID.
-
--   Again, verify:
-
-```
-ps a
-```
-
--   Ensure no `stress` processes remain.
-
-* * * * *
-
-### Step 10: Back to Normal
-
--   Run `top` one more time.
--   Confirm CPU usage is now low, and `stress` has vanished from the process list.
--   Your system is now back to normal load.
-
-* * * * *
-
-### Step 11: Cleanup and Reflection
-
--   Quitting the rogue processes brought CPU usage back down.
--   Ask yourself:
-    -   What column(s) were most useful in detecting trouble?
-    -   How did you find and use the PID?
-    -   Did `ps` or `top` feel more helpful?
-
-* * * * *
-
-### Key Points to Remember
-
--   Real systems and malware may be more subtle or complicated!
--   Some applications launch many sub-processes (e.g., Spotify, browsers). `killall <process-name>` is helpful if you know the command name but not the individual PIDs.
--   The ability to monitor and control running processes with `top`, `ps`, `kill`, and `killall` is fundamental for administrators and security personnel.
-
-* * * * *
-
-You're Done!
-------------
-
-If you have questions, jot them down and research or ask later. Practice these steps whenever you get a chance---the experience will pay off when you're handling real problems!
-
-Process Investigation
+Process Investigation Activity
 =====================
 
 Scenario: Your senior administrator has flagged some suspicious activities on your system, including a strange script file and an unexpected user. Your job: investigate all running processes, spot anything suspicious, and handle it appropriately.
@@ -916,3 +722,219 @@ Common Commands Used
 > Note: If your experience or process names differ, focus on the general *method*: check what's running, compare to known good processes, filter/list by user, and kill suspicious stuff.
 >
 >
+
+* * * * *
+
+
+Async Lesson: Installing and Managing Packages on Linux
+=======================================================
+
+> Note: You learned how to install packages in the first lesson with `cmatrix`. Now, we'll dive deeper into how package management works on Linux, why it's important, and explore more practical uses.
+
+* * * * *
+
+1\. Why Linux Needs Package Managers
+------------------------------------
+
+A default Linux install comes with many programs, but often you'll need something that's not installed yet. While in Windows or Mac you might download from a website or app store, in Linux, this is all handled in one place: the terminal, using a *package manager*.
+
+Why use package managers?
+
+-   Easy installation: Install, remove, or update software quickly---no searching for downloads or running installers.
+-   Automatic dependency management: Required libraries (dependencies) are handled for you.
+-   Centralized updates & security: Keep your system and installed software secure with one command.
+
+### Linux Repositories (Repos)
+
+-   Repositories are curated collections of software the package manager can access.
+-   These are maintained by your Linux distribution (like Ubuntu) or trusted third parties.
+-   Relying on *official repos* keeps your system safer and more compatible, but always read what you're installing. Even official software is not 100% guaranteed malware-free.
+
+* * * * *
+
+2\. What is a Package Manager?
+------------------------------
+
+A package manager is a tool that makes installing, updating, and removing software fast and easy. You'll see several types:
+
+-   `apt` (Debian-based systems, like Ubuntu)
+-   `yum` (Red Hat-based systems)
+-   `pacman` (Arch-based systems)
+
+In this course, we'll use Ubuntu, so our package manager is `apt`.
+
+* * * * *
+
+3\. What Are the Different Types of Repositories?
+-------------------------------------------------
+
+-   Official repositories: Curated and maintained by Ubuntu or your chosen Linux distribution.
+-   Third-party repositories: Run by external organizations for extra software not in the official list.
+-   Personal Package Archives (PPAs): User-created---add at your own risk but can be useful for newer packages or tools.
+
+* * * * *
+
+4\. Introduction to `apt` (Advanced Package Tool)
+-------------------------------------------------
+
+APT is the tool that lets you install, update, and remove programs directly from the terminal.
+
+* * * * *
+
+### Basic `apt` Commands
+
+> Reminder: Installing/updating software typically requires root (administrator) permissions! That's why almost all commands use `sudo`.
+
+-   Update your package list:
+
+    ```
+    sudo apt update
+    ```
+
+    -   This fetches the latest list of available software.
+    -   It does NOT install or upgrade anything yet!
+-   Upgrade all your existing software:
+
+    ```
+    sudo apt upgrade
+    ```
+
+    -   This will update all the installed packages to the latest versions in the repo.
+-   Install a new package:
+
+    ```
+    sudo apt install <package_name>
+    ```
+
+    -   Example:
+
+        ```
+        sudo apt install vim
+        ```
+
+    -   *(Double-check the package name with `apt search <name>` first if you're unsure.)*
+-   Remove a program:
+
+    ```
+    sudo apt remove <package_name>
+    ```
+
+    -   Example:
+
+        ```
+        sudo apt remove vim
+        ```
+
+    -   This is like clicking "Uninstall" in a GUI.
+-   Search for a package:
+
+    ```
+    sudo apt search <package_name>
+    ```
+
+    -   Example:
+
+        ```
+        sudo apt search vim
+        ```
+
+    -   Shows matching package names/descriptions in the repo.
+
+* * * * *
+
+5\. Automating Installs
+-----------------------
+
+In production you may want to skip "y/n" prompts when installing, upgrading, or removing many packages. Add the `-y` flag:
+
+```
+sudo apt install vim -y
+```
+
+This auto-confirms all prompts, making it ideal for scripts and larger deployments.
+
+* * * * *
+
+6\. Activity: Practice Package Management (Follow Along)
+--------------------------------------------------------
+
+### a. Update Your System's Package List and Upgrade All Packages
+
+1.  Open your terminal and run:
+
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
+
+### b. Search for a Package to Install
+
+2\. Search for available terminal alternatives, e.g.:
+
+### c. Install the `terminator` Terminal Emulator
+
+1.  Install Terminator (an advanced terminal with amazing features):
+
+    ```
+    sudo apt install terminator -y
+    ```
+
+    ![Terminator Install](https://platform.openai.com/Images/terminator_install.png)
+
+2.  Launch it:
+
+    ```
+    terminator
+    ```
+
+    -   This opens a new terminal window, inside Terminator.
+
+### d. Explore Terminator's Features
+
+1.  Split the window:
+
+    -   Right-click anywhere inside the terminal.
+    -   Choose Split Horizontally or Split Vertically.
+    -   Try opening multiple panes.
+
+    ![Terminator Multi-Pane](https://platform.openai.com/Images/terminator_multi_window.png)
+
+2.  Reflect/Check:
+
+    -   How does having multiple panes help you work more efficiently?
+    -   Can you run `top` in one pane and `ps` or a different command in another? Try it out!
+
+Terminator Features Recap:
+
+-   Multiple panes and tabs
+-   Customizable (themes, fonts, shortcuts)
+-   Broadcast input to all terminals
+-   Built-in search
+
+* * * * *
+
+7\. Reflection/Check Your Knowledge
+-----------------------------------
+
+-   What are the advantages of using a package manager over manual downloads?
+-   When should you use the `-y` flag? When should you avoid it?
+-   What makes advanced terminals like Terminator useful for IT work?
+-   Why is it safer to use packages from official repositories?
+
+* * * * *
+
+8\. Challenge Yourself
+----------------------
+
+-   Try uninstalling Terminator:
+
+    ```
+    sudo apt remove terminator
+    ```
+
+-   Reinstall it if you'd like.
+-   Search for another terminal (e.g., `tilix` or `gnome-terminal`) and install it. Compare features.
+
+* * * * *
+
+You've just leveled up from basic package installation to understanding how and why Linux software management works the way it does!

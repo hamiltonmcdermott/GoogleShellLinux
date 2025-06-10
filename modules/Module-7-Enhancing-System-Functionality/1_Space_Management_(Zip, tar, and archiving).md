@@ -113,11 +113,13 @@ sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
 tar [option(s)] [archive_name] [objects_to_archive]
 ```
 1. **sudo**
+
 **What?** Allows you to run the command as an administrator.
 
 **Why?** /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
 
 2. **tar**
+
 **What ?** The Linux command used to create and manage archive files.
 
 **Why?** It lets you group many files into one archive file.
@@ -132,15 +134,15 @@ f: Use this archive file (the next word must be the name of your new archive).
 
 4. **2018-10-11-hurricane-backup.tar**
 
-What: This is the name of your archive file.
+**What?**  This is the name of your archive file.
 
-Why: The .tar extension tells you it's a tar archive.
+**Why?**  The .tar extension tells you it's a tar archive.
 
 5. **/var/log**
 
-What: This is the directory being backed up (all log files).
+**What?** This is the directory being backed up (all log files).
 
-Why: These files record system activities and are important to keep.
+**Why?** These files record system activities and are important to keep.
 
 ### Syntax Restatement
 
@@ -203,11 +205,12 @@ You see file permissions, owners, sizes, dates, and file names.
 
 ### What is gzip ?
 
-gzip is a command-line utility used to compress files, often combined with tar archives to make file storage and transfer more efficient. Compressed tar archives typically have a .tar.gz or .tgz extension.
+-  gzip is a command-line utility used to compress files, often combined with tar archives to make file storage and transfer more efficient. Compressed tar archives typically have a .tar.gz or .tgz extension.
 
 #### Managing Archive Storage
 
-Compression Algorithms:
+ - Compression Algorithms:
+
 gzip: Fast, decent compression (.tar.gz)
 bzip2: Higher compression, slower (.tar.bz2)
 xz: Highest compression, slowest (.tar.xz)
@@ -217,7 +220,7 @@ zip: Widely supported, suitable for file exchange.
 
 **Why use gzip?**
 
-Disk space savings: gzip compresses files, which is useful if you’re running low on disk space.
+- Disk space savings: gzip compresses files, which is useful if you’re running low on disk space.
 Efficient transfers: Smaller files use less bandwidth and transfer faster across networks.
 
 **Explanation:**
@@ -232,11 +235,11 @@ compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.
 
 ###  Uncompressing the Archive
 
-To decompress and restore the archive to its original state:
+-  To decompress and restore the archive to its original state:
 
 gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.
 
-Run the following command:
+**Run the following command:**
 
 ```
 gunzip 2018-10-12-hurricane-backup.tar
@@ -246,7 +249,8 @@ gunzip 2018-10-12-hurricane-backup.tar
 
 ## Combining Archive and Compression with tar
 
-For convenience, the tar command can both archive and compress files in one step by adding the z option:
+-  For convenience, the tar command can both archive and compress files in one step by adding the z option:
+
 
 ```
 sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
@@ -260,11 +264,14 @@ sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
 
 ### Extracting Compressed tar.gz Archive
 
-The tar command can also extract, decompressing with the z flag. Run the following command
+The tar command can also extract, decompressing with the z flag.  
+
+**Run the following command:**
 
 ```
 sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 ```
+
 - x: Extract files from archive
 - zvvf: As above
 
@@ -272,11 +279,14 @@ sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 
 ### Archiving Best Practices
 
-Prevent unauthorized writes: Make sure your archives are not writable by untrusted users.
-Review before archiving: Inspect your files for sensitive data (like passwords) before archiving, as archives preserve this data.
-Monitor output and errors: Always pay attention to tar's diagnostic messages and exit codes to catch issues during backup or restore.
+-  Prevent unauthorized writes: Make sure your archives are not writable by untrusted users.
+-  Review before archiving: Inspect your files for sensitive data (like passwords) before archiving, as archives preserve this data.
+-  Monitor output and errors: Always pay attention to tar's diagnostic messages and exit codes to catch issues during backup or restore.
+
+---
 
 ### Restoring Data From Archived Backups
+
 **Required Reading:**
 Before continuing, please read GNU.org: 10.2 Tar Security for important background on archive file security.
 

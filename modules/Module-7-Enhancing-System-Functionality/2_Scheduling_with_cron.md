@@ -195,7 +195,7 @@ Deletes everything in your Downloads every Saturday at 11 PM.
 
 - Click the Generate Crontab Line button.
 
-! [A screenshot demonstrates this action.](/modules/Module-7-Enhancing-System-Functionality/Images/13.png)
+![A screenshot demonstrates this action.](/modules/Module-7-Enhancing-System-Functionality/Images/13.png)
 
 
 3. Copy and Insert into Crontab
@@ -203,17 +203,62 @@ Deletes everything in your Downloads every Saturday at 11 PM.
 - Copy the generated cronjob line.
 - Paste it into your crontab file with crontab -e in your terminal.
 
-! [A screenshot shows the newly generated cronjob ready to be copied.](/modules/Module-7-Enhancing-System-Functionality/Images/11.png)
+![A screenshot shows the newly generated cronjob ready to be copied.](/modules/Module-7-Enhancing-System-Functionality/Images/11.png)
 
 
-Done!
-
-Your automated task is now scheduled.
+Done! Your automated task is now scheduled.
 
 
+---
+
+### Activity: Schedule Simple Cronjobs
+
+Scenario:
+
+You’re a junior admin at Rezifp Pharma Inc. Automate regular backups of the E-Prescription Treatment database using cron.
+
+ #### Instructions:
+
+1. Check cron is running:
+2. Inspect user crontab
+3. Edit user crontab files
 
 
+#### Document Your Steps
 
+As always, record every command you use and your reasoning in your Class Notes.
+
+**Great work! When you finish, review your process and check your results with the solution file!**
+
+---
+
+### Solution Guide: Schedule Simple Cronjobs
+
+Completing this activity required the following steps:
+
+Using systemctl to verify that the cron daemon is installed and running.
+Using  crontab -l to inspect user crontab and verify its validity.
+Using  crontab -e to edit user crontab files
+
+1. Check cron is running:
+
+```
+systemctl status cron
+```
+2. Inspect user crontab and verify its validity
+
+```
+crontab –l
+```
+3. Edit user crontab files.
+
+```
+crontab -e
+```
+
+**Great Job on completing this activity!**
+
+---
 
 
 

@@ -457,6 +457,8 @@ b. If you removed the extension, update your crontab (using crontab -e):
 
 - Make sure the name in the crontab matches the script filename!
 
+---
+
 
 ### Activity - Introductions to scripts
 

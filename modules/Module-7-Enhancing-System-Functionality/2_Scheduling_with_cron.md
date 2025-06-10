@@ -266,5 +266,61 @@ Cron is best for scheduling jobs that are simple and single-purpose, such as bac
 
 Scripting allows us to gather all related commands into a single file, run-tested together, and then schedule just one job in cron. This makes both scheduling and maintenance much easier.
 
+#### Writing a script demonstration
 
+1. Creating Your Script Workspace
+
+a. You start by switching to the correct user and organizing your files in a neat folder.
+
+**Why?**
+- Good habits matter: Keeping scripts organized in dedicated folders prevents clutter and errors.
+- Permissions: System scripts often need specific users and locations for security and separation.
+
+ b. Ensure you’re working out of the Documents directory:
+
+```
+cd ~/Documents
+```
+
+c. Make a new folder for your scripts and enter it:
+
+```
+mkdir custom_scripts
+cd custom_scripts
+```
+
+2. Writing the Script
+
+ a. You open a text editor and add a "shebang" (#!/bin/bash) at the top.
+
+**Why?**
+- Shebang: This line tells your computer which program to use to run your script.
+- Bash (the most common shell on Linux) reads your script and runs the commands inside.
+- Portability: If you ever switch to Perl, Python, Zsh, etc., you’ll use a different shebang.
+
+b. Open a new script with nano:
+
+```
+nano cleanup_downloads.sh
+```
+c. Add this as the first line:
+
+```
+#!/bin/bash
+```
+**Explaination:**
+
+- #! (shebang) tells your system this is a script.
+- /bin/bash is the interpreter to run it.
+
+d.  Add the crontab commands from earlier:
+
+```
+mv ~/Downloads/doctors*.docx /usr/share/doctors
+mv ~/Downloads/patients*.txt /usr/share/patients
+mv ~/Downloads/treatments*.pdf /usr/share/treatments
+```
+e. Save:
+
+In nano: CTRL+X, Y to confirm, Enter to save.
 

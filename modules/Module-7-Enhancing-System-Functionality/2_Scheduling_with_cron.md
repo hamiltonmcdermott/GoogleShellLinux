@@ -236,9 +236,9 @@ As always, record every command you use and your reasoning in your Class Notes.
 
 Completing this activity required the following steps:
 
-Using systemctl to verify that the cron daemon is installed and running.
-Using  crontab -l to inspect user crontab and verify its validity.
-Using  crontab -e to edit user crontab files
+- Using systemctl to verify that the cron daemon is installed and running.
+- Using  crontab -l to inspect user crontab and verify its validity.
+- Using  crontab -e to edit user crontab files
 
 1. Check cron is running:
 

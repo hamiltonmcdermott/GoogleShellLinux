@@ -418,7 +418,7 @@ ls /usr/share/doctors   # Should show .docx files
 ls /usr/share/patients  # Should show .txt files
 ls /usr/share/treatments # Should show .pdf files
 ```
--This verifies the script worked and sorted the files into the proper directories.
+- This verifies the script worked and sorted the files into the proper directories.
 
 6. Schedule Your Script with Cron
 
@@ -455,4 +455,9 @@ b. If you removed the extension, update your crontab (using crontab -e):
 0 18 * * *     ~/Documents/custom_scripts/cleanup_downloads
 ```
 
--Make sure the name in the crontab matches the script filename!
+- Make sure the name in the crontab matches the script filename!
+
+
+### Activity - Introductions to scripts
+
+Welcome to your first hands-on scripting activity! In this exercise, you'll step into the role of a junior administrator at Rezifp Pharma Inc., a company dedicated to keeping patient data secure and its networks protected.

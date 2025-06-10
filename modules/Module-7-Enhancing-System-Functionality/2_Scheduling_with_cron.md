@@ -91,6 +91,9 @@ Rather than repeating these tasks by hand, you can automate them using a tool ca
 - Tasks in your crontab run with your permissions (not the whole system’s).
 - The system administrator (root) also has a crontab—with higher privileges and higher risk.
 
+**Warning!**
+You should never edit crontab files directly in /var/spool/cron—use only the crontab command to make changes. Editing files directly can break the cron service.
+
 ---
 
 ### The cron daemon
@@ -99,7 +102,6 @@ Rather than repeating these tasks by hand, you can automate them using a tool ca
 - System daemons like cron often start during boot up and continue running in the background.
 
 **Check-in:**
-
 Why do you think it's important for cron to stay running all the time?
 
 ---

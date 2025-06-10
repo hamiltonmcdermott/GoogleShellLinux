@@ -65,11 +65,13 @@ Read: [Wired: Ransomware Attacks on the Rise](<https://www.wired.com/story/ranso
 
 Case Study: [Hurricane Michael & Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>)
 
+
+---
+
 #### Reflection Question:
 
-When are backups more critical—during cyberattack events or natural disasters? Give examples from the readings.
-
-Write a one-sentence scenario where each backup type would be the best solution (use Google Doc, forum thread, or journal).
+-   When are backups more critical—during cyberattack events or natural disasters? Give examples from the readings.
+-  Write a one-sentence scenario where each backup type would be the best solution (use Google Doc, forum thread, or journal).
 
 ---
 
@@ -226,7 +228,7 @@ gzip 2018-10-12-hurricane-backup.tar
 ```
 compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.tar.gz
 
-
+---
 
 ###  Uncompressing the Archive
 
@@ -266,7 +268,10 @@ sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 - x: Extract files from archive
 - zvvf: As above
 
+---
+
 ### Archiving Best Practices
+
 Prevent unauthorized writes: Make sure your archives are not writable by untrusted users.
 Review before archiving: Inspect your files for sensitive data (like passwords) before archiving, as archives preserve this data.
 Monitor output and errors: Always pay attention to tar's diagnostic messages and exit codes to catch issues during backup or restore.
@@ -364,6 +369,9 @@ f — specifies the archive filename
 ```
 ls -l restored_emails/backups/neurology/
 ```
+
+---
+
 ### Reflection
 
  Why is it useful to extract into a new directory, not the current working directory?

@@ -1,4 +1,4 @@
-Class Overview
+# Class Overview
 --------------
 
 This week, you will work through a series of command line exercises in which you will:
@@ -22,7 +22,7 @@ By the end of this class, you should be able to:
 * * * * *
 
 Understanding Resources and Processes in Linux
-==============================================
+----------------
 
 * * * * *
 

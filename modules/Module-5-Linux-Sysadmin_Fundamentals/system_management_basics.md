@@ -26,12 +26,6 @@ Understanding Resources and Processes in Linux
 
 * * * * *
 
-Scenario
---------
-
-Previously, you discovered a suspicious script in `/tmp`. Now, you'll investigate if it (or anything else) is actively running and affecting your machine's resources.
-
-* * * * *
 
 1\. Why Investigate Running Programs?
 -------------------------------------

@@ -357,3 +357,562 @@ Record your steps and findings in your notes.
 
 * * * * *
 
+Practice Monitoring and Killing a Malicious Process
+---------------------------------------------------------------
+
+### Before You Begin: Opening Multiple Terminals in Google Cloud Shell
+
+#### How to Open Another Tab in Google Cloud Shell
+
+1.  Start Cloud Shell if it's not already running.
+2.  Open Additional Tabs:
+    -   Click the "+" (plus) sign in the Cloud Shell window's top-right corner ("Open a new session").
+    -   You'll now have two (or more) terminal tabs that can run separate commands in the same project.
+
+* * * * *
+
+### Step 1: Understand What You're Monitoring
+
+Now that you know how to read `top` and `ps` outputs, you'll observe what happens when a potentially malicious script runs. For demonstration, the script uses the `stress` utility to intentionally eat up CPU.
+
+> :warning: Heads Up: This script is designed to rapidly eat CPU resources! Do not run this on critical systems.
+>
+> ⬇️ Self-Study: *Follow the steps to watch your own output in two terminals.*
+
+* * * * *
+
+### Step 2: Locate and Inspect the Script
+
+In your FIRST terminal tab:
+
+-   You'll be running (but not editing) a script called `a9xk.sh` located in your `~/Documents/research` directory.
+
+```
+cat ~/Documents/research/a9xk.sh
+```
+
+What you'll see: The script should invoke the `stress` command, causing high CPU activity. Take note: *You'll be looking for the `stress` process in the next steps.*
+
+* * * * *
+
+### Step 3: Prepare to Observe and Run the Script
+
+#### In your SECOND terminal tab:
+
+-   You'll use this to observe system changes with `top`.
+
+```
+top
+```
+
+-   Press `x` to highlight and sort the processes by `%CPU`.
+
+* * * * *
+
+### Step 4: Run the Suspect Script
+
+Back in your FIRST terminal tab:
+
+```
+sudo bash ~/Documents/research/a9xk.sh
+```
+
+-   *(You may be prompted for your password for `sudo`.)*
+
+* * * * *
+
+### Step 5: Monitor What Changes in `top`
+
+Switch to your SECOND terminal tab (where `top` is running):
+
+-   Observe the output. In the COMMAND column, you'll spot `stress`. In the %CPU column, you'll see that it consumes a large amount of CPU.
+
+##### ![output pane](https://platform.openai.com/Images/Stress.png)
+
+-   Use the `<` and `>` keys to change focus for sorting between CPU and Memory columns.
+-   Note: you should see very high CPU usage for `stress`, but low memory usage.
+
+Takeaways:
+
+-   This mirrors what happens when malicious or misbehaving software overwhelms your system.
+-   High CPU or high memory *alone* can slow a computer significantly.
+-   Security pros/admins should always check both.
+
+* * * * *
+
+### Step 6: Identify the Stressed Process and Its Owner
+
+-   Press `u` (in `top`) to filter by a specific user (e.g., `sysadmin`).
+-   Notice: `stress` (run by your script with `sudo`) appears under `root`, so it doesn't show up if filtering for non-root users.
+-   The "PID" column will have the unique process ID for `stress`.
+
+* * * * *
+
+### Step 7: Get Ready to Stop the Process
+
+#### Option A: With `top`
+
+-   Note the PID of the `stress` process directly from the `top` display.
+
+#### Option B: With `ps`
+
+-   Press `q` to exit `top`.
+-   In the SECOND tab, run:
+
+```
+ps aux | less
+```
+
+-   This makes browsing long lists easier.
+
+-   Or, for a trimmed list:
+
+```
+ps a
+```
+
+-   Here you should clearly see one or more `stress` processes and their PIDs.
+
+* * * * *
+
+### Step 8: Kill the CPU-Hogging Process
+
+-   Use the PID from your earlier step.
+-   In either tab, stop the process:
+
+```
+sudo kill <PID-of-stress>
+```
+
+-   If multiple `stress` processes exist, repeat for each.
+
+-   Run `ps a` again to verify they're gone.
+
+* * * * *
+
+### Step 9: (Optional) Stop All with `killall`
+
+If the process spawns multiple child processes (some software does!), you can use:
+
+```
+sudo killall stress
+```
+
+-   This stops all `stress` processes, regardless of PID.
+
+-   Again, verify:
+
+```
+ps a
+```
+
+-   Ensure no `stress` processes remain.
+
+* * * * *
+
+### Step 10: Back to Normal
+
+-   Run `top` one more time.
+-   Confirm CPU usage is now low, and `stress` has vanished from the process list.
+-   Your system is now back to normal load.
+
+* * * * *
+
+### Step 11: Cleanup and Reflection
+
+-   Quitting the rogue processes brought CPU usage back down.
+-   Ask yourself:
+    -   What column(s) were most useful in detecting trouble?
+    -   How did you find and use the PID?
+    -   Did `ps` or `top` feel more helpful?
+
+* * * * *
+
+### Key Points to Remember
+
+-   Real systems and malware may be more subtle or complicated!
+-   Some applications launch many sub-processes (e.g., Spotify, browsers). `killall <process-name>` is helpful if you know the command name but not the individual PIDs.
+-   The ability to monitor and control running processes with `top`, `ps`, `kill`, and `killall` is fundamental for administrators and security personnel.
+
+* * * * *
+
+You're Done!
+------------
+
+If you have questions, jot them down and research or ask later. Practice these steps whenever you get a chance---the experience will pay off when you're handling real problems!
+
+Process Investigation
+=====================
+
+Scenario: Your senior administrator has flagged some suspicious activities on your system, including a strange script file and an unexpected user. Your job: investigate all running processes, spot anything suspicious, and handle it appropriately.
+
+* * * * *
+
+Step 1: Start the Simulation
+----------------------------
+
+1.  In your terminal, run the following command to simulate suspicious activity:
+
+    ```
+    sudo bash /home/instructor/Documents/research/a9xk.sh
+    ```
+
+    -   Password: `cybersecurity`
+    -   Wait for the command to finish. (You'll see your normal prompt after it runs.)
+
+* * * * *
+
+Step 2: Investigate the Suspicious Script
+-----------------------------------------
+
+2\. Read the contents of the script file (in case you haven't already):
+
+* * * * *
+
+Step 3: Monitor Processes in Real Time
+--------------------------------------
+
+1.  Open the real-time process monitor:
+
+    ```
+    top
+    ```
+
+    -   Tip: If you're using Google Cloud Shell, you can open a new terminal tab if you want to keep your current terminal free. (Click "+" at the top right of Cloud Shell.)
+2.  Review the help menu in `top` to plan your investigation:
+
+    -   Show Help in top: Press `h` (or `?`)
+        -   Read about sorting, filtering, and column highlighting.
+        -   Press `q` to exit the help menu.
+3.  Highlight your sorting column in `top`:
+
+    -   Press `x` to highlight the sorted column.
+    -   Use `<` and `>` to switch between sorting by `%CPU`, `%MEM`, etc.
+
+* * * * *
+
+Step 4: Real-Time Observations & Questions
+------------------------------------------
+
+6\. Answer the following (write these down):
+
+* * * * *
+
+Step 5: User-Specific Process Investigation
+-------------------------------------------
+
+1.  Filter processes by user:
+
+    -   In `top`, press `u`, then enter a specific username (e.g., `root`, `sysadmin`, or any suspicious usernames you identified).
+    -   Observe the processes owned by each user. Are any unexpected?
+    -   Use `u` again to check other users.
+2.  Review root and sysadmin processes specifically:
+
+    -   Use the method above with the usernames: `root`, and `sysadmin`.
+    -   Make notes of any processes that look out of place.
+
+* * * * *
+
+Step 6: Bonus Investigations
+----------------------------
+
+### 6a. Static Snapshot of Processes
+
+9\. Save a list of all running processes to a file:
+
+### 6b. List Only Processes With a TTY Terminal
+
+10\. Show processes with TTY terminals:
+
+### 6c. Identify and Stop a Suspicious Process
+
+1.  Identify the PID of any suspicious process from your `ps a` output.
+
+2.  Stop the suspicious process:
+
+    ```
+    sudo kill <PID>
+    ```
+
+    -   Replace `<PID>` with the actual process ID number.
+    -   Check to ensure the process has ended by running `ps a` again.
+
+### 6d. Stop All Processes Owned by a User
+
+1.  Stop all processes started by the user for the process you just killed:
+
+    -   Use `killall` if the suspicious process is known, e.g.:
+
+        ```
+        sudo killall stress
+        ```
+
+    -   Research Step: Use `man killall` or search online for a way to kill all processes by a specific user. (Hint: Try looking up the `pkill` command and how its flags work.)
+    -   Try using:
+
+        ```
+        sudo pkill -u <username>
+        ```
+
+        -   Replace `<username>` with the suspicious user's name.
+2.  Document what you did.
+
+    -   Which commands did you use?
+    -   What was the process name and user?
+    -   Did stopping it affect system resources?
+
+* * * * *
+
+Step 7: Reflect & Report
+------------------------
+
+15\. Write a brief summary or a bulleted report covering:
+
+* * * * *
+
+### 💡 Pro Tips / Extra Learning
+
+-   Explore `man ps`, `man top`, and `man killall` for deeper insights.
+-   Consider how you'd automate this kind of process check in a script.
+-   Compare the before and after snapshots of system resources.
+
+* * * * *
+
+Submission
+----------
+
+If required, submit your `~/currently_running_processes` file and your written report.
+
+* * * * *
+
+You have successfully completed a real-world style process audit and intervention!
+
+* * * * *
+
+
+Solution: Process Investigation Activity
+========================================
+
+Step 1: Run the Suspicious Script
+---------------------------------
+
+Command:
+
+```
+sudo bash /home/instructor/Documents/research/a9xk.sh
+```
+
+-   Effect: This runs a script that likely starts a CPU-intensive process (e.g. using `stress`).
+-   Password: `cybersecurity` (if prompted).
+
+* * * * *
+
+Step 2: Review the Script's Contents
+------------------------------------
+
+Command:
+
+```
+cat /home/instructor/Documents/research/a9xk.sh
+```
+
+Expected Output:
+
+-   The script probably contains something like:
+
+    ```
+    #!/bin/bash
+    stress --cpu 2 --timeout 120
+    ```
+
+What to note:
+
+-   The script runs the `stress` command, which deliberately consumes CPU resources.
+
+* * * * *
+
+Step 3: List All Processes in Real Time
+---------------------------------------
+
+Command:
+
+```
+top
+```
+
+-   You'll see a table with columns like PID, USER, %CPU, %MEM, COMMAND, etc.
+
+Help:
+
+-   Press `h` for help in `top`.
+-   Press `q` to quit help/top.
+
+Highlight Columns:
+
+-   Press `x` to highlight your sorting column
+-   Use `<` or `>` to change the sorted column (`%CPU`, `%MEM`, etc.)
+
+* * * * *
+
+Step 4: System State Questions
+------------------------------
+
+Sample answers:
+
+-   How many tasks have been started?
+
+    -   Look at the "Tasks" or "Processes" line at the top. Example: `Tasks: 104 total, 1 running, 103 sleeping, 0 stopped, 0 zombie`
+        -   Started: 104
+-   How many are sleeping?
+
+    -   Example above: 103
+-   Which process uses the most memory?
+
+    -   Sort or look for the highest value in `%MEM` column.
+    -   Likely answer: It's usually something like `mysqld`, `chrome`, or another major application. After running `a9xk.sh`, it could be `stress` if it's configured to eat memory.
+
+* * * * *
+
+Step 5: Search by User
+----------------------
+
+Command:
+
+-   In top, press `u`, type a username (e.g., `root`, `sysadmin`, suspicious user).
+
+Expected result:
+
+-   The process list now shows only processes started by that user.
+-   For `stress` (started by a script with `sudo`) expect the USER to be `root`.
+
+* * * * *
+
+Step 6: Bonus -- Save Static Process Snapshot
+--------------------------------------------
+
+Command:
+
+```
+ps aux > ~/currently_running_processes
+```
+
+-   Checks:
+    -   File was created: `ls ~/currently_running_processes`
+    -   File contains lots of process info: `head ~/currently_running_processes`
+
+* * * * *
+
+### Show TTY Processes Only
+
+Command:
+
+```
+ps a
+```
+
+What to look for:
+
+-   Look at the `TTY` column. Real/interactive shells (like your current bash) will be listed.
+-   Suspicious processes: Anything running here that you didn't start or don't recognize. With the `stress` script, you should see a line similar to:
+
+    ```
+    12647 pts/0    R+   0:01 stress --cpu 2 --timeout 120
+    ```
+
+-   The process named `stress` is likely suspicious in this case.
+
+* * * * *
+
+### Identify and Stop the Suspicious Process
+
+Find the PID:
+
+-   In `ps a` or `top`, the number in the leftmost column for your suspicious process (e.g., for `stress`).
+
+Kill it:
+
+```
+sudo kill 12647
+```
+
+(Change `12647` to your real PID.)
+
+Confirm it is gone:
+
+```
+ps a
+# The stress process should no longer appear
+```
+
+* * * * *
+
+### Stop All Processes Launched by a User
+
+Command options:
+
+If all suspicious processes share a command name (e.g., `stress`):
+
+```
+sudo killall stress
+```
+
+-   This will terminate all `stress` processes.
+
+If you want to kill all processes started by a specific user:
+
+```
+sudo pkill -u <username>
+```
+
+-   Example: `sudo pkill -u sysadmin`
+-   This kills *all* processes belonging to the named user.
+
+Resources:
+
+-   `man pkill`, `man killall` for option details.
+
+* * * * *
+
+Example Report
+--------------
+
+Example answers for a report:
+
+-   Suspicious Processes Found:
+
+    -   `stress` started by `root`
+    -   PID: 12647
+-   Actions Taken:
+
+    -   Process killed via `sudo kill 12647`
+    -   All similar processes killed via `sudo killall stress`
+-   System Result:
+
+    -   CPU usage significantly dropped.
+    -   No further rogue processes observed.
+-   Recommendations:
+
+    -   Investigate how the script/file ended up on the system.
+    -   Audit user access (why was the script run as root?).
+    -   Check for other unexpected files or recent account changes.
+    -   Consider changing passwords and enabling stricter authentication.
+
+* * * * *
+
+Common Commands Used
+--------------------
+
+-   `cat /home/instructor/Documents/research/a9xk.sh`
+-   `top`
+-   `ps aux > ~/currently_running_processes`
+-   `ps a`
+-   `sudo kill <PID>`
+-   `sudo killall <name>`
+-   `sudo pkill -u <username>`
+-   Use of `u` key in `top` to filter by user
+
+* * * * *
+
+> Note: If your experience or process names differ, focus on the general *method*: check what's running, compare to known good processes, filter/list by user, and kill suspicious stuff.
+>
+>

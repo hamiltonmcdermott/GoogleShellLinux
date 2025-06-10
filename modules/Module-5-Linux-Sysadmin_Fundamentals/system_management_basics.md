@@ -85,26 +85,6 @@ Goal: Learn to tell the difference between normal, runaway, or malicious process
 
 * * * * *
 
-### Hands-On Practice
-
-> Try it yourself: Imagine you found `malicious.sh` in `/tmp`.
->
-> 1.  Run it: `bash /tmp/malicious.sh`
-> 2.  In another terminal, run `top` to see the system's process activity.
-> 3.  Use `ps` to list currently running processes: `ps aux`
-> 4.  Locate the suspicious process and note how much memory/CPU it uses.
-> 5.  Stop the process using `kill` with its process ID (PID): `kill PID` *(You might need `kill -9 PID` to force-kill.)*
-
-Reflection:
-
--   Which processes use the most memory or CPU?
--   How did the system respond when you killed the process?
--   What commands were most useful?
-
-Record your steps and findings in your notes.
-
-* * * * *
-
 ### Key Takeaways
 
 -   Processes are running programs that use finite resources (CPU, RAM, disk).
@@ -357,5 +337,23 @@ Now you see just relevant processes, making it much easier to find PIDs you migh
 
 * * * * *
 
-Try these commands yourself. Practice reading and interpreting the output, so you're ready to diagnose or resolve issues as they arise!
+### Hands-On Practice
+
+> Try it yourself: Imagine you found `malicious.sh` in `/tmp`.
+>
+> 1.  Run it: `bash /tmp/malicious.sh`
+> 2.  In another terminal, run `top` to see the system's process activity.
+> 3.  Use `ps` to list currently running processes: `ps aux`
+> 4.  Locate the suspicious process and note how much memory/CPU it uses.
+> 5.  Stop the process using `kill` with its process ID (PID): `kill PID` *(You might need `kill -9 PID` to force-kill.)*
+
+Reflection:
+
+-   Which processes use the most memory or CPU?
+-   How did the system respond when you killed the process?
+-   What commands were most useful?
+
+Record your steps and findings in your notes.
+
+* * * * *
 

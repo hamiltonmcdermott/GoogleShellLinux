@@ -324,3 +324,135 @@ e. Save:
 
 In nano: CTRL+X, Y to confirm, Enter to save.
 
+3. Checking & Setting Permissions
+
+a. List files: Shows the detailed list of files, including permissions.
+
+```
+ls -l
+```
+You should see:
+
+```
+-rw-rw-r-- 1 instructor instructor ... cleanup_downloads.sh
+```
+
+Meaning:
+
+-rw-rw-r-- means Not Executable (no x shown).
+rw-: read/write for owner
+rw-: read/write for group
+r--: read for others
+Key Point: If there’s no x in these permissions, the file cannot be executed as a script!
+
+b. Make it executable:
+
+```
+chmod +x cleanup_downloads.sh
+ls -l
+```
+- chmod +x cleanup_downloads.sh: Adds execute permission.
+
+Entry changes to show x:
+
+```
+-rwxrwxr-x 1 instructor instructor ... cleanup_downloads.sh
+```
+
+ - Now you see x in the permissions:
+rwx: read, write, execute for owner
+rwx: read, write, execute for group
+r-x: read, execute for others
+
+4. Creating Dummy Files to Test
+
+a. Move to Downloads:
+
+```
+cd ~/Downloads
+```
+
+b. Make dummy files:
+
+```
+touch treatments1.pdf treatments2.pdf
+touch doctors10.docx doctors11.docx
+touch patients20.txt patients44.txt
+```
+
+- touch <filename> creates empty files.
+You now have:
+2 PDFs
+2 DOCX files
+2 TXT files
+
+5. Testing Your Script
+
+a. Move back to your scripts:
+
+```
+cd ~/Documents/custom_scripts
+```
+b. Run your script (needs sudo, because target dirs are protected):
+
+```
+sudo ./cleanup_downloads.sh
+```
+- sudo is needed because script is moving files into protected system directories.
+
+**Note:**
+
+If you get an error like mv: target '/usr/share/doctors' is not a directory, create the directories:
+
+```
+sudo mkdir -p /usr/share/{doctors,patients,treatments}
+```
+
+Then, run your script again.
+
+c. Check the result:
+
+```
+ls ~/Downloads          # Should be empty
+ls /usr/share/doctors   # Should show .docx files
+ls /usr/share/patients  # Should show .txt files
+ls /usr/share/treatments # Should show .pdf files
+```
+-This verifies the script worked and sorted the files into the proper directories.
+
+6. Schedule Your Script with Cron
+
+a. Open your crontab:
+
+```
+crontab -e
+```
+
+b. Add this line to run your script every day at 6 pm:
+
+```
+0 18 * * *     ~/Documents/custom_scripts/cleanup_downloads.sh
+```
+
+Explaination:
+
+- 0 18 * * * = At 6:00 PM every day
+- ~/Documents/custom_scripts/cleanup_downloads.sh = Run the script
+
+Benefit: Your entire organization/move process is scheduled automatically and kept clean daily—no need to repeat move commands in cron!
+
+7. Cleaner Scripts, Cleaner Crontabs
+
+a. Remove the .sh extension (optional but common):
+
+```
+mv ~/Documents/custom_scripts/cleanup_downloads.sh ~/Documents/custom_scripts/cleanup_downloads
+```
+
+b. If you removed the extension, update your crontab (using crontab -e):
+
+```
+0 18 * * *     ~/Documents/custom_scripts/cleanup_downloads
+```
+
+-Make sure the name in the crontab matches the script filename!

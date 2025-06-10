@@ -38,10 +38,10 @@ Automation is the process of configuring tasks so they execute on their own, wit
 
 **Forms of Automation**
 
-1. Scripts:
+1.**Scripts**
 - Files that contain a set of commands to be executed sequentially.
 
-2. Scheduled Jobs:
+2.**Scheduled jobs:**
 - Commands or scripts the system runs at specific times.
 
 Many system administrators combine these methods:
@@ -106,7 +106,109 @@ Why do you think it's important for cron to stay running all the time?
 
 ---
 
+### Checking if cron is running
 
+In your terminal, you can check cron's status with:
+
+```
+systemctl status cron
+```
+
+Look for a line like:
+
+```
+Active: active (running)
+```
+
+This means cron is up and running.
+
+**Tip:**
+
+- Running: running right now.
+- Active: will launch automatically next time the system starts.
+
+---
+
+### Managing crontabs
+
+There are two key commands:
+
+List the current crontab.
+
+```
+crontab -l
+```
+Edit your crontab file. (It checks for syntax errors when you save.)
+
+```
+crontab -e
+```
+
+**When editing, if using Nano on Windows, be sure to save in UNIX (not DOS) format!**
+
+---
+
+### Crontab Syntax
+
+When you open a new crontab, you'll see a section with:
+
+```
+# m h  dom mon dow   command
+```
+
+Each field stands for:
+
+- **m**: Minute (0–59)
+- **h:** Hour (0–23)
+- **dom:** Day of Month (1–31)
+- **mon:** Month (1–12)
+- **dow:** Day of Week (0–6, 0=Sunday)
+- **command:** The command to run
+
+Example:
+
+```
+0 23 * * 6     rm ~/Downloads/*
+```
+
+Deletes everything in your Downloads every Saturday at 11 PM.
+
+**Tip:** Use * for "every."
+
+
+**Useful Crontab Tools**
+
+- [Crontab Generator](https://crontab-generator.org) - Build cron jobs and see their meaning.
+- [crontab.guru](https://crontab.guru)- Paste in a cron string to see a human-readable explanation.
+
+#### Using the Crontab Generator Demo
+
+1. Select Your Inputs
+
+- Begin by choosing the schedule options you want (minute, hour, day, etc.).
+- Enter the command you wish to automate in the Command To Execute box.
+
+ ![The screenshot shows how the inputs are selected and the command is entered.](/modules/Module-7-Enhancing-System-Functionality/Images/12.png)
+
+
+2. Generate the Crontab Line
+
+- Click the Generate Crontab Line button.
+
+! [A screenshot demonstrates this action.](/modules/Module-7-Enhancing-System-Functionality/Images/13.png)
+
+
+3. Copy and Insert into Crontab
+
+- Copy the generated cronjob line.
+- Paste it into your crontab file with crontab -e in your terminal.
+
+! [A screenshot shows the newly generated cronjob ready to be copied.](/modules/Module-7-Enhancing-System-Functionality/Images/11.png)
+
+
+Done!
+
+Your automated task is now scheduled.
 
 
 

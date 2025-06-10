@@ -386,6 +386,8 @@ ls -l restored_emails/backups/neurology/
 
  Why is it useful to extract into a new directory, not the current working directory?
 
+ ---
+
 ##  Wrap Up: Key Takeaways and Next Steps
 
 **What You've Learned**

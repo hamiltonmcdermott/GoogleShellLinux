@@ -1,13 +1,7 @@
 Linux Access Control
 ====================
 
-This lesson continues your introduction to Linux by exploring one of its most important security features: access control. You will work independently through a sequence of practical tasks that build your familiarity with essential aspects of Linux security, including:
-
--   Safe and effective use of the `sudo` command
--   Understanding and using `su` to switch users
--   Creating and managing users and groups
-
-These skills form the cornerstone of Linux administration and are also critical for anyone in security or penetration testing roles.
+In this lesson, you'll learn how Linux manages user permissions and access to sensitive system functions. You'll explore the distinction between regular users and the all-powerful root account, and see how tools like `sudo` (superuser do) and `su` (switch user) control privilege elevation on a Linux system. Through practical, command-line exercises, you'll discover not just how to gain elevated access, but why it's critical to restrict root and sudo privileges in order to keep Linux systems secure. You'll also practice investigating real-world risks, such as the consequences of running as root, and how attackers might exploit misconfigured permissions to gain unauthorized access. By the end of the lesson, you'll know how to safely inspect, assign, and audit elevated privileges---essential skills for any Linux administrator or security professional.
 
 * * * * *
 
@@ -16,8 +10,18 @@ Learning Objectives
 
 By the end of this lesson, you will be able to:
 
--   Elevate privileges using `sudo` and `su`
--   Create and manage users and groups from the command line
+-   Explain the roles of regular users, groups, and the root account in Linux permissions.
+-   Describe why direct root access is dangerous and how `sudo` and `su` are used for controlled privilege elevation.
+-   Use `sudo` and `su` to run administrative commands and to switch users at the command line.
+-   Audit sudo privileges for yourself and other users using `sudo -l` and related commands.
+-   Edit the sudoers file securely using `visudo`, giving or restricting elevated command access as needed.
+-   Identify and mitigate the risks associated with over-broad or misconfigured sudo permissions---including command escape exploits.
+-   Apply the principle of least privilege when managing sudo and root access on Linux systems.
+-   Document your findings and changes to support secure team operations and future audits.
+
+* * * * *
+
+Keep this summary and these objectives in mind as you move through the lesson and hands-on activities.
 
 
 * * * * *

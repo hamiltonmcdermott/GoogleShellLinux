@@ -736,3 +736,334 @@ You have now completed or checked all required Sudo Wrestling steps!
 * * * * *
 
 Remember: Only grant the minimum sudo access required for normal operations, and always test changes on a non-production system.
+
+
+
+Linux Users and Groups --- Concepts, Context, and Practice
+========================================================
+
+* * * * *
+
+Introduction: Why Care About Users and Groups?
+----------------------------------------------
+
+Linux is not just for single users---it was designed for multiple users, each with their own files, permissions, and access levels. Whether you're a system administrator, support tech, or even a security professional, understanding users and groups is foundational to Linux security and collaboration.
+
+-   Users: Each person, service, or application running on the system has its own identity (`username`) and a corresponding profile on the system.
+-   Groups: Groups are collections of users, used to make permission management simple. Rather than assign permissions to each user individually, you assign them to a group and then control access by adding/removing users from that group.
+
+Scenario: You work as a sysadmin for a company. Someone leaves, someone joins, and teams (groups) change all the time. You need to control who can log in, who can access files, and who can collaborate.
+
+* * * * *
+
+Part 1: Understanding User & Group IDs (UID/GID)
+------------------------------------------------
+
+When you work with users and groups, Linux uses *numbers* to keep track internally, not just the names you see. This matters for permissions and for understanding system files.
+
+### 1.1: Display Your UID, GID, and Group List
+
+```
+id
+```
+
+Context:
+
+-   `id` prints your username, user ID (`uid`), group ID (`gid`), and all groups you belong to.
+-   uid: Every user has a unique number (`uid`)---Linux cares far more about this than your name (which can be changed).
+-   gid: Just like users, every group has a numeric `gid`.
+
+*Example Output:*
+
+```
+uid=1001(jane) gid=1001(jane) groups=1001(jane),27(sudo)
+```
+
+-   Jane's main "identity" is 1001. She's in at least two groups: her own, and 'sudo'.
+
+* * * * *
+
+### 1.2: System, Standard, and Root Users
+
+Open the list of all users:
+
+```
+head /etc/passwd
+```
+
+Context:
+
+-   `/etc/passwd` shows every user account. Each line gives:
+    -   Username, password placeholder, user ID (uid), group ID (gid), user description, home directory, default shell.
+-   System users (used by the OS or services---NOT real people) have UID < 1000.
+-   Normal users have UIDs of 1000 and up.
+-   Root always has UID 0.
+
+*Find lines like:*
+
+```
+root:x:0:0:root:/root:/bin/bash
+syslog:x:104:111::/home/syslog:/usr/sbin/nologin
+jane:x:1001:1001:Jane Doe:/home/jane:/bin/bash
+```
+
+* * * * *
+
+### 1.3: See Groups for a User or Yourself
+
+```
+groups
+```
+
+-   `groups` (run by itself) shows all the groups *your current user* is a member of.
+-   Example output: `jane sudo`
+
+```
+groups mike
+```
+
+-   Can be used to see groups for any user, not just yourself.
+
+* * * * *
+
+### 1.4: Check All the Details at Once
+
+```
+id mike
+```
+
+-   Shows `mike`'s UID, GID, and groups with their UID/GID numbers too.
+
+* * * * *
+
+Part 2: Managing Users and Groups --- Full Walkthrough
+----------------------------------------------------
+
+Scenario Recap: You must offboard "Mike" (lead developer), clean up his group memberships, and then create a new "Joseph" user in the right group. You'll also create and manipulate groups along the way.
+
+* * * * *
+
+### 2.1: Setup/Test Data (if these don't already exist)
+
+If "mike" or "general" aren't in your system, create them for this lab:
+
+```
+sudo adduser mike
+sudo addgroup general
+sudo usermod -aG general mike
+```
+
+Context:
+
+-   `adduser mike`: Makes a new user, prompts for password and info, creates home folder.
+-   `addgroup general`: Makes a new group called "general".
+-   `usermod -aG general mike`: Adds "mike" to "general" group without disturbing other memberships (`-aG` = append group).
+
+* * * * *
+
+### 2.2: Reviewing a User's Groups Before Changes
+
+```
+groups mike
+```
+
+-   Purpose: Check which groups "mike" is in before you start (should see at least "mike" and "general").
+
+* * * * *
+
+### 2.3: Account Lockout Before Deletion
+
+```
+sudo usermod -L mike
+```
+
+Why?
+
+-   usermod -L locks a user account, stopping logins but preserving files. This is a best practice: lock before delete, to avoid accidental login/events during offboarding.
+
+* * * * *
+
+### 2.4: Remove User from Additional Groups
+
+```
+sudo usermod -G mike mike
+```
+
+-   `-G <groups>` sets what *secondary groups* the user belongs to (replaces previous list).
+-   This command clears all of mike's other groups except his *primary* group (which is "mike" by default).
+
+Confirm:
+
+```
+groups mike
+```
+
+-   Should now output: `mike : mike`
+
+* * * * *
+
+### 2.5: Remove the User and Their Data
+
+```
+sudo deluser --remove-home mike
+```
+
+-   `deluser` removes mike's account.
+-   `--remove-home` ensures mike's home folder `/home/mike` is deleted (so no personal files are left).
+
+Verify:
+
+```
+ls /home
+```
+
+-   Mike's directory shouldn't be listed.
+
+* * * * *
+
+### 2.6: Cleanup Empty Groups
+
+First, verify that the group is now empty (no users left):
+
+```
+grep general /etc/group
+```
+
+-   Should show something like: `general:x:1002:`, which means no users in the group.
+
+Now remove the group:
+
+```
+sudo delgroup general
+```
+
+Verify:
+
+```
+grep general /etc/group
+```
+
+-   Should return nothing (the group is gone).
+
+* * * * *
+
+### 2.7: Confirm Mike Is Truly Gone
+
+Check the user account list:
+
+```
+grep mike /etc/passwd
+```
+
+-   Should return nothing.
+
+* * * * *
+
+Part 3: Add a New User and Set Up Groups
+----------------------------------------
+
+### 3.1: Add Joseph
+
+```
+sudo adduser joseph
+```
+
+-   Follows all the same processes as before: prompts for password, makes user directory.
+
+### 3.2: Check Joseph's Default Groups
+
+```
+groups joseph
+```
+
+-   Output should be: `joseph : joseph`
+-   Why? Every user is in a private group with the same name by default (this is Linux best practice for file ownership).
+
+### 3.3: Create a Developers Group
+
+```
+sudo addgroup developers
+```
+
+-   Makes a new "developers" group for easier permission and resource control.
+
+Check it:
+
+```
+tail /etc/group
+```
+
+-   Last lines should show "joseph" and "developers" as two different groups.
+
+### 3.4: Add Joseph to the Developers Group
+
+```
+sudo usermod -aG developers joseph
+```
+
+-   -aG allows you to *add* to the list of groups, rather than overwrite all previous memberships.
+
+Verify:
+
+```
+groups joseph
+```
+
+-   Output: `joseph : joseph developers`
+
+* * * * *
+
+Part 4: How to Investigate Users and Groups on the System
+---------------------------------------------------------
+
+-   List every user:
+
+    ```
+    cut -d: -f1 /etc/passwd
+    ```
+
+-   See users' UIDs and other details:
+
+    ```
+    less /etc/passwd
+    ```
+
+-   List all groups:
+
+    ```
+    cut -d: -f1 /etc/group
+    ```
+
+-   Check what groups a user is in (again):
+
+    ```
+    id <username>
+    ```
+
+* * * * *
+
+Part 5: Reflection and Security Context
+---------------------------------------
+
+-   Deleting users *without* deleting their home folders can leave sensitive files behind.
+-   Leaving empty groups on the system serves no purpose and clutters administration.
+-   Primary group: Automatically given to every file a user creates. Usually matches their username.
+-   Secondary groups: Allow a user to share privileges or files with teams/departments/projects.
+-   Every user can be a member of many groups---there's no hard upper limit.
+
+Think:
+
+-   Why is it best to lock and then remove a user, rather than just delete them right away?
+-   Why does Linux prefer group-based security models, and why not set permissions by user all the time?
+
+* * * * *
+
+Summary Table of Key Commands and Concepts
+------------------------------------------
+
+| Command | Purpose |
+| --- | --- |
+| `adduser <name>` | Create a new user with a home directory, prompts for details. |
+| `addgroup <name>` | Create a new group. |
+| `usermod -L <user>` | Lock an account (disable login). |
+| `usermod -G <group(s)> |  |

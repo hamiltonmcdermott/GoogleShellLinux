@@ -302,13 +302,6 @@ Activity: Sudo Wrestling
 
 In this activity, you will investigate and secure Linux sudo privileges---key for any sysadmin. You'll check user permissions, identify if the system is vulnerable to the `sudo less` exploit, and lock down sudo access.
 
-Before You Begin:
-
--   Lab account for this exercise:
-    -   Username: `sysadmin`
-    -   Password: `cybersecurity`
--   Complete all steps on your lab system---not a production machine.
-
 * * * * *
 
 Part 1: Investigating Sudo Access

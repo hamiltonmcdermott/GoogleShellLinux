@@ -1067,3 +1067,410 @@ Summary Table of Key Commands and Concepts
 | `addgroup <name>` | Create a new group. |
 | `usermod -L <user>` | Lock an account (disable login). |
 | `usermod -G <group(s)> |  |
+
+
+Activity: Users and Groups Audit & Remediation
+==============================================
+
+Scenario
+--------
+
+You have received several security findings about your lab system:
+
+-   There are unauthorized users and suspicious groups on the system.
+-   Sudo access must be restricted to the sysadmin account only.
+-   Non-admin users need to be in the developers group (for team collaboration).
+-   We want to practice *least privilege* by eliminating excess or risky access.
+
+Your task is to audit and clean up user and group permissions so the system is secure for continued use.
+
+* * * * *
+
+Steps
+-----
+
+### 1\. List All Users and Their IDs
+
+-   Start in your terminal.
+-   To see all user accounts, run:
+
+    ```
+    cut -d: -f1 /etc/passwd
+    ```
+
+-   For each username returned (or a short list if you know who the real users should be), run:
+
+    ```
+    id <username>
+    ```
+
+    Example:
+
+    ```
+    id adam
+    id billy
+    id sysadmin
+    ```
+
+-   Save this info to a log file for your records:
+
+    ```
+    id <username> >> ~/research/user_ids.txt
+    ```
+
+* * * * *
+
+### 2\. Record Each User's Group Memberships
+
+-   Use:
+
+    ```
+    groups <username>
+    ```
+
+    Record this for each user:
+
+    ```
+    groups adam >> ~/research/user_groups.txt
+    ```
+
+* * * * *
+
+### 3\. Identify Suspicious or Unauthorized Users
+
+-   Review the output from `/etc/passwd` and your group memberships.
+    -   Legitimate (per your scenario): `admin`, `adam`, `billy`, `sally`, `max`, `sysadmin`
+    -   Flag anyone else (document in `~/research/suspicious_users.txt`).
+-   For each suspicious user:
+    1.  Make a backup of their home folder (optional but best practice):
+
+        ```
+        sudo cp -r /home/<rogueuser> ~/research/
+        ```
+
+    2.  Remove the user and their home folder:
+
+        ```
+        sudo deluser --remove-home <rogueuser>
+        ```
+
+* * * * *
+
+### 4\. Audit the Sudo (Admin) Group
+
+-   Display members of the sudo group:
+
+    ```
+    getent group sudo
+    ```
+
+-   If anyone other than `sysadmin` is listed:
+    -   Remove them from the sudo group:
+
+        ```
+        sudo deluser <username> sudo
+        ```
+
+    -   Record this change in your research folder (e.g., `~/research/sudo_updates.txt`)
+
+* * * * *
+
+### 5\. Audit and Fix Developers Group
+
+-   Check that a developers group exists:
+
+    ```
+    getent group developers
+    ```
+
+-   If not, create it:
+
+    ```
+    sudo addgroup developers
+    ```
+
+-   Make sure users `adam`, `billy`, `sally`, `max` are in it:
+
+    ```
+    sudo usermod -aG developers adam
+    sudo usermod -aG developers billy
+    sudo usermod -aG developers sally
+    sudo usermod -aG developers max
+    ```
+
+-   Verify membership for each:
+
+    ```
+    groups adam
+    # Should see: adam : adam developers
+    ```
+
+* * * * *
+
+### 6\. Remove Users from Extra Groups
+
+-   For each user (`adam`, `billy`, `sally`, `max`), they should ONLY be in their own primary group AND the developers group.
+    -   List a user's groups:
+
+        ```
+        groups <username>
+        ```
+
+    -   If they are in extra groups:
+        1.  Document which group(s) are extra.
+        2.  Remove extra groups by overwriting their group list:
+
+            ```
+            sudo usermod -G developers <username>
+            ```
+
+        3.  Confirm the change.
+
+* * * * *
+
+### 7\. Remove Suspicious, Unneeded Groups
+
+-   Review `/etc/group` for any suspicious or unused groups (other than `sysadmin`, `developers`, each user's own group).
+
+    ```
+    cut -d: -f1 /etc/group
+    ```
+
+-   Document and remove any that are not needed:
+
+    ```
+    sudo delgroup <groupname>
+    ```
+
+* * * * *
+
+### 8\. Document All Actions
+
+-   For each step above, append a short note to a log file in `~/research/` (e.g., `actions_taken.txt`) describing your action and reason.
+
+* * * * *
+
+Reflection: *Why is it important to keep group memberships and sudo access tightly controlled?* *How would an attacker use excess privileges if they weren't cleaned up?*
+
+* * * * *
+
+Solution File: Users and Groups Audit & Remediation
+===================================================
+
+* * * * *
+
+### 1\. User and ID List
+
+Command:
+
+```
+cut -d: -f1 /etc/passwd
+```
+
+Expected output (should contain only valid users):
+
+```
+root
+sysadmin
+admin
+adam
+billy
+sally
+max
+<possibly others - these should be removed>
+```
+
+For each user, command:
+
+```
+id adam
+# uid=1002(adam) gid=1002(adam) groups=1002(adam),1007(developers)
+```
+
+All outputs saved in:
+
+```
+~/research/user_ids.txt
+```
+
+* * * * *
+
+### 2\. Groups per User
+
+Command:
+
+```
+groups adam
+```
+
+Should output:
+
+```
+adam : adam developers
+```
+
+If you see more groups, those need to be removed.
+
+All group listings saved in:
+
+```
+~/research/user_groups.txt
+```
+
+* * * * *
+
+### 3\. Suspicious User Removal
+
+Example suspicious user found: `hacker`
+
+-   Backed up folder and deleted:
+
+    ```
+    sudo cp -r /home/hacker ~/research/
+    sudo deluser --remove-home hacker
+    ```
+
+-   Documented in:
+
+    ```
+    Removed user: hacker
+    ```
+
+* * * * *
+
+### 4\. Sudo Group Fix
+
+Command:
+
+```
+getent group sudo
+```
+
+Example output (before fix):
+
+```
+sudo:x:27:sysadmin,adam
+```
+
+Action:
+
+```
+sudo deluser adam sudo
+```
+
+Documented in:
+
+```
+Removed adam from sudo group. Now only sysadmin remains.
+```
+
+* * * * *
+
+### 5\. Developers Group
+
+Check:
+
+```
+getent group developers
+```
+
+(Not found? Create it)
+
+```
+sudo addgroup developers
+```
+
+Add users (if needed):
+
+```
+sudo usermod -aG developers adam
+sudo usermod -aG developers billy
+sudo usermod -aG developers sally
+sudo usermod -aG developers max
+```
+
+Documented:
+
+```
+Ensured developers group exists. Added adam, billy, sally, max to group.
+```
+
+* * * * *
+
+### 6\. Remove Users from Extra Groups
+
+For each user:
+
+```
+groups adam
+```
+
+If extra groups found (`sudo`, `games`, etc.), run:
+
+```
+sudo usermod -G developers adam
+```
+
+Verify:
+
+```
+groups adam
+# Should be: adam : adam developers
+```
+
+Documented:
+
+```
+Removed adam from all groups except adam and developers.
+```
+
+* * * * *
+
+### 7\. Suspicious Groups Deleted
+
+Check group list:
+
+```
+cut -d: -f1 /etc/group
+```
+
+If any group is unnecessary or had former rogue users:
+
+```
+sudo delgroup <groupname>
+```
+
+Documented:
+
+```
+Deleted unused group 'evilgroup'
+```
+
+* * * * *
+
+### 8\. Documentation
+
+Log file `~/research/actions_taken.txt` example:
+
+```
+- Backed up and removed user 'hacker'
+- Removed adam from sudo group; now only sysadmin remains.
+- Ensured all developers in 'developers' group and not in unexpected groups.
+- Deleted group 'spammers'
+```
+
+* * * * *
+
+### Summary
+
+-   All users except sysadmin, admin, adam, billy, sally, max are gone.
+-   Only sysadmin is in the sudo group.
+-   Only developers group + primary groups remain for standard users.
+-   All findings and actions documented in `~/research/`.
+
+* * * * *
+
+System is now cleaned up and follows least privilege:
+
+-   All actions traceable in your documentation files!
+-   No unnecessary sudo access or leaked group permissions.

@@ -5,10 +5,10 @@ Quiz: Cybersecurity Mindset & Career Prep
 
 1\. Which scenario BEST illustrates the principle of "defense in depth" when applied to emerging threats like fileless malware?
 
-A) Using a single antivirus program to protect all devices 
-B) Combining endpoint monitoring, least-privilege user accounts, regular patching, and network segmentation 
-C) Only relying on encryption to secure files 
-D) Allowing only administrators to install apps
+- A) Using a single antivirus program to protect all devices 
+- B) Combining endpoint monitoring, least-privilege user accounts, regular patching, and network segmentation 
+- C) Only relying on encryption to secure files 
+- D) Allowing only administrators to install apps
 
 * * * * *
 

@@ -561,3 +561,152 @@ sudo ./cleanup.sh
 - Did you see new files in /var/backup/?
 - Did you observe package updates or removal of files?
 - If not, review your code and commands, then try again!
+
+---
+
+### Scheduling Backups, Cleanups, and Security Checks
+
+Now that you've completed the “Introduction to Scripts” lesson and gained hands-on experience creating basic shell scripts, it's time to take your skills to the next level!
+
+In this lesson, you’ll learn how to automate system maintenance on Linux using system-wide cron directories. You’ll discover how powerful scheduled tasks can be for keeping your systems running smoothly, handling everything from automated backups and disk cleanups to regular security scans.
+
+We’ll focus on distinguishing user-level scheduling from critical, root-level system tasks, understand how these are managed by the operating system, and see where to place your own scripts for maximum reliability and security. 
+
+
+### 1. Understanding Cron Job Scheduling
+
+- User vs. System-Wide Cron Jobs
+
+1. User crontabs allow users to schedule personal tasks, running with their own permissions.
+2. System-wide cron directories are designed for administrative tasks that require root privileges.
+
+Key Directories to Know:
+
+/etc/cron.d
+/etc/cron.daily
+/etc/cron.weekly
+/etc/cron.monthly
+
+**Knowledge Check:**
+
+What privileges do scripts in system-wide cron directories run with?
+
+- User Privileges
+-  Root Privileges
+
+**Explanation:**
+
+Crontabs set by users can’t modify the overall system. For system maintenance, scripts must run as root and are placed in the directories above.
+
+---
+
+ ### 2. Exploring System-wide Cron Directories
+
+ **Step 1:** View the Daily Jobs Directory
+
+In your terminal, run:
+
+```
+cd /etc
+ls cron.daily
+```
+You should see scripts such as:
+
+- 00logwatch
+- 0anacron
+- apt-compat
+- logrotate
+- man-db
+- update-notifier-common
+
+**Explanation of Some Files:**
+
+0anacron: Handles overdue jobs (details outside this scope)
+apt-compat & dpkg: Keep package lists up to date
+update-notifier-common: Notifies of system updates
+man-db: Updates manual pages
+logrotate: Manages log files (covered in detail in a later lesson)
+
+**Reflect:**
+Why do you think system-wide scripts are often managed as single-line scripts in their own files, instead of as crontab lines?
+
+**Step 2:** Explore Weekly and Monthly Directories
+Check these directories:
+
+```
+ls /etc/cron.weekly
+ls /etc/cron.monthly
+```
+- You’ll notice fewer scripts than in cron.daily. Some, like man-db and update-notifier-common, appear in both daily and weekly for redundancy.
+
+**Step 3:** Examine the System Crontab File
+
+Run:
+
+```
+less /etc/crontab
+```
+**Key points:**
+
+- This file schedules when the contents of cron.hourly, cron.daily, etc. run.
+- Do not edit /etc/crontab or /etc/cron.d unless you have a specific, advanced reason.
+- By default, scripts here run as root, making them powerful but a high-security risk if misused.
+
+---
+
+### 3: Introduction to Security Scans with Lynis
+
+**What is Lynis?**
+Lynis is a tool to scan a Linux system for potential vulnerabilities and misconfigurations. It can generate reports for further review and auditing.
+
+View Lynis Help
+
+In your terminal, run:
+
+```
+sudo lynis show help
+```
+
+Command list includes:
+
+- audit
+- configure
+- show
+- update
+- upload-only
+
+The audit command runs a complete system security audit.
+
+View Available Security Scan Groups
+
+Lynis can scan specific parts of the system. To see what’s available:
+
+```
+sudo lynis show groups
+```
+Some groups you'll see:
+
+- accounting
+- authentication
+- banners
+- boot_services
+- containers
+- crypto
+
+You can scan specific groups with:
+
+```
+sudo lynis audit system --test-from-group <test group>
+```
+
+To scan multiple groups at once:
+
+```
+sudo lynis audit system --test-from-group <group1> --test-from-group <group2>
+```
+
+---
+
+Congratulations on completing the Scheduling with Cron course!
+
+You have gained practical experience and foundational knowledge in configuring and automating scheduled tasks on Unix-like systems. You now understand the importance of automation in streamlining repetitive system administration jobs—freeing up valuable human time while ensuring consistency and reliability.

@@ -96,4 +96,13 @@ Quiz: Cybersecurity Mindset & Career Prep
 
 ### Answer Key & Explanations
 
-1\. B -- Defense in depth means layering multiple controls: endpoint monitoring, least privilege, patching, network segmentation. 2\. C -- Deepfake spear phishing impacts integrity (trust in identity/info) and authentication (verifying the sender). 3\. C -- SolarWinds was a classic supply chain attack---malicious code inserted into trusted software upgrades. 4\. B -- Security's real goal is risk management: balancing threats, likelihood, and impact. 5\. A -- Fileless malware via phishing/Powershell is best stopped by disabling scripting for non-admins and teaching users. 6\. C -- All three domains need technical, analytical, AND communication skills. 7\. C -- Hospitality/retail backgrounds provide incident response "triage" and calm, clear user communication---essential in cyber. 8\. B -- Stacking entry-level certs has diminishing value after the first; advanced/specialized certs show deeper expertise. 9\. B -- Job roles are context-sensitive; similar titles can require very different skills. 10\. B -- Engaging and helping in a professional community builds visibility and connections, which can lead to referrals and support.
+- 1\. B -- Defense in depth means layering multiple controls: endpoint monitoring, least privilege, patching, network segmentation. 
+- 2\. C -- Deepfake spear phishing impacts integrity (trust in identity/info) and authentication (verifying the sender). 
+- 3\. C -- SolarWinds was a classic supply chain attack---malicious code inserted into trusted software upgrades. 
+- 4\. B -- Security's real goal is risk management: balancing threats, likelihood, and impact.
+- 5\. A -- Fileless malware via phishing/Powershell is best stopped by disabling scripting for non-admins and teaching users.
+- 6\. C -- All three domains need technical, analytical, AND communication skills.
+- 7\. C -- Hospitality/retail backgrounds provide incident response "triage" and calm, clear user communication---essential in cyber.
+- 8\. B -- Stacking entry-level certs has diminishing value after the first; advanced/specialized certs show deeper expertise.
+- 9\. B -- Job roles are context-sensitive; similar titles can require very different skills.
+- 10\. B -- Engaging and helping in a professional community builds visibility and connections, which can lead to referrals and support.

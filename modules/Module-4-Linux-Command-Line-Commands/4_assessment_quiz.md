@@ -1,6 +1,7 @@
 # 📁 Introduction to the Terminal and Bash Commands: Quiz
 
-Test your understanding of essential terminal and bash command skills. Select the best answer for each question.
+Test your understanding of essential terminal and bash command skills. Select the best answer for each question.  
+**Note:** Three of these questions are more challenging and may require you to try the command or do a bit of research to answer correctly.
 
 ---
 
@@ -31,21 +32,23 @@ D) ls project
 
 ---
 
-### 4. If you are in `/home/alex` and type `cd ../bob/documents`, where will you end up?
+### 4. If you start in `/home/casey/documents` and type `cd ../../var/log`, where will you end up?  
+*(Try this on the command line or draw it out for best results.)*
 
-A) /home/alex/bob/documents  
-B) /bob/documents  
-C) /home/bob/documents  
-D) /home/alex/documents
+A) /home/casey/var/log  
+B) /home/var/log  
+C) /var/log  
+D) /home/casey/documents/var/log
 
 ---
 
-### 5. When would you use the command `rm`?
+### 5. (Research Challenge)  
+You want to see all files in the current directory—including hidden ones—with detailed info like permissions and file size. Which command will do this?
 
-A) To create a new folder  
-B) To move into a directory  
-C) To remove or delete a file  
-D) To rename a file
+A) ls -l  
+B) ls -a  
+C) ls -al  
+D) ls -S
 
 ---
 
@@ -58,12 +61,13 @@ D) Relative paths work on Windows only
 
 ---
 
-### 7. Which command will copy the file `evidence.txt` from the current directory into `/tmp/`?
+### 7. (Research/Verify Challenge)  
+You have a file named `summary.txt` in the current directory, and you want to both view its contents and count the number of lines in a **single command** (outputting both at once). What command sequence can you use?
 
-A) mv evidence.txt /tmp/  
-B) cp evidence.txt /tmp/  
-C) cat evidence.txt > /tmp/  
-D) touch /tmp/evidence.txt
+A) head summary.txt | grep -c ""  
+B) cat summary.txt | wc -l  
+C) cat summary.txt && wc -l summary.txt  
+D) cat summary.txt ; wc -l summary.txt
 
 ---
 
@@ -76,12 +80,14 @@ D) tail -25 report.log
 
 ---
 
-### 9. What is the main function of options like `-l` or `-n` in terminal commands?
+### 9. (Testing Challenge)  
+Suppose the command `echo "123 456 789"` is run. What will `wc -w` output if you pipe this in as input (`echo "123 456 789" | wc -w`)?  
+_Try it out if you are unsure!_
 
-A) They let you use colored output only  
-B) They modify or enhance the default behavior of a command  
-C) They allow commands to be run in the background  
-D) They only work with sudo
+A) 1  
+B) 2  
+C) 3  
+D) 6
 
 ---
 
@@ -99,12 +105,12 @@ D) head ALERT myfile.txt
 1. **C** – The command line is available on many OSes, not just Windows.  
 2. **C** – `pwd` prints the present working directory.  
 3. **B** – `mkdir` creates directories.  
-4. **C** – `cd ../bob/documents` moves up one level to `/home`, then into `bob/documents`.  
-5. **C** – `rm` removes (deletes) files.  
+4. **C** – Two `..`'s go up to `/home`, then into `/var/log`.  
+5. **C** – `ls -al` (`-a` shows ALL files, `-l` gives long format: permissions, size, dates).  
 6. **A** – Absolute always starts from root `/`, relative starts wherever you currently are.  
-7. **B** – `cp` copies files; `mv` moves them.  
+7. **D** – `cat summary.txt ; wc -l summary.txt` runs both commands one after the other, showing file then line count.  
 8. **C** – `head -25 report.log` shows the first 25 lines (`head` alone gives 10 by default).  
-9. **B** – Options like `-l` change the default command behavior.  
+9. **C** – `echo "123 456 789" | wc -w` outputs **3** (counts the words).  
 10. **B** – `grep ALERT myfile.txt` searches for and prints lines containing "ALERT".
 
 ---

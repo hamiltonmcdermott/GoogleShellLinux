@@ -573,7 +573,7 @@ In this lesson, you’ll learn how to automate system maintenance on Linux using
 We’ll focus on distinguishing user-level scheduling from critical, root-level system tasks, understand how these are managed by the operating system, and see where to place your own scripts for maximum reliability and security. 
 
 
-### 1. Understanding Cron Job Scheduling
+#### 1. Understanding Cron Job Scheduling
 
 - User vs. System-Wide Cron Jobs
 
@@ -598,9 +598,8 @@ What privileges do scripts in system-wide cron directories run with?
 
 Crontabs set by users can’t modify the overall system. For system maintenance, scripts must run as root and are placed in the directories above.
 
----
 
- ### 2. Exploring System-wide Cron Directories
+ #### 2. Exploring System-wide Cron Directories
 
  **Step 1:** View the Daily Jobs Directory
 
@@ -652,9 +651,8 @@ less /etc/crontab
 - Do not edit /etc/crontab or /etc/cron.d unless you have a specific, advanced reason.
 - By default, scripts here run as root, making them powerful but a high-security risk if misused.
 
----
 
-### 3: Introduction to Security Scans with Lynis
+####
 
 **What is Lynis?**
 Lynis is a tool to scan a Linux system for potential vulnerabilities and misconfigurations. It can generate reports for further review and auditing.
@@ -706,6 +704,8 @@ sudo lynis audit system --test-from-group <group1> --test-from-group <group2>
 ```
 
 ---
+
+### Wrap-Up
 
 Congratulations on completing the Scheduling with Cron course!
 

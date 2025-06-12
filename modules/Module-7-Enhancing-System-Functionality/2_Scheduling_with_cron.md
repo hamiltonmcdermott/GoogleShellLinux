@@ -463,3 +463,101 @@ b. If you removed the extension, update your crontab (using crontab -e):
 ### Activity - Introductions to scripts
 
 Welcome to your first hands-on scripting activity! In this exercise, you'll step into the role of a junior administrator at Rezifp Pharma Inc., a company dedicated to keeping patient data secure and its networks protected.
+
+#### Instructions 
+
+1. Create a directory  to hold your scripts in ~/Security_scripts. 
+2. Create backup.sh Script 
+  Your script must:
+
+- Create a tar archive of /home and save it to /var/backup/home.tar.
+- Rename the backup file with the current date: /var/backup/home.MMDDYYYY.tar.
+- List all files in /var/backup with their sizes and save this list to /var/backup/file_report.txt.
+- Print how much memory your machine has free and write this to /var/backup/disk_report.txt.
+
+3. Create update.sh Script
+
+- Update the package list.
+- Upgrade all packages.
+- Install new packages and perform an overall system upgrade.
+- Remove unnecessary packages.
+
+4.  Make Scripts Executable
+5.  Test the Scripts
+
+---
+
+### Solution - - Introductions to scripts
+
+1. Create a directory to hold your scripts in ~/Security_scripts. Then, move into this directory.
+ Run the following command
+
+ ```
+ mkdir ~/Security_scripts
+cd ~/Security_scripts
+```
+2.  Create backup.sh Script
+
+Use you favourite editor
+
+```
+nano backup.sh
+```
+
+```
+#!/bin/bash
+
+# Create tar archive
+tar -cvf /var/backup/home.tar /home
+
+# Rename with current date
+mv /var/backup/home.tar /var/backup/home.$(date +%m%d%Y).tar
+
+# List files in /var/backup with sizes
+ls -lh /var/backup > /var/backup/file_report.txt
+
+# Print free memory
+free -h > /var/backup/disk_report.txt
+```
+- Save and exit your editor.
+
+3. Create update.sh Script
+- Create update.sh:
+
+```
+nano update.sh
+```
+-Include the following
+
+```
+#!/bin/bash
+
+apt update
+apt upgrade -y
+apt dist-upgrade -y
+apt autoremove -y
+```
+- Save and exit your editor.
+
+4. Make scripts executable
+    Run the following commands
+
+```
+chmod +x backup.sh
+chmod +x update.sh
+```
+5.  Test the Scripts
+    Run the following commands
+
+```
+sudo ./backup.sh
+sudo ./update.sh
+sudo ./cleanup.sh
+```
+---
+### Check Your Understanding
+
+- Did all scripts run without errors?
+- Did you see new files in /var/backup/?
+- Did you observe package updates or removal of files?
+- If not, review your code and commands, then try again!

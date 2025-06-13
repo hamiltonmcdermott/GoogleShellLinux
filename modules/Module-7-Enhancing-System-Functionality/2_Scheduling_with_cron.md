@@ -707,6 +707,6 @@ sudo lynis audit system --test-from-group <group1> --test-from-group <group2>
 
 ### Wrap-Up
 
-Congratulations on completing the Scheduling with Cron course!
+Congratulations on completing the Scheduling with Cron lesson!
 
 You have gained practical experience and foundational knowledge in configuring and automating scheduled tasks on Unix-like systems. You now understand the importance of automation in streamlining repetitive system administration jobs—freeing up valuable human time while ensuring consistency and reliability.

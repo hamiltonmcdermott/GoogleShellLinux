@@ -12,7 +12,7 @@ You will practice using both tar and zip utilities, explore their differences, a
 
 By the end of this module, you should be able to:
 
-- dentify and describe full, incremental, and differential backups and their implications for storage use.
+- Identify and describe full, incremental, and differential backups and their implications for storage use.
 - Use  tar to create, list, extact and compress archives.
 - Use zip and unzip to manage cross-platform archives.
 - Restore data from both full and incremental backups.

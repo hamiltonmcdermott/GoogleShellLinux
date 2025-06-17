@@ -257,10 +257,36 @@ mkdir dir && cd dir && touch file && ls -l
 
 What happens:
 
-mkdir dir runs. If it succeeds...
-cd dir runs. If it succeeds...
-touch file runs. If it succeeds...
-ls -l runs. Each command waits for the last to succeed!
+- mkdir dir runs. If it succeeds...
+
+- cd dir runs. If it succeeds...
+
+- touch file runs. If it succeeds...
+
+- ls -l runs. **Each command waits for the last to succeed!**
+
+Try it Yourself! (with a typo)
+
+Let's see what happens if one of the commands fails:
+
+```
+mkdir dir && cd dor && touch file && ls -l
+```
+
+- Here, cd dor is supposed to fail (the directory "dor" doesn't exist).
+- mkdir dir runs (creates "dir").
+- cd dor fails (there is no "dor" directory).
+- The rest are skipped!
+- Neither touch file nor ls -l will run.
+
+Your Output should be similar to :
+
+```
+-Bash: cd: dor: No such file or directory
+```
+
+---
+
 
 
 

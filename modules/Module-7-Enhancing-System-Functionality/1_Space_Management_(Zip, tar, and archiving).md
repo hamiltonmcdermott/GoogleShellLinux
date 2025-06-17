@@ -1,6 +1,6 @@
 # Space Management (Zip, tar, and archiving)
 
-## Overview!
+## Overview
 
 In today’s digital world, efficient data management is as crucial as data protection. Archiving not only preserves information for disaster recovery and compliance but also helps organizations make the most of limited storage resources. This module introduces essential Linux utilities—tar and zip—that empower system administrators to consolidate, compress, and safeguard files and directories. Effective archiving policies reduce storage costs, enable fast recovery, and mitigate the impact of cyberthreats and hardware failures, while also aligning with data retention regulations.
 
@@ -12,7 +12,7 @@ You will practice using both tar and zip utilities, explore their differences, a
 
 By the end of this module, you should be able to:
 
-- dentify and describe full, incremental, and differential backups and their implications for storage use.
+- Identify and describe full, incremental, and differential backups and their implications for storage use.
 - Use  tar to create, list, extact and compress archives.
 - Use zip and unzip to manage cross-platform archives.
 - Restore data from both full and incremental backups.

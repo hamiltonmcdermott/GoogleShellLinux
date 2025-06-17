@@ -144,16 +144,16 @@ ls -l /home/sysadmin | grep '.txt'
 ```
 Breakdown
 
-1. ls -l /home/sysadmin
+ls -l /home/sysadmin
 
 - ls: Stands for list. It lists files and directories.
 -l: Long listing format. Outputs detailed info for each file, such as permissions, owner, size, and modification date.
 /home/sysadmin: Target directory. This specifies the path whose contents you want to list—in this case, the directory /home/sysadmin.
 
-2. | (Pipe)
+ | (Pipe)
 - Takes the output of the command on the left (ls -l /home/sysadmin) and uses it as input for the command on the right (grep '.txt').
 
-3. grep '.txt'
+grep '.txt'
 - grep: Searches for lines that contain a specified string or pattern.
 - .txt: The pattern. The . is a regular expression matching any character, but in filenames, .txt matches the literal dot followed by txt (i.e., files ending with .txt).
 
@@ -201,19 +201,19 @@ Let’s break down this command:
 ```
 mkdir dir; cd dir; touch file; ls -l
 ```
-1. mkdir dir
+mkdir dir
 This creates a new directory called dir in your current location.
 If the folder already exists, you'll see an error (but the rest of the commands will still try to run).
 
-2. cd dir
+ cd dir
 Changes your present working directory to the new dir folder.
 If the directory wasn’t created (for example, you didn’t have permissions, or it already existed), this might fail, but the next commands will still run.
 
-3. touch file
+touch file
 Creates an empty file called file inside dir (since you are now inside dir).
 If the file already exists, its timestamp is updated.
 
-4. ls -l
+ls -l
 Lists the contents of the current directory using the long format, showing details like permissions, ownership, size, and date.
 
 You output should be similar to :
@@ -236,6 +236,32 @@ Test this (intentional error):
 mkdir dir; cd dor; touch file; ls -l
 ```
 Output will show an error for cd dor, but touch file and ls still run.
+
+```
+-Bash: cd: dor: No such file or directory
+drwxr-xr-x 2 user user  4096 Sep  4 15:52 dir
+-rw-r--r-- 1 user user     0 Sep  4 15:52 file
+```
+4. Safer Chaining with &&
+
+In the command line, you often want to run several commands in a specific order. Sometimes, you need each command to run only if the previous one succeeded. That's where && comes in!
+
+- ; – runs all commands, no matter what
+- && – only runs the next command if the previous one was successful
+
+Example: Using &&
+
+```
+mkdir dir && cd dir && touch file && ls -l
+```
+
+What happens:
+
+mkdir dir runs. If it succeeds...
+cd dir runs. If it succeeds...
+touch file runs. If it succeeds...
+ls -l runs. Each command waits for the last to succeed!
+
 
 
 

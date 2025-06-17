@@ -102,7 +102,7 @@ Display the last 10 lines of the saved results.
 
 ### Understanding Command Syntax & Chaining
 
-1. Command Line Anatomy
+1. #### Command Line Anatomy
 
 When you use the command line, you usually run programs using a specific format:
 
@@ -123,7 +123,7 @@ ls -l /home/sysadmin
 - -l: shows the "long" listing format
 - /home/sysadmin: the directory to list
 
-2. Chaining Commands with Pipes (|)
+2. #### Chaining Commands with Pipes (|)
 
 Sometimes, you want to do more than one thing at once! Pipes let you send the output (result) of one command directly into another, as input.
 
@@ -186,7 +186,7 @@ Output :
 /home/sysadmin
 ```
 
-3. Running Commands in Sequence with ;
+3. #### Running Commands in Sequence with ;
 
 **What Does the ; Do?**
 
@@ -242,7 +242,7 @@ Output will show an error for cd dor, but touch file and ls still run.
 drwxr-xr-x 2 user user  4096 Sep  4 15:52 dir
 -rw-r--r-- 1 user user     0 Sep  4 15:52 file
 ```
-4. Safer Chaining with &&
+4. #### Safer Chaining with &&
 
 In the command line, you often want to run several commands in a specific order. Sometimes, you need each command to run only if the previous one succeeded. That's where && comes in!
 

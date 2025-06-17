@@ -156,3 +156,88 @@ Breakdown
 3. grep '.txt'
 - grep: Searches for lines that contain a specified string or pattern.
 - .txt: The pattern. The . is a regular expression matching any character, but in filenames, .txt matches the literal dot followed by txt (i.e., files ending with .txt).
+
+Here are some commands often used with pipes:
+
+|Command   |What it Does
+|----------|------------------------------|
+| head     | Show only the first 10 lines |
+| tail     | Show only the last 10 lines  |
+| sort     | Sort lines alphabetically    |
+| sed      | Search/replace text          |
+| awk      | Print chosen parts of a line |
+
+**Chain Example 2**
+
+```
+cat /etc/passwd | grep sysadmin | awk -F ':' '{print $6}'
+```
+Breakdown:
+
+- cat /etc/passwd – Show the contents of the file.
+- | – Pipe output to the next command.
+- grep sysadmin – Only lines containing "sysadmin".
+- | – Pipe output again.
+- awk -F ':' '{print $6}' – Print only the 6th field, using ':' as the separator (because /etc/passwd uses colons).
+
+Output :
+
+```
+/home/sysadmin
+```
+
+3. Running Commands in Sequence with ;
+
+**What Does the ; Do?**
+
+When you write shell commands separated by semicolons (;), each command will run one after the other, in the order you write them, regardless of whether the previous command succeeded or failed.
+
+This is useful when you want to do a series of actions automatically, instead of typing and executing each line separately.
+
+Example in Detail:
+
+Let’s break down this command:
+
+```
+mkdir dir; cd dir; touch file; ls -l
+```
+1. mkdir dir
+This creates a new directory called dir in your current location.
+If the folder already exists, you'll see an error (but the rest of the commands will still try to run).
+
+2. cd dir
+Changes your present working directory to the new dir folder.
+If the directory wasn’t created (for example, you didn’t have permissions, or it already existed), this might fail, but the next commands will still run.
+
+3. touch file
+Creates an empty file called file inside dir (since you are now inside dir).
+If the file already exists, its timestamp is updated.
+
+4. ls -l
+Lists the contents of the current directory using the long format, showing details like permissions, ownership, size, and date.
+
+You output should be similar to :
+
+```
+-rw-r--r-- 1 user user 0 Sep  4 15:33 file
+```
+**Explanation**
+
+- The -rw-r--r-- shows permissions.
+- 1 is the number of links.
+- The next two entries are the owner and group (often your username).
+- 0 is the file size in bytes (empty file).
+- The next fields show the date and time of last modification.
+- file is the filename.
+
+Test this (intentional error):
+
+```
+mkdir dir; cd dor; touch file; ls -l
+```
+Output will show an error for cd dor, but touch file and ls still run.
+
+
+
+
+

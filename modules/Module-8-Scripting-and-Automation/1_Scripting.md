@@ -284,6 +284,18 @@ Your Output should be similar to :
 ```
 -Bash: cd: dor: No such file or directory
 ```
+## What You Practiced
+
+- Chaining commands to search files and examine their types in one go.
+- Using pipes to pass data between commands.
+- Comparing the difference between ; and && chaining—and choosing the right one for task reliability.
+- Safely redirecting and reviewing outputs.
+
+**Conclusion:**
+
+Mastering these basics is essential for advanced scripting and automation. You now have the building blocks for writing more complex scripts, setting up efficient workflows, and automating repetitive tasks—all crucial skills for Linux pros. Keep experimenting with these patterns to deepen your command-line confidence!
+
+Next up: Get ready to expand your skills further with more advanced scripting techniques and automation best practices!
 
 ---
 

@@ -294,7 +294,5 @@ Summary Table
 
 |Command                             |Action                  |Role of &&                                    |
 |------------|---------------------- |------------------------------------------------------|
-|echo "...alias..." >> ~/.bashrc &&  |Appends an alias and reloads Bash config |Reload only if append works  |
-|source ~/.bashrc                    |
-|echo "...alias..." >> ~/.bashrc     |Appends an alias and reloads via alias   |Reload only if append works  |
-|&& rr                               |
+|echo "...alias..." >> ~/.bashrc && source ~/.bashrc |Appends an alias and reloads Bash config |Reload only if append works|
+|echo "...alias..." >> ~/.bashrc && rr |Appends an alias and reloads via alias |Reload only if append works |

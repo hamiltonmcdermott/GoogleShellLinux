@@ -28,3 +28,138 @@ By the end of this module, you should be able to:
 1. Make sure you have your **Cloud Shell** or other terminal environment ready.
 2. Open your **Class Notes** Google Doc.
 3. Work through each activity, trying commands on your own. Record what you learn or notice.
+
+---
+
+## The PATH Variable & Custom Commands
+
+1. What is the PATH Variable?
+
+When you type a command like ls or nano in your terminal, Bash (your shell) needs to know where the program for that command actually lives on your computer. The PATH variable tells Bash which directories to look in, and in what order.
+
+**How does Bash know where to find a command you typed?**
+
+- Bash doesn’t magically know how to run every command.
+- Instead, every time you type a command, Bash looks through all the directories listed in the PATH variable (also called $PATH).
+- The $PATH is just a string containing directory paths, separated by colons (:). For example:
+
+```
+/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+```
+- Bash checks these directories from left to right. The first time it finds an executable file with the name you typed, it runs that one, and stops searching.
+
+**Try it:**
+Open your terminal.
+
+Type:
+
+```
+echo $PATH
+```
+You’ll see a list of directories separated by colons, similar to this:
+
+```
+$ echo $PATH
+/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/snap/bin:/home/user/.local/bin
+```
+
+**What do you notice about the output?**
+
+- It’s a “search list” for Bash.
+- You’ll often see folders like /usr/local/bin, /usr/bin, /bin—these are standard places where apps/scripts live.
+- Order matters: If two folders in your PATH have programs with the same name, the first one found is run.
+
+2. Adding Custom Commands to PATH
+
+Suppose you create your own script and want to run it by just typing its name (like sys_info.sh), instead of having to type the full path every time.
+
+**How to add a folder to your PATH**
+
+Guided Exercise:
+
+- Go to home directory:
+
+```
+cd
+```
+- Create a new folder called my_scripts:
+
+```
+mkdir my_scripts
+```
+
+- Put a script into it:
+Suppose your script is named sys_info.sh.
+
+```
+mv sys_info.sh my_scripts/
+```
+
+- Check that it’s there:
+
+```
+ls my_scripts
+# should list sys_info.sh
+```
+
+-  Add your scripts directory to your PATH (for THIS session only):
+
+```
+PATH=$PATH:/home/$(whoami)/my_scripts
+```
+
+- Check your new PATH:
+
+```
+echo $PATH
+# You should see /home/<your-username>/my_scripts at the very end.
+```
+
+- Now run your script from anywhere by just typing:
+
+```
+sys_info.sh
+# (Make sure it's executable: chmod +x my_scripts/sys_info.sh)
+```
+
+3. Making PATH Changes Permanent
+
+If you just do PATH=$PATH:/home/$(whoami)/my_scripts, it only lasts for your current terminal session. When you close and open the terminal again, it goes back to the default.
+
+How do you make changes to your PATH permanent?
+
+Best Practice:
+
+Always back up your Bash config before editing it:
+
+```
+cp ~/.bashrc ./bashrc.bak
+```
+This saves your current settings in case you make a mistake.
+
+Add to ~/.bashrc
+
+- ~/.bashrc is a startup file Bash runs every time you open a new terminal.
+- Add your new path to the end of this file:
+
+```
+echo "export PATH=\$PATH:/home/$(whoami)/my_scripts" >> ~/.bashrc
+```
+- Note: The backslash (\) escapes the dollar sign so it writes the literal $PATH to the file.
+
+Reload bashrc to apply changes:
+
+```
+source ~/.bashrc
+```
+- This re-reads your ~/.bashrc file, applying the new PATH immediately.
+
+Verify:
+
+```
+echo $PATH
+# You should again see your custom folder at the end
+```
+
+**Summary Table:**
+

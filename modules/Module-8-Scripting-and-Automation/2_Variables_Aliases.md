@@ -260,7 +260,7 @@ This appends the text alias rr='source ~/.bashrc' to your ~/.bashrc file. That m
 - &&
 This is a logical AND operator in the shell. It only runs the command on its right side (source ~/.bashrc) if the command on its left side (echo...) succeeds (returns a success exit code, usually 0).
 
-- source ~/.bashrc
+- source ~/.bashrc 
 Immediately reloads your Bash configuration file (~/.bashrc) so that the new alias you just added is available right now (without the need to open a new terminal).
 
 **Why use && here?**
@@ -296,3 +296,426 @@ Summary Table
 |------------|---------------------- |------------------------------------------------------|
 |echo "...alias..." >> ~/.bashrc && source ~/.bashrc |Appends an alias and reloads Bash config |Reload only if append works|
 |echo "...alias..." >> ~/.bashrc && rr |Appends an alias and reloads via alias |Reload only if append works |
+
+## Bash Scripts & Variables
+
+### What is a Bash Script?
+
+A Bash script is a set of shell commands stored in a file that are run sequentially.
+
+- Used for automation (backups, setup, reports)
+- Usually named with .sh extension
+
+### Using Variables
+
+1. How to Create & Use Variables in Bash
+
+Creating a Variable:
+
+```
+my_variable='/etc/passwd'
+```
+
+- my_variable is the name of the variable you want to create.
+- = assigns your variable a value.
+- '/etc/passwd' is the value that your variable holds.
+
+- No spaces: There cannot be any spaces before or after the = sign. For example, this is incorrect: my_variable = '/etc/passwd'
+- Quotes: Only needed if the value includes spaces, otherwise optional for simple strings.
+
+Using a Variable:
+
+```
+echo $my_variable
+```
+- Use the $ sign before the variable name to get (dereference) the value.
+
+Example: Run 
+
+```
+num=5
+echo $num
+```
+
+Your Output should be:
+
+```
+$ num=5
+echo $num
+5
+```
+
+2. Quoting Values with Spaces
+
+If your value contains spaces, you must use quotes:
+
+```
+greeting="Hello, World!"
+echo $greeting
+```
+Output should be:
+
+```
+Hello, World!
+```
+If you miss the quotes:
+
+```
+greeting=Hello, World!
+# Bash will interpret this as two separate commands, which is incorrect.
+```
+
+3. Built-in Variables
+
+Bash has several built-in (predefined) variables:
+
+- $PWD: Prints your current working directory.
+- $USER: Your current username.
+- $HOME: Your home directory (e.g., /home/alice).
+- $HOSTNAME: The network name of your computer.
+- $MACHTYPE: The OS and CPU type (e.g., x86_64-pc-linux-gnu).
+- $UID: User ID number (e.g., 1000 for most normal users, 0 for root).
+
+Examples: 
+
+Run the following commands:
+
+```
+echo $PWD
+echo $USER
+echo $HOME
+echo $HOSTNAME
+echo $MACHTYPE
+echo $UID
+```
+Output for "echo $PWD" should be:
+
+```
+$ echo $PWD
+/home/sysadmin
+```
+
+4. Local vs. Environment Variables
+
+Local Variable:
+
+- Created like: myvar=5
+- Scope: Only visible inside the current shell session or script.
+- Not accessible by programs or scripts started from this shell.
+
+Environment Variable:
+
+- Exported so it's available to child processes (like other programs/scripts started from this shell).
+- Created by exporting a variable:
+
+```
+export MYVAR=5
+```
+- Scope: Available to all subprocesses started from this shell.
+
+Summary Table:
+
+|Type    |Scope    |Creation                                          |
+|----------------|--------------------------------|-------------------|
+| Local          |Current shell only              |myvar=5            |
+| Environment    |Current shell + child processes |export MYVAR=5     |
+
+### Command Expansion with $()
+
+Command expansion allows you to run a command and insert (“expand to”) its output right into another command or variable. In Bash, this is done with $(...).
+
+**Why use $()?**
+
+- You want to use the output of a command as part of another command.
+- It makes scripts more dynamic and avoids manual copying of outputs.
+
+The syntax
+```
+$(command)
+```
+This runs command, captures its output, and replaces $(command) with that output.
+
+Example 1:
+
+Run:
+```
+echo "The files in this directory are: $(ls)"
+```
+Your output should be similar to:
+
+```
+echo "The files in this directory are: $(ls)"
+The files in this directory are:file1
+file2
+file3
+file4
+...
+```
+Step by step:
+
+ls outputs a list of files/directories in the current working directory.
+
+$(ls) runs the ls command, captures its output.
+
+Without $(), this would not work; you’d just echo the literal string.
+
+Example 2:
+
+Run:
+
+```
+echo -e "The files in this directory are:\n$(ls)"
+```
+Your output should be similar to:
+
+```
+$ echo -e "The files in this directory are: \n$(ls)"
+The files in this directory are:
+file1
+file2
+file3
+file4
+...
+```
+Explained:
+
+- -e option for echo:
+ Enables interpretation of special characters like \n (newline), \t (tab), etc.
+
+- \n: Inserts a new line after the initial message.
+-$(ls): As before, gets the directory listing.
+- $(ls): As before, gets the directory listing.
+
+### Using Variables in Scripts
+
+1. Create a Script
+
+Command:
+
+```
+nano my_script
+```
+- nano my_script opens the Nano text editor and allows you to create or edit a file named my_script.
+- In the file, you are instructed to add the line:
+
+```
+echo "Hello World"
+```
+- This line is a simple Bash command that prints Hello World to the terminal when the script is run.
+
+Run:
+
+```
+bash my_script
+```
+- This command tells your system to use bash to interpret/run the file my_script.
+
+The output you should see is:
+
+```
+$ bash my_script
+Hello World
+```
+- At this point, the file is a plain text file; not officially recognized as a script.
+
+2. Add Shebang and Rename
+
+Command:
+
+```
+mv my_script my_script.sh
+```
+- This renames your file from my_script to my_script.sh, following the convention that shell scripts have a .sh extension. This makes it clear to others (and yourself) that this file is a shell script.
+
+Command:
+
+```
+which bash  # e.g., /bin/bash
+```
+- This command prints the path to your Bash interpreter. Example output: /bin/bash, but it could differ depending on your system.
+- This is to verify where Bash is located on your system.
+
+Add at the top of your script:
+
+```
+#!/bin/bash
+```
+- This line at the very top of your script is called a shebang.
+- The shebang instructs the system to use the specified program (/bin/bash) to interpret the script.
+- Now, when you run the script directly (./my_script.sh), the system knows to run it with Bash.
+
+3. Make Executable
+
+Command:
+
+```
+chmod +x my_script.sh
+```
+- This changes the permissions of your file to make it executable.
+- Only executable files can be run directly (./filename).
+- Without this, you’d have to specify the interpreter each time (bash my_script.sh).
+
+Command:
+
+```
+./my_script.sh
+```
+- Now you can run your script directly because it has the shebang and is executable.
+
+Quick Script Demonstration
+
+Open the script:
+
+- Run
+
+```
+nano my_script.sh
+```
+- Enter this script:
+
+```
+#!/bin/bash
+name='Jake'
+echo "Hello $name."
+echo -e "\nThis is my script.\n"
+echo -e "The files in $PWD are: \n$(ls)"
+echo -e "\nCopying the passwd file to your current directory.\n"
+cp /etc/passwd $PWD
+echo -e "The files in $PWD are now: \n$(ls)"
+echo " "
+echo "Have a great day!"
+```
+Line by Line Explanation:
+
+1. Shebang:
+
+```
+#!/bin/bash
+```
+- This tells the system to use bash (Bourne-again shell) to interpret the script.
+
+2. Variable assignment:
+
+```
+name='Jake'
+```
+- Sets the variable name to the value "Jake".
+
+3. Greeting:
+
+```
+echo "Hello $name."
+```
+- Prints Hello Jake. on the terminal (substituting $name with its value).
+
+4. Description:
+
+```
+echo -e "\nThis is my script.\n"
+```
+- The -e flag lets echo interpret backslash escapes.
+- \n adds new lines before and after the message, for better readability.
+
+5. Show files in current directory:
+
+```
+echo -e "The files in $PWD are: \n$(ls)"
+```
+- $PWD is a shell variable for the "present working directory" (your current directory).
+- $(ls) runs the ls command and substitutes its output here, showing the files in the directory.
+
+6. Copy system passwd file:
+
+```
+echo -e "\nCopying the passwd file to your current directory.\n"
+cp /etc/passwd $PWD
+```
+- Prints a message about copying.
+- cp /etc/passwd $PWD copies the file /etc/passwd to your current directory. (This file contains user account info on Unix systems.)
+
+7. Show updated directory contents:
+
+```
+echo -e "The files in $PWD are now: \n$(ls)"
+```
+- Runs ls again to show files now that passwd has been copied.
+
+8. Blank line:
+
+```
+echo " "
+```
+- Prints an empty line for spacing.
+
+9. Final message:
+
+```
+echo "Have a great day!"
+```
+- Prints goodbye message.
+
+
+- How to Run the Script?
+
+Save the Script :Paste the script content into a file named
+
+```
+my_script.sh
+```
+Make it Executable:
+
+```
+chmod +x my_script.sh
+```
+- Changes the file permissions to make it runnable as a script.
+
+Run the Script:
+
+```
+./my_script.sh
+```
+- Executes the script in your terminal.
+
+Your output should be similar to:
+
+```
+Hello Jake.
+
+This is my script.
+
+The files in /home/sysadmin are:
+file1
+file2
+file3
+...
+
+Copying the passwd file to your current directory.
+
+The files in /home/sysadmin are now:
+file1
+file2
+file3
+passwd
+...
+
+Have a great day!
+```
+ ## Wrap-Up
+
+You've just completed a comprehensive module on one of the most fundamental aspects of working efficiently in the Linux shell: using aliases and variables.
+
+Key Takeaways
+Aliases let you create custom shortcuts for commands, saving you from repetitive typing and reducing the chance of mistakes. You’ve learned how to create, list, overwrite, and remove aliases, and you discovered how to make them persist by placing them in your shell’s configuration file (like .bashrc).
+
+Variables allow you to store and reference information dynamically within your shell session and scripts. Variables can simplify complex commands and make your scripts more flexible and easier to update.
+
+Command Substitution ($(...)) enables you to embed command output directly into variables or as part of other commands, unlocking creative ways to automate tasks and manage dynamic data.
+
+Bash Scripts bring it all together, letting you automate sequences of commands, use variables for flexibility, and even interact with your environment using both built-in and custom variables.
+
+**Final Thought**
+
+These foundational skills open the door to the true power of the command line. Keep practicing, and soon you'll find yourself automating tasks and customizing your environment with ease!
+
+----
+

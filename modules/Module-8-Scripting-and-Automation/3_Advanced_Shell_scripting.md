@@ -21,3 +21,10 @@ By the end of this module, you should be able to:
 - Use Loops to Automate Repetitive Tasks
 - Develop Comprehensive, Robust Scripts
 
+---
+
+## Getting Started
+
+1. Make sure you have your **Cloud Shell** or other terminal environment ready.
+2. Open your **Class Notes** Google Doc.
+3. Work through each activity, trying commands on your own. Record what you learn or notice.

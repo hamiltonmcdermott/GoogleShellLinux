@@ -260,7 +260,12 @@ This appends the text alias rr='source ~/.bashrc' to your ~/.bashrc file. That m
 - &&
 This is a logical AND operator in the shell. It only runs the command on its right side (source ~/.bashrc) if the command on its left side (echo...) succeeds (returns a success exit code, usually 0).
 
+<<<<<<< HEAD
 - source ~/.bashrc 
+=======
+- source ~/.bashrc
+  
+>>>>>>> 78496455892116717eac74c27132f4bcf3639eb6
 Immediately reloads your Bash configuration file (~/.bashrc) so that the new alias you just added is available right now (without the need to open a new terminal).
 
 **Why use && here?**

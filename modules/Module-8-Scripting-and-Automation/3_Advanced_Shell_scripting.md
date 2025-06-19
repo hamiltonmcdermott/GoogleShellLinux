@@ -8,4 +8,16 @@ In this session, we’ll explore powerful shell features such as environment var
 
 We’ll also build on your understanding of execution logic by introducing more complex flow control—with if-statements, condition testing, and branching—so your scripts can handle a wider range of situations. You’ll learn to work with different types of conditionals, including equality checks and file-system tests, and make full use of built-in variables for more context-sensitive scripts. To round out your skills, we’ll cover the use of for-loops, which allow for effective batch processing, permission handling, and efficient file or user management.
 
+---
+
+## Learning Objectives
+
+By the end of this module, you should be able to:
+
+- Understand and Manipulate the PATH Variable
+- Write Conditional Statements for Flow Control
+- Test Different Types of Conditions
+- Utilize Built-In Variables
+- Use Loops to Automate Repetitive Tasks
+- Develop Comprehensive, Robust Scripts
 

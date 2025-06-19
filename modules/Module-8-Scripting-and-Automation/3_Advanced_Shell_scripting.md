@@ -163,3 +163,10 @@ echo $PATH
 
 **Summary Table:**
 
+|Step                |Command/Explanation                                                        |
+|--------------------------------|---------------------------------------------------------------|
+| View current PATH              | echo $PATH                                                    |
+| Temporarily add to PATH        | PATH=$PATH:/path/to/your/scripts                              |
+| Make permanently in ~/.bashrc  | echo "export PATH=\$PATH:/path/to/your/scripts" >> ~/.bashrc  |
+| Reload settings                |source ~/.bashrc                                               |
+| Check it's permanent           |echo $PATH again after opening a new terminal                  |

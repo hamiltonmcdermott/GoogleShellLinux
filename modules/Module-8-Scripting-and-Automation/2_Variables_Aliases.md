@@ -261,7 +261,8 @@ echo ... prints the text inside the quotes to standard output.
 Here, it prints: alias rr='source ~/.bashrc'.
 
 - **>> ~/.bashrc**
->> appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
+
+**>>** appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
 This means the text alias rr='source ~/.bashrc' gets added to the end of your .bashrc.
 
 - &&

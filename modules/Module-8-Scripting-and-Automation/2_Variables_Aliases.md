@@ -440,7 +440,7 @@ $(command)
 ```
 This runs command, captures its output, and replaces $(command) with that output.
 
-Example 1:
+**Example 1:**
 
 Run:
 ```
@@ -458,13 +458,13 @@ file4
 ```
 Step by step:
 
-ls outputs a list of files/directories in the current working directory.
+- ls outputs a list of files/directories in the current working directory.
 
-$(ls) runs the ls command, captures its output.
+- $(ls) runs the ls command, captures its output.
 
-Without $(), this would not work; you’d just echo the literal string.
+- Without $(), this would not work; you’d just echo the literal string.
 
-Example 2:
+**Example 2**
 
 Run:
 

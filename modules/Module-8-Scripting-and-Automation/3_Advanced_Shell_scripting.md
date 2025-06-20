@@ -433,9 +433,9 @@ fi
 
 **Summary Table**
 
-|Condition     |Purpose      |Example                  |
-|--------------|---------------------------------------|
-|$x = $y       |Values equal   |[ $x = $y ]            |
-|$x != $y      |Values not equal|[ $x != $y ]|
-| -f   |File exists (and is regular) | [ -f /path/file ]|
-|-d    |Directory exists?| [ -d /path/directory ]       |
+|Condition     |Purpose      |Example                                |
+|--------------|-----------------------------------------------------|
+|$x = $y       |Values equal                 |[ $x = $y ]            |
+|$x != $y      |Values not equal             |[ $x != $y ]|
+| -f           |File exists (and is regular) | [ -f /path/file ]     |
+|-d            |Directory exists             |[ -d /path/directory ] |

@@ -716,6 +716,8 @@ Have a great day!
 - How did adding variables change the flexibility or usefulness of your script?
 - After running your script, what changes would you like to make to improve or extend its functionality?
 
+---
+
  ## Wrap-Up
 
 You've just completed a comprehensive module on one of the most fundamental aspects of working efficiently in the Linux shell: using aliases and variables.

@@ -170,3 +170,56 @@ echo $PATH
 | Make permanently in ~/.bashrc  | echo "export PATH=\$PATH:/path/to/your/scripts" >> ~/.bashrc  |
 | Reload settings                |source ~/.bashrc                                               |
 | Check it's permanent           |echo $PATH again after opening a new terminal                  |
+
+
+## If Statements and Flow Control
+
+### Comments in Scripts
+
+**What are comments?**
+
+Comments are lines in your code that explain what the code is doing but are NOT run by the computer.
+
+- How to write one?
+
+Place a # at the start of the line.
+
+Example:
+
+```
+# This line is a comment and will not run
+echo "Hello, World!" # This is also a comment (after the command)
+```
+
+** Why use them?**
+
+- To explain your logic or describe what is happening in pieces of code.
+- Makes your scripts easier to read and maintain.
+
+### Basic if Syntax
+
+- Purpose:
+
+if statements let you run certain commands only if some "test" or condition is true.
+
+The format:
+
+```
+if [ <condition> ]
+then
+    <do something>
+fi
+```
+- fi marks the end of the if block (it's just if spelled backward).
+
+Example:
+
+```
+if [ 5 -gt 8 ]
+then
+    echo "That doesn't make sense!"
+fi
+```
+- [ 5 -gt 8 ] tests if 5 is greater than 8.
+- -gt means "greater than". Similar tests are:
+  - -lt (less than), -eq (equal), -ne (not equal)

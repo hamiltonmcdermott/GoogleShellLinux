@@ -171,6 +171,17 @@ echo $PATH
 | Reload settings                |source ~/.bashrc                                               |
 | Check it's permanent           |echo $PATH again after opening a new terminal                  |
 
+
+**Reflection:**
+
+Take a moment to reflect:
+
+- What did you notice about how Bash finds your commands?
+- Did anything surprise you when viewing or modifying your PATH?
+- How does knowing about PATH help you as a script author or system user?
+
+Write your insights briefly in your Class Notes document.
+
 ---
 
 ## If Statements and Flow Control
@@ -439,6 +450,15 @@ fi
 |$x != $y      |Values not equal             |[ $x != $y ]           |
 | -f           |File exists (and is regular) | [ -f /path/file ]     |
 |-d            |Directory exists             |[ -d /path/directory ] |
+
+
+
+**Reflection:**
+
+- How do conditional statements like if and else change your perspective on what’s possible with scripting?
+- Can you share an example from your personal or work computing where a conditional test would automate a repetitive decision you have to make?
+
+Add a quick note to your Class Notes.
 
 
 ---

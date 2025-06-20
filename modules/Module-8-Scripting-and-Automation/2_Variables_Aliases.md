@@ -247,7 +247,7 @@ Why Do We Do This?
 - Permanency: Aliases set directly in the terminal are lost after you close the terminal. Putting them in .bashrc means they're always available every time a new shell session starts.
 - Convenience: Saves time and avoids typing long commands over and over.
 
-### Add Aliases Quickly with echo and &&
+## Add Aliases Quickly with echo and &&
 
 1. Adding a New Alias and Reloading Automatically
 
@@ -496,7 +496,7 @@ Explained:
 -$(ls): As before, gets the directory listing.
 - $(ls): As before, gets the directory listing.
 
-### Using Variables in Scripts
+## Using Variables in Scripts
 
 1. Create a Script
 
@@ -710,6 +710,12 @@ passwd
 
 Have a great day!
 ```
+**Reflection**
+
+- What was the biggest challenge you encountered when writing, saving, or running your script?
+- How did adding variables change the flexibility or usefulness of your script?
+- After running your script, what changes would you like to make to improve or extend its functionality?
+
  ## Wrap-Up
 
 You've just completed a comprehensive module on one of the most fundamental aspects of working efficiently in the Linux shell: using aliases and variables.

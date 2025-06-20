@@ -6,7 +6,7 @@ Welcome to the Scripting and Automation module—your next step toward mastering
 
 In today’s fast-paced IT landscape, automation is not just a convenience—it's a necessity. Repetitive tasks can quickly eat up your valuable time and introduce human error. By learning the fundamentals of scripting and automation, you’ll unlock the ability to standardize, streamline, and accelerate just about any task you regularly encounter on a Linux system.
 
-### Ready to Get Started?
+## Ready to Get Started?
 
 Think back to the previous module, where you learned to combine commands and create custom ones. In this new module, you’ll amplify those basics—turning your command line into a powerful toolkit.
 
@@ -291,7 +291,7 @@ Your Output should be similar to :
 - Comparing the difference between ; and && chaining—and choosing the right one for task reliability.
 - Safely redirecting and reviewing outputs.
 
-**Conclusion:**
+## Wrap- Up
 
 Mastering these basics is essential for advanced scripting and automation. You now have the building blocks for writing more complex scripts, setting up efficient workflows, and automating repetitive tasks—all crucial skills for Linux pros. Keep experimenting with these patterns to deepen your command-line confidence!
 

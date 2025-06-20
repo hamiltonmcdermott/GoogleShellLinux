@@ -439,3 +439,410 @@ fi
 |$x != $y      |Values not equal             |[ $x != $y ]           |
 | -f           |File exists (and is regular) | [ -f /path/file ]     |
 |-d            |Directory exists             |[ -d /path/directory ] |
+
+
+---
+
+## Using Built-In Variables
+
+ What Are Bash Built-In Variables?
+
+- Bash has many built-in (predefined) variables that store useful values about your session or the environment.
+
+Examples include:
+
+- $USER: the current username.
+- $HOME: the path to the current user's home directory.
+- $PWD: the present working directory.
+
+- These variables can be referenced and compared in scripts to make decisions ("flow control").
+
+### Using Built-In Variables in Conditions
+
+Sample 1:
+
+```
+if [ $USER != "sysadmin" ]
+then
+    echo "You are not sysadmin!"
+    exit
+fi
+```
+Detailed Explanation:
+
+- if [ $USER != "sysadmin" ]
+ - Checks whether the value of the $USER environment variable is not (!=) equal to "sysadmin".
+ - [ ... ] is the classic Bash syntax for a test expression.
+
+**How it works:**
+
+- If the script is being run by anyone other than sysadmin, the condition evaluates to true.
+
+**then**
+
+- If the above test is true, do the next commands.
+
+- echo "You are not sysadmin!"
+- Prints out a warning message.
+
+**exit**
+- Stops the script right away.
+
+**fi**
+- Ends the if block.
+
+In short:
+-  If you’re not the sysadmin, you’re told so and the script immediately exits.
+
+Sample 2:
+
+```
+if [ $(whoami) = "sysadmin" ]
+then
+    echo "Welcome sysadmin!"
+fi
+```
+Detailed Explanation:
+
+**$(whoami)**
+
+- This runs the whoami command, which outputs the name of the user executing the script.
+- This is command substitution in Bash; it takes the output of whoami and uses it as value in the test.
+
+[ ... = ... ]
+
+- Checks if the output of whoami is equal to (=) "sysadmin".
+
+**How it works:**
+- 
+If the person running the script is the sysadmin, the condition is true.
+
+echo "Welcome sysadmin!"
+
+- Only prints this message if the condition above is true.
+
+fi
+
+- Ends the if block.
+
+**Key Differences and Notes:**
+
+- $USER is a shell variable that is set when you log in (and available to the shell).
+- whoami is an external command that always shows your current effective username.
+- In most cases, these are the same, but edge cases (like sudo) can make them differ.
+- != means "not equal", = means "equal" in these expressions.
+- Always quote your variables if the value might be empty or contain spaces (for robustness):
+
+```
+if [ "$USER" != "sysadmin" ]; then ...
+```
+
+---
+
+## For Loops in Bash
+
+### Looping Over Packages
+
+Suppose you want to check if some packages are installed:
+
+```
+packages=("nano" "wget" "net-tools")
+for package in ${packages[@]};
+do
+    if [ $(which $package) ]
+    then
+        echo "$package is installed."
+    else
+        echo "$package is not installed."
+    fi
+done
+```
+Explanation:
+
+- packages=("nano" "wget" "net-tools"):
+This line creates an array called packages containing a list of package names.
+
+- for package in ${packages[@]};:
+Starts a for loop, iterating over each value in the packages array.
+
+- if [ $(which $package) ]:
+which $package looks for the executable of the package in your system’s PATH. If the package is installed, it will return the path; otherwise, it will be empty.
+
+- The if statement checks if the command returned anything (i.e., if the package exists).
+
+- The echo commands output a message indicating whether the package is installed.
+
+ ### Nested Loops for Users and Files
+
+ ```
+ for user in $(ls /home);
+do
+    for script in $(find /home/$user -iname '*.sh');
+    do
+        echo "Found $script in $user's home directory."
+    done
+done
+```
+Explanation:
+- 
+for user in $(ls /home);:
+Lists all directories in /home (typically, these are user home directories) and iterates over each as user.
+
+- for script in $(find /home/$user -iname '*.sh');:
+This inner loop uses find to search for files ending with .sh (shell scripts) inside that user’s home directory. It loops through each script found.
+
+- echo "Found $script in $user's home directory.":
+Displays a message showing the script path and the owner’s username.
+
+**Nested Loop:**
+A nested loop is a loop inside another loop. In this case, for each user, the script searches all .sh files in their home directory.
+
+**Why Useful?**
+It allows you to perform actions for each combination of outer and inner variables — here, to look through all users and all their .sh scripts.
+
+###  Looping for Permissions
+
+```
+for script in $(ls ~/my_scripts);
+do
+    if [ ! -x ~/my_scripts/$script ];
+    then
+        chmod +x ~/my_scripts/$script
+    fi
+done
+```
+Explanation:
+
+- for script in $(ls ~/my_scripts);:
+Lists all files in the ~/my_scripts directory and iterates over each as script.
+
+- if [ ! -x ~/my_scripts/$script ];:
+Checks if the script file is not executable (-x tests for executability, ! negates it).
+
+- chmod +x ~/my_scripts/$script:
+If the file isn’t executable, this command makes it executable.
+
+**Summary:**
+This loop ensures all your scripts are executable, but only changes permissions for those that aren’t already executable.
+
+### Loop for Hashing Files
+
+```
+for file in $(ls ~/Documents/files_for_hashing);
+do
+    sha256sum $file
+done
+```
+Explanation:
+
+- for file in $(ls ~/Documents/files_for_hashing);:
+Loops over every file in the ~/Documents/files_for_hashing directory.
+
+- sha256sum $file:
+Calculates and displays the SHA-256 hash for each file.
+
+**Summary:**
+This loop helps you calculate the hash for multiple files automatically, useful for integrity checks.
+
+**Knowledge Check:**
+
+What is a nested loop? Why might it be useful here?
+
+A nested loop is a loop placed inside another loop. The inner loop runs entirely every time the outer loop runs once.
+Usefulness here: In the example, the outer loop iterates over users, and the inner loop finds all scripts for each user. It allows you to search every user's home directory for .sh files, ensuring that you check all users and all scripts in one structured scan.
+
+## Script Along
+
+Create the Script File
+
+Command : 
+
+```
+nano Final_Script.sh
+```
+- Purpose: Open a new file named Final_Script.sh in the nano editor.
+
+Script Content Walkthrough
+
+- Paste the following script and replace ryan with your actual username as needed.
+
+```
+#!/bin/bash
+# Quick setup script for a new server
+
+if [ $UID -ne 0 ]
+then
+    echo "Please run this with sudo."
+    exit
+fi
+
+log_file=/var/log/setup_script.log
+
+# Log file header
+echo "Log for server setup" >> $log_file
+echo "Date: $(date)" >> $log_file
+
+packages=('nano' 'wget' 'net-tools' 'python' 'tree' 'curl')
+
+for package in ${packages[@]};
+do
+    if [ ! $(which $package) ];
+    then
+        apt install -y $package
+    fi
+done
+
+echo "Installed: ${packages[@]}" | tee -a $log_file
+
+# Create and set up your new user and scripts directory
+useradd ryan
+chage -d 0 ryan
+usermod -aG sudo ryan
+echo "Created ryan user." | tee -a $log_file
+
+# Harden system
+usermod -s /sbin/nologin root
+usermod -L root
+chmod 600 /etc/shadow
+chmod 600 /etc/gshadow
+chmod 644 /etc/group
+chmod 644 /etc/passwd
+echo "Changed permissions and disabled root shell." | tee -a $log_file
+
+# Add custom scripts directory and aliases
+if [ ! -d /home/ryan/scripts ]; then
+    mkdir /home/ryan/scripts
+    chown ryan:ryan /home/ryan/scripts
+fi
+
+echo 'export PATH=$PATH:/home/ryan/scripts' >> /home/ryan/.bashrc
+echo "#Custom Aliases" >> /home/ryan/.bashrc
+echo "alias reload='source ~/.bashrc && echo Bash config reloaded'" >> /home/ryan/.bashrc
+
+echo "Finished setup!" | tee -a $log_file
+exit
+```
+
+Section-by-Section Explanation
+
+1. Shebang and Purpose
+
+```
+#!/bin/bash
+# Quick setup script for a new server
+```
+2. Root Check
+
+```
+if [ $UID -ne 0 ]
+then
+    echo "Please run this with sudo."
+    exit
+fi
+```
+- If not run as root, the script exits.
+
+3. Logging Setup
+
+```
+log_file=/var/log/setup_script.log
+
+echo "Log for server setup" >> $log_file
+echo "Date: $(date)" >> $log_file
+```
+
+- Initializes a log file to record actions.
+
+- 4. Package Installation Loop
+
+```
+packages=('nano' 'wget' 'net-tools' 'python' 'tree' 'curl')
+
+for package in ${packages[@]};
+do
+    if [ ! $(which $package) ];
+    then
+        apt install -y $package
+    fi
+done
+
+echo "Installed: ${packages[@]}" | tee -a $log_file
+```
+- Loops through the package list, installs those not already present, and logs the actions.
+
+5. User Setup
+
+```
+useradd ryan
+chage -d 0 ryan
+usermod -aG sudo ryan
+echo "Created ryan user." | tee -a $log_file
+```
+
+6. System Hardening
+
+```
+usermod -s /sbin/nologin root
+usermod -L root
+chmod 600 /etc/shadow
+chmod 600 /etc/gshadow
+chmod 644 /etc/group
+chmod 644 /etc/passwd
+echo "Changed permissions and disabled root shell." | tee -a $log_file
+```
+- Disables direct root login and tightens permissions on sensitive files.
+
+7. User Directory and Profile Customization
+
+```
+if [ ! -d /home/ryan/scripts ]; then
+    mkdir /home/ryan/scripts
+    chown ryan:ryan /home/ryan/scripts
+fi
+
+echo 'export PATH=$PATH:/home/ryan/scripts' >> /home/ryan/.bashrc
+echo "#Custom Aliases" >> /home/ryan/.bashrc
+echo "alias reload='source ~/.bashrc && echo Bash config reloaded'" >> /home/ryan/.bashrc
+```
+- Sets up a scripts directory for the new user, adds it to the PATH, and sets up an alias called reload.
+
+8. Finish
+
+```
+echo "Finished setup!" | tee -a $log_file
+exit
+```
+- Ends the script and prints/logs completion.
+
+- Make it Executable
+
+Command:
+
+```
+chmod +x Final_Script.sh
+```
+
+- Run the Script
+
+Command:
+
+```
+sudo ./Final_Script.sh
+```
+- Purpose: Executes the script with root privileges.
+
+**Practical Tips**
+
+- If /home/ryan doesn’t exist, useradd may need flags like -m to make the home directory: useradd -m ryan
+- Always replace ryan with your actual desired username.
+- You can review /var/log/setup_script.log after running for troubleshooting or confirmation:
+cat /var/log/setup_script.log
+- The commands for hardening the root account are purposely aggressive and may lock you out of root access—be careful and know your recovery options!
+
+
+
+
+
+
+
+

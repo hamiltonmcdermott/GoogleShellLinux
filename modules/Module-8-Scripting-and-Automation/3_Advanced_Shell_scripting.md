@@ -171,6 +171,7 @@ echo $PATH
 | Reload settings                |source ~/.bashrc                                               |
 | Check it's permanent           |echo $PATH again after opening a new terminal                  |
 
+---
 
 ## If Statements and Flow Control
 
@@ -223,3 +224,218 @@ fi
 - [ 5 -gt 8 ] tests if 5 is greater than 8.
 - -gt means "greater than". Similar tests are:
   - -lt (less than), -eq (equal), -ne (not equal)
+
+  **What does this script output?**
+
+Answer: Nothing!
+
+**Why?**
+
+5 is not greater than 8, so the condition is false. The code (echo ...) inside the then section does not get executed.
+
+### If/Else Syntax
+
+**Purpose:**
+
+- Use else when you want to run a different command if the condition is false.
+
+The format:
+
+```
+if [ <test> ]
+then
+    <do this>
+else
+    <do that>
+fi
+```
+Example:
+
+```
+if [ 5 -gt 4 ]
+then
+    echo "That is correct!"
+else
+    echo "That doesn't make sense!"
+fi
+```
+- Here, 5 is greater than 4, so it will print:
+
+```
+That is correct!
+```
+- Knowledge Check: What if you replace -gt with -lt?
+
+```
+if [ 5 -lt 4 ]
+then
+    echo "That is correct!"
+else
+    echo "That doesn't make sense!"
+fi
+```
+- -lt means less than. 5 is NOT less than 4, so the else block will run.
+
+Output:
+
+```
+That doesn't make sense!
+```
+
+### Combining Conditions
+
+**Purpose:**
+
+- Sometimes, you want to check multiple conditions before running some code.
+
+**How?**
+
+- Use && for AND (all conditions must be true),
+- Use || for OR (at least one must be true).
+
+Example:
+
+```
+if [ 5 -gt 4 ] && [ 4 -gt 3 ]
+then
+    echo "That makes sense."
+else
+    echo "That doesn't make sense."
+fi
+```
+- Both conditions are true (5 > 4 AND 4 > 3).
+
+Output:
+
+```
+That makes sense.
+```
+Modify with OR (||):
+
+```
+if [ 5 -gt 4 ] || [ 4 -gt 5 ]
+then
+    echo "That makes sense."
+else
+    echo "That doesn't make sense."
+fi
+```
+- The first condition is true, the second is not, but since only one needs to be true with ||, it prints:
+
+```
+That makes sense.
+```
+
+---
+
+## Condition Types
+
+###  Equality
+
+Shell scripting allows you to perform conditional operations by evaluating expressions inside an if statement. Two common operators for comparing values are:
+
+- = (equal to)
+- != (not equal to)
+
+Syntax:
+
+```
+if [ $x = $y ]
+then
+    # Commands if true
+fi
+
+if [ $x != $y ]
+then
+    # Commands if true
+fi
+```
+**How it works?**
+
+- [ $x = $y ] checks if the value of variable x is equal to the value of variable y.
+- [ $x = $y ] checks if the value of variable x is equal to the value of variable y.
+
+Example:
+
+```
+x=5
+y=10
+if [ $x != $y ]
+then
+    echo "$x does not equal $y"
+fi
+```
+
+Explanation:
+
+- x is set to 5, y is set to 10.
+- The condition [ $x != $y ] checks if 5 is not equal to 10.
+  - This is true, so the code inside the then ... fi block is executed: 
+  - It will print: 5 does not equal 10
+
+**Notes**
+- When comparing strings, use = or != (e.g., if [ "$str1" = "$str2" ]). For numbers, it’s common to use -eq (equal), -ne (not equal), e.g., if [ $x -eq $y ]. But = and != can still be used for simple values.
+- Always quote your variables as best practice: [ "$x" != "$y" ] to prevent errors if the variable is empty or has spaces.
+
+### File and Directory Existence
+
+Shell scripts frequently need to check if files or directories exist before attempting to use them.
+
+ - -f: True if the file exists and is a regular file.
+ - -d: True if the directory exists.
+
+ Syntax:
+
+ ```
+ if [ -f <filename> ]
+then
+    # Commands if file exists
+fi
+
+if [ -d <directoryname> ]
+then
+    # Commands if directory exists
+fi
+```
+Example:
+
+```
+if [ -d /etc ]
+then
+    echo "/etc exists"
+fi
+```
+Explanation:
+
+- [ -d /etc ]: Checks if /etc is a directory and exists.
+    - If /etc exists and is a directory, the condition is true, and the command inside the block is executed.
+    - So it prints: /etc exists
+
+Other Examples
+
+- Check if a file exists:
+
+```
+if [ -f /etc/passwd ]
+then
+    echo "/etc/passwd exists and is a regular file"
+fi
+```
+- Check if a directory exists at a custom path:
+
+```
+dir="/home/user/docs"
+if [ -d "$dir" ]
+then
+    echo "Directory $dir exists"
+fi
+```
+
+**Summary Table**
+
+|Condition     |Purpose      |Example                  |
+|--------------|---------------------------------------|
+|$x = $y       |Values equal   |[ $x = $y ]            |
+|$x != $y      |Values not equal|[ $x != $y ]|
+| -f   |File exists (and is regular) | [ -f /path/file ]|
+|-d    |Directory exists?| [ -d /path/directory ]       |

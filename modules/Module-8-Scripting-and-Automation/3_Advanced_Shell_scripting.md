@@ -651,6 +651,87 @@ What is a nested loop? Why might it be useful here?
 A nested loop is a loop placed inside another loop. The inner loop runs entirely every time the outer loop runs once.
 Usefulness here: In the example, the outer loop iterates over users, and the inner loop finds all scripts for each user. It allows you to search every user's home directory for .sh files, ensuring that you check all users and all scripts in one structured scan.
 
+---
+
+## Guided Activity: Lists and Loops
+
+### Instructions
+
+**Create your script file**
+
+1.  Create a new file named for_loops.sh and open it in your text editor.
+2. Add the required boiler plate line at the top so that your computer knows it's a Bash script.
+
+**Create a for loop**
+
+1. Create a for loop that scans a list of IP addresses and a list of ports to check. Use 8.8.8.8, 8.8.4.4, and 1.1.1.1 for the IP addresses. Use ports 80 and 443 for port check.
+
+### Solutions
+
+**Create your script file**
+1. Create a new file named for_loops.sh and open it in your text editor.
+
+```
+nano for_loops.sh
+```
+2. Add the required boiler plate line at the top so that your computer knows it's a Bash script.
+
+```
+#!/bin/bash
+```
+**Create a for loop**
+
+Create a for loop that scans a list of IP addresses and a list of ports to check. Use 8.8.8.8, 8.8.4.4, and 1.1.1.1 for the IP addresses. Use ports 80 and 443 for port check.
+
+```
+#!/bin/bash
+
+
+# List of hosts to check
+hosts=(
+  "8.8.8.8"
+  "8.8.4.4"
+  "1.1.1.1"
+)
+
+
+# List of ports to check
+ports=(
+  "80"
+  "443"
+)
+
+
+# Loop through each host
+for host in "${hosts[@]}"; do
+  echo "Checking connectivity to host: $host"
+
+
+  # Check if host is reachable
+  if ping -c 1 "$host" &> /dev/null; then
+    echo "Host $host is reachable."
+    
+    # Nested loop to check each port on the current host
+    for port in "${ports[@]}"; do
+      if nc -z -w 1 "$host" "$port" &> /dev/null; then
+        echo "Port $port is open on host $host."
+      else
+        echo "Port $port is NOT open on host $host."
+      fi
+    done
+  else
+    echo "Host $host is NOT reachable."
+  fi
+
+
+  # Add a blank line for readability
+  echo
+  ```
+
+---
+
+
+
 ## Script Along
 
 Create the Script File
@@ -839,6 +920,21 @@ sudo ./Final_Script.sh
 cat /var/log/setup_script.log
 - The commands for hardening the root account are purposely aggressive and may lock you out of root access—be careful and know your recovery options!
 
+---
+
+## Wrap-Up
+
+Congratulations! You’ve made it through a comprehensive exploration of advanced shell scripting. Let’s revisit the key skills and concepts you’ve built and highlight your next steps.
+
+### Next Steps & Best Practices
+
+- Keep Experimenting: Try modifying examples, combining features, or scripting your own daily routines.
+- Document Your Work: Use comments! It helps you and future teammates understand and maintain your scripts.
+- Back Up Critical Config Files: Before editing shell config or system files, always backup.
+- Always Test New Scripts:
+Use test environments where possible before running scripts in production.
+
+---
 
 
 

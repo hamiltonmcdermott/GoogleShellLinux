@@ -433,7 +433,7 @@ fi
 
 **Summary Table**
 
-|Condition     |Purpose      |Example                                |
+|Condition     |Purpose                      |Example                |
 |--------------|-----------------------------------------------------|
 |$x = $y       |Values equal                 |[ $x = $y ]            |
 |$x != $y      |Values not equal             |[ $x != $y ]|

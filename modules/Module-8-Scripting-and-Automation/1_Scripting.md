@@ -50,6 +50,8 @@ Imagine you need to:
 
 All with ONE command
 
+> Note:  No Need to try this out, just take a look at this command for now
+
 ```
 file $(find / -iname '*.txt' 2>/dev/null) > ~/Desktop/text_files ; tail ~/Desktop/text_files
 ```

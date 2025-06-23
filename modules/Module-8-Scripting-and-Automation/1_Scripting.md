@@ -58,18 +58,18 @@ file $(find / -iname '*.txt' 2>/dev/null) > ~/Desktop/text_files ; tail ~/Deskto
 
 **Breakdown:**
 
-1. find / -iname '*.txt' 2>/dev/null
+1. `find / -iname '*.txt' 2>/dev/null`
 
 **Purpose:**
 - Recursively search the entire filesystem (/) for files with a .txt extension, case-insensitive.
 
 Details:
 
-- find /: Start the search at the root directory.
-- -iname '*.txt': Look for files ending in .txt or .TXT (case-insensitive).
-- 2>/dev/null: Suppress any error messages (like “Permission denied”) so the output only includes valid results.
+- `find /` Start the search at the root directory.
+- `-iname '*.txt'` Look for files ending in .txt or .TXT (case-insensitive).
+- `2>/dev/null` Suppress any error messages (like “Permission denied”) so the output only includes valid results.
 
-2. file $(...)
+2. `file $(...)`
 
 **Purpose:**
 - Determine the file type of each item found.
@@ -79,26 +79,26 @@ Details:
 - file ...: The file command inspects files and prints a description of their content (e.g., "ASCII text", "PDF document", "directory", etc).
 - $(...): Command substitution takes the output of the find command (the list of file paths) and passes them as arguments to file.
 
-3.  > ~/Desktop/text_files
+3.  `> ~/Desktop/text_files`
 
 **Purpose:**
 - Save the output of the file command to a text file.
 
 Details:
 
--   >: Redirects standard output (what file prints) to a file instead of the screen.
--  ~/Desktop/text_files: Path to the output file (on your Desktop, called "text_files").
+-   `>` Redirects standard output (what file prints) to a file instead of the screen.
+-  `~/Desktop/text_files` Path to the output file (on your Desktop, called "text_files").
 
-4. ; tail ~/Desktop/text_files
+4. `; tail ~/Desktop/text_files`
 
 Purpose:
 Display the last 10 lines of the saved results.
 
 **Details:**
 
--  ;: Run the next command after the previous one completes
--  tail: Display the end (last 10 lines by default) of a file.
--  ~/Desktop/text_files: The file where output from step 3 was saved.
+-  `;` Run the next command after the previous one completes
+-  `tail` Display the end (last 10 lines by default) of a file.
+-  `~/Desktop/text_files` The file where output from step 3 was saved.
 
 ---
 

@@ -66,7 +66,7 @@ $ echo $PATH
 **What do you notice about the output?**
 
 - It’s a “search list” for Bash.
-- You’ll often see folders like /usr/local/bin, /usr/bin, /bin—these are standard places where apps/scripts live.
+- You’ll often see folders like `/usr/local/bin, /usr/bin`, /bin—these are standard places where apps/scripts live.
 - Order matters: If two folders in your PATH have programs with the same name, the first one found is run.
 
 2. Adding Custom Commands to PATH
@@ -145,7 +145,7 @@ Add to ~/.bashrc
 ```
 echo "export PATH=\$PATH:/home/$(whoami)/my_scripts" >> ~/.bashrc
 ```
-- Note: The backslash (\) escapes the dollar sign so it writes the literal $PATH to the file.
+- Note: The backslash  `(\)` escapes the dollar sign so it writes the literal $PATH to the file.
 
 Reload bashrc to apply changes:
 
@@ -232,9 +232,9 @@ then
     echo "That doesn't make sense!"
 fi
 ```
-- [ 5 -gt 8 ] tests if 5 is greater than 8.
-- -gt means "greater than". Similar tests are:
-  - -lt (less than), -eq (equal), -ne (not equal)
+- `[ 5 -gt 8 ]` tests if 5 is greater than 8.
+- `-gt`means "greater than". Similar tests are:
+- `-lt`(less than), -eq (equal), -ne (not equal)
 
   **What does this script output?**
 
@@ -270,12 +270,12 @@ else
     echo "That doesn't make sense!"
 fi
 ```
-- Here, 5 is greater than 4, so it will print:
+- Here,`5`is greater than`4`, so it will print:
 
 ```
 That is correct!
 ```
-- Knowledge Check: What if you replace -gt with -lt?
+- Knowledge Check: What if you replace`-gt` with`-lt` ?
 
 ```
 if [ 5 -lt 4 ]
@@ -285,7 +285,7 @@ else
     echo "That doesn't make sense!"
 fi
 ```
-- -lt means less than. 5 is NOT less than 4, so the else block will run.
+- `-lt` means less than.`5`is NOT less than`4`,so the else block will run.
 
 Output:
 
@@ -301,8 +301,8 @@ That doesn't make sense!
 
 **How?**
 
-- Use && for AND (all conditions must be true),
-- Use || for OR (at least one must be true).
+- Use `&&` for AND (all conditions must be true),
+- Use `||` for OR (at least one must be true).
 
 Example:
 
@@ -379,21 +379,21 @@ fi
 
 Explanation:
 
-- x is set to 5, y is set to 10.
-- The condition [ $x != $y ] checks if 5 is not equal to 10.
-  - This is true, so the code inside the then ... fi block is executed: 
-  - It will print: 5 does not equal 10
+- `x` is set to`5`,`y` is set to `10`.
+- The condition [ $x != $y ] checks if `5` is not equal to`10`.
+  - This is true, so the code inside the then ...`fi`block is executed: 
+  - It will print:`5`  does not equal `10`
 
 **Notes**
-- When comparing strings, use = or != (e.g., if [ "$str1" = "$str2" ]). For numbers, it’s common to use -eq (equal), -ne (not equal), e.g., if [ $x -eq $y ]. But = and != can still be used for simple values.
-- Always quote your variables as best practice: [ "$x" != "$y" ] to prevent errors if the variable is empty or has spaces.
+- When comparing strings, use   `=` or  `!=`  (e.g., if [ "$str1" = "$str2" ]). For numbers, it’s common to use`-eq`(equal), `-ne` (not equal) ,`if [ $x -eq $y ]` . But  `=` and  `!=` can still be used for simple values.
+- Always quote your variables as best practice:`[ "$x" != "$y" ]`  to prevent errors if the variable is empty or has spaces.
 
 ### File and Directory Existence
 
 Shell scripts frequently need to check if files or directories exist before attempting to use them.
 
- - -f: True if the file exists and is a regular file.
- - -d: True if the directory exists.
+ - `-f`: True if the file exists and is a regular file.
+ - `-d`: True if the directory exists.
 
  Syntax:
 
@@ -418,9 +418,9 @@ fi
 ```
 Explanation:
 
-- [ -d /etc ]: Checks if /etc is a directory and exists.
-    - If /etc exists and is a directory, the condition is true, and the command inside the block is executed.
-    - So it prints: /etc exists
+- `[ -d /etc ]` : Checks if`/etc` is a directory and exists.
+ - If `/etc`exists and is a directory, the condition is true, and the command inside the block is executed.
+  - So it prints:`/etc exists`
 
 Other Examples
 
@@ -471,9 +471,9 @@ Add a quick note to your Class Notes.
 
 Examples include:
 
-- $USER: the current username.
-- $HOME: the path to the current user's home directory.
-- $PWD: the present working directory.
+- `$USER`: the current username.
+- `$HOME`: the path to the current user's home directory.
+- `$PWD` : the present working directory.
 
 - These variables can be referenced and compared in scripts to make decisions ("flow control").
 
@@ -490,9 +490,9 @@ fi
 ```
 Detailed Explanation:
 
-- if [ $USER != "sysadmin" ]
- - Checks whether the value of the $USER environment variable is not (!=) equal to "sysadmin".
- - [ ... ] is the classic Bash syntax for a test expression.
+- `if [ $USER != "sysadmin" ]`
+ - Checks whether the value of the`$USER` environment  variable is not (!=) equal to "sysadmin".
+ -  `[ ... ]` is the classic Bash syntax for a test expression.
 
 **How it works:**
 
@@ -502,13 +502,13 @@ Detailed Explanation:
 
 - If the above test is true, do the next commands.
 
-- echo "You are not sysadmin!"
+- `echo "You are not sysadmin!"`
 - Prints out a warning message.
 
-**exit**
+`**exit**`
 - Stops the script right away.
 
-**fi**
+`**fi**`
 - Ends the if block.
 
 In short:
@@ -524,33 +524,33 @@ fi
 ```
 Detailed Explanation:
 
-**$(whoami)**
+`***$(whoami)**`
 
 - This runs the whoami command, which outputs the name of the user executing the script.
 - This is command substitution in Bash; it takes the output of whoami and uses it as value in the test.
 
-[ ... = ... ]
+ `**[ ... = ... ]**`
 
-- Checks if the output of whoami is equal to (=) "sysadmin".
+- Checks if the output of   `whoami` is equal to (=) "sysadmin".
 
 **How it works:**
 - 
 If the person running the script is the sysadmin, the condition is true.
 
-echo "Welcome sysadmin!"
+ `echo "Welcome sysadmin!"`
 
 - Only prints this message if the condition above is true.
 
-fi
+- `fi`
 
 - Ends the if block.
 
 **Key Differences and Notes:**
 
-- $USER is a shell variable that is set when you log in (and available to the shell).
-- whoami is an external command that always shows your current effective username.
+- `$USER` is a shell variable that is set when you log in (and available to the shell).
+- `whoami`is an external command that always shows your current effective username.
 - In most cases, these are the same, but edge cases (like sudo) can make them differ.
-- != means "not equal", = means "equal" in these expressions.
+- `!=` means "not equal",`=` means "equal" in these expressions.
 - Always quote your variables if the value might be empty or contain spaces (for robustness):
 
 ```
@@ -579,13 +579,13 @@ done
 ```
 Explanation:
 
-- packages=("nano" "wget" "net-tools"):
+- `packages=("nano" "wget" "net-tools")` :
 This line creates an array called packages containing a list of package names.
 
-- for package in ${packages[@]};:
+-  `for package in ${packages[@]};` :
 Starts a for loop, iterating over each value in the packages array.
 
-- if [ $(which $package) ]:
+- `if [ $(which $package) ]` :
 which $package looks for the executable of the package in your system’s PATH. If the package is installed, it will return the path; otherwise, it will be empty.
 
 - The if statement checks if the command returned anything (i.e., if the package exists).
@@ -604,14 +604,13 @@ do
 done
 ```
 Explanation:
-- 
-for user in $(ls /home);:
+- `for user in $(ls /home);`:
 Lists all directories in /home (typically, these are user home directories) and iterates over each as user.
 
-- for script in $(find /home/$user -iname '*.sh');:
+-  `for script in $(find /home/$user -iname '*.sh');`:
 This inner loop uses find to search for files ending with .sh (shell scripts) inside that user’s home directory. It loops through each script found.
 
-- echo "Found $script in $user's home directory.":
+- `echo "Found $script in $user's home directory."`:
 Displays a message showing the script path and the owner’s username.
 
 **Nested Loop:**
@@ -633,13 +632,13 @@ done
 ```
 Explanation:
 
-- for script in $(ls ~/my_scripts);:
+- `for script in $(ls ~/my_scripts);`:
 Lists all files in the ~/my_scripts directory and iterates over each as script.
 
-- if [ ! -x ~/my_scripts/$script ];:
+- `if [ ! -x ~/my_scripts/$script ];`:
 Checks if the script file is not executable (-x tests for executability, ! negates it).
 
-- chmod +x ~/my_scripts/$script:
+- `chmod +x ~/my_scripts/$script`:
 If the file isn’t executable, this command makes it executable.
 
 **Summary:**
@@ -655,10 +654,10 @@ done
 ```
 Explanation:
 
-- for file in $(ls ~/Documents/files_for_hashing);:
+- `for file in $(ls ~/Documents/files_for_hashing);` :
 Loops over every file in the ~/Documents/files_for_hashing directory.
 
-- sha256sum $file:
+- `sha256sum $file` :
 Calculates and displays the SHA-256 hash for each file.
 
 **Summary:**
@@ -684,7 +683,7 @@ Usefulness here: In the example, the outer loop iterates over users, and the inn
 
 **Create a for loop**
 
-1. Create a for loop that scans a list of IP addresses and a list of ports to check. Use 8.8.8.8, 8.8.4.4, and 1.1.1.1 for the IP addresses. Use ports 80 and 443 for port check.
+1. Create a for loop that scans a list of IP addresses and a list of ports to check. Use `8.8.8.8`,`8.8.4.4`, and `1.1.1.1` for the IP addresses. Use ports `80` and `443` for port check.
 
 ### Solutions
 
@@ -701,7 +700,7 @@ nano for_loops.sh
 ```
 **Create a for loop**
 
-Create a for loop that scans a list of IP addresses and a list of ports to check. Use 8.8.8.8, 8.8.4.4, and 1.1.1.1 for the IP addresses. Use ports 80 and 443 for port check.
+Create a for loop that scans a list of IP addresses and a list of ports to check. Use   `8.8.8.8` ,`8.8.4.4`, and`1.1.1.1`  for the IP addresses. Use ports `80`and`443`for port check.
 
 ```
 #!/bin/bash
@@ -934,10 +933,10 @@ sudo ./Final_Script.sh
 
 **Practical Tips**
 
-- If /home/ryan doesn’t exist, useradd may need flags like -m to make the home directory: useradd -m ryan
-- Always replace ryan with your actual desired username.
-- You can review /var/log/setup_script.log after running for troubleshooting or confirmation:
-cat /var/log/setup_script.log
+- If `/home/ryan` doesn’t exist, `useradd` may need flags like `-m` to make the home directory:`useradd -m ryan`
+- Always replace `ryan` with your actual desired username.
+- You can review  `/var/log/setup_script.log` after running for troubleshooting or confirmation:
+`cat/var/log/setup_script.log`
 - The commands for hardening the root account are purposely aggressive and may lock you out of root access—be careful and know your recovery options!
 
 ---

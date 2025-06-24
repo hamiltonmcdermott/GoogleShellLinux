@@ -76,8 +76,8 @@ Details:
 
 Details:
 
-- file ...: The file command inspects files and prints a description of their content (e.g., "ASCII text", "PDF document", "directory", etc).
-- $(...): Command substitution takes the output of the find command (the list of file paths) and passes them as arguments to file.
+- `file ... `: The file command inspects files and prints a description of their content (e.g., "ASCII text", "PDF document", "directory", etc).
+- `$(...) ` : Command substitution takes the output of the find command (the list of file paths) and passes them as arguments to file.
 
 3.  `> ~/Desktop/text_files`
 
@@ -112,18 +112,18 @@ When you use the command line, you usually run programs using a specific format:
 program -options arguments
 ```
 **Parts Explained**
-- program: The command or program you want to run (ls, grep, cat, etc.)
-- -options: Optional switches that modify what the command does (-l, -a, --help, etc.)
-- arguments: What you want the command to act upon (a file, a directory, some text, etc.)
+- `program` : The command or program you want to run (ls, grep, cat, etc.)
+- `-options`:Optional switches that modify what the command does (-l, -a, --help, etc.)
+- `arguments`: What you want the command to act upon (a file, a directory, some text, etc.)
 
 **Example**
 
 ```
 ls -l /home/sysadmin
 ```
-- ls: lists directory contents
-- -l: shows the "long" listing format
-- /home/sysadmin: the directory to list
+- `ls`: lists directory contents
+- `-l`: shows the "long" listing format
+- `/home/sysadmin` : the directory to list
 
 2. #### Chaining Commands with Pipes (|)
 
@@ -136,7 +136,7 @@ program1 -options arguments | program2 -options | program3 -options
 ```
 **How it Works**
 
-- The | symbol ("pipe") takes everything shown by the command on the left and passes it to the command on the right.
+- The `|`symbol ("pipe") takes everything shown by the command on the left and passes it to the command on the right.
 - This is called a pipeline.
 
 **Chain Example 1**
@@ -146,18 +146,18 @@ ls -l /home/sysadmin | grep '.txt'
 ```
 Breakdown
 
-ls -l /home/sysadmin
+`ls -l /home/sysadmin`
 
-- ls: Stands for list. It lists files and directories.
--l: Long listing format. Outputs detailed info for each file, such as permissions, owner, size, and modification date.
-/home/sysadmin: Target directory. This specifies the path whose contents you want to list—in this case, the directory /home/sysadmin.
+- `ls` : Stands for list. It lists files and directories.
+- `l` : Long listing format. Outputs detailed info for each file, such as permissions, owner, size, and modification date.  
+- `home/sysadmin` : Target directory. This specifies the path whose contents you want to list—in this case, the directory /home/sysadmin.
 
- | (Pipe)
-- Takes the output of the command on the left (ls -l /home/sysadmin) and uses it as input for the command on the right (grep '.txt').
+`|`(Pipe)
+- Takes the output of the command on the left `(ls -l /home/sysadmin)` and uses it as input for the command on the right   `(grep '.txt')`.
 
-grep '.txt'
-- grep: Searches for lines that contain a specified string or pattern.
-- .txt: The pattern. The . is a regular expression matching any character, but in filenames, .txt matches the literal dot followed by txt (i.e., files ending with .txt).
+ `grep '.txt'`
+- `grep` : Searches for lines that contain a specified string or pattern.
+- `.txt` : The pattern. The . is a regular expression matching any character, but in filenames, .txt matches the literal dot followed by txt (i.e., files ending with .txt).
 
 Here are some commands often used with pipes:
 
@@ -176,11 +176,11 @@ cat /etc/passwd | grep sysadmin | awk -F ':' '{print $6}'
 ```
 Breakdown:
 
-- cat /etc/passwd – Show the contents of the file.
-- | – Pipe output to the next command.
-- grep sysadmin – Only lines containing "sysadmin".
-- | – Pipe output again.
-- awk -F ':' '{print $6}' – Print only the 6th field, using ':' as the separator (because /etc/passwd uses colons).
+- `cat /etc/passwd`– Show the contents of the file.
+- `|`– Pipe output to the next command.
+- `grep sysadmin`– Only lines containing "sysadmin".
+-  `|`– Pipe output again.
+- `awk -F ':' '{print $6}'`– Print only the 6th field, using ':' as the separator (because /etc/passwd uses colons).
 
 Output :
 
@@ -190,9 +190,9 @@ Output :
 
 3. #### Running Commands in Sequence with ;
 
-**What Does the ; Do?**
+**What Does the `;` Do?**
 
-When you write shell commands separated by semicolons (;), each command will run one after the other, in the order you write them, regardless of whether the previous command succeeded or failed.
+When you write shell commands separated by semicolons`(;)` , each command will run one after the other, in the order you write them, regardless of whether the previous command succeeded or failed.
 
 This is useful when you want to do a series of actions automatically, instead of typing and executing each line separately.
 
@@ -203,19 +203,19 @@ Let’s break down this command:
 ```
 mkdir dir; cd dir; touch file; ls -l
 ```
-mkdir dir
+`mkdir dir`
 This creates a new directory called dir in your current location.
 If the folder already exists, you'll see an error (but the rest of the commands will still try to run).
 
- cd dir
+`cd dir`
 Changes your present working directory to the new dir folder.
 If the directory wasn’t created (for example, you didn’t have permissions, or it already existed), this might fail, but the next commands will still run.
 
-touch file
+`touch file`
 Creates an empty file called file inside dir (since you are now inside dir).
 If the file already exists, its timestamp is updated.
 
-ls -l
+`ls -l`
 Lists the contents of the current directory using the long format, showing details like permissions, ownership, size, and date.
 
 You output should be similar to :
@@ -225,12 +225,12 @@ You output should be similar to :
 ```
 **Explanation**
 
-- The -rw-r--r-- shows permissions.
-- 1 is the number of links.
+- The  `-rw-r--r--` shows permissions.
+- `1` is the number of links.
 - The next two entries are the owner and group (often your username).
-- 0 is the file size in bytes (empty file).
+- `0` is the file size in bytes (empty file).
 - The next fields show the date and time of last modification.
-- file is the filename.
+- `file`  is the filename.
 
 Test this (intentional error):
 
@@ -248,10 +248,10 @@ drwxr-xr-x 2 user user  4096 Sep  4 15:52 dir
 
 In the command line, you often want to run several commands in a specific order. Sometimes, you need each command to run only if the previous one succeeded. That's where && comes in!
 
-- ; – runs all commands, no matter what
-- && – only runs the next command if the previous one was successful
+- `;` – runs all commands, no matter what
+- `&&`– only runs the next command if the previous one was successful
 
-Example: Using &&
+Example: Using `&&`
 
 ```
 mkdir dir && cd dir && touch file && ls -l
@@ -259,13 +259,13 @@ mkdir dir && cd dir && touch file && ls -l
 
 What happens:
 
-- mkdir dir runs. If it succeeds...
+- `mkdir dir` runs. If it succeeds...
 
-- cd dir runs. If it succeeds...
+- `cd dir`  runs. If it succeeds...
 
-- touch file runs. If it succeeds...
+- `touch file` runs. If it succeeds...
 
-- ls -l runs. **Each command waits for the last to succeed!**
+- `ls -l` runs. **Each command waits for the last to succeed!**
 
 Try it Yourself! (with a typo)
 
@@ -275,11 +275,11 @@ Let's see what happens if one of the commands fails:
 mkdir dir && cd dor && touch file && ls -l
 ```
 
-- Here, cd dor is supposed to fail (the directory "dor" doesn't exist).
-- mkdir dir runs (creates "dir").
-- cd dor fails (there is no "dor" directory).
+- Here,`cd dor`is supposed to fail (the directory "dor" doesn't exist).
+- `mkdir dir`runs (creates "dir").
+- `cd dor` fails (there is no "dor" directory).
 - The rest are skipped!
-- Neither touch file nor ls -l will run.
+- Neither`touch file` nor `ls -l` will run.
 
 Your Output should be similar to :
 

@@ -453,7 +453,7 @@ fi
 
 
 
-**Reflection:**
+### Reflection:
 
 - How do conditional statements like if and else change your perspective on what’s possible with scripting?
 - Can you share an example from your personal or work computing where a conditional test would automate a repetitive decision you have to make?
@@ -931,7 +931,7 @@ sudo ./Final_Script.sh
 ```
 - Purpose: Executes the script with root privileges.
 
-**Practical Tips**
+### Practical Tips
 
 - If `/home/ryan` doesn’t exist, `useradd` may need flags like `-m` to make the home directory:`useradd -m ryan`
 - Always replace `ryan` with your actual desired username.

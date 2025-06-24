@@ -931,6 +931,8 @@ sudo ./Final_Script.sh
 ```
 - Purpose: Executes the script with root privileges.
 
+---
+
 ### Practical Tips
 
 - If `/home/ryan` doesn’t exist, `useradd` may need flags like `-m` to make the home directory:`useradd -m ryan`

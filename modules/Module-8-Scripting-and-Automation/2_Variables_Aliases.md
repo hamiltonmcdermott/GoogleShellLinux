@@ -60,7 +60,7 @@ lh       # Runs "ls -lah"
 - `-l` is for "long format" (detailed info)
 - `-a` includes hidden files (those starting with .)
 - `-h` shows file sizes in "human readable" format (e.g., 1K, 234M)
-- `lh`   Actually calls your new alias, so you see the directory listing as if you’d typed ls -lah.
+- `lh`   Actually calls your new alias, so you see the directory listing as if you’d typed  `ls -lah`.
 
 Output should resemble the following:
 
@@ -85,7 +85,7 @@ ls       # Now shows in long format only
 **Explanation:**
 
 - `alias ls='ls -l'` This redefines (overwrites) the regular ls command (which by default just lists files/folders in columns). Now, whenever you type ls, it’ll always run `ls -l`(the long format).
--`ls` When you type this, now you’ll see the output from  `ls -l` even if you didn’t add -l yourself.
+-`ls` When you type this, now you’ll see the output from  `ls -l` even if you didn’t add `-l` yourself.
 
 Output should resemble the following"
 
@@ -148,9 +148,7 @@ Then, reload with source ~/.bashrc, or just start a new terminal session.
 
 - **Goal**: Locate the shell configuration file where aliases are stored, commonly called .bashrc for the Bash shell.
 
-- **How:**
-
-- First, ensure you're in your home directory, where your config file resides:
+- **How**: First, ensure you're in your home directory, where your config file resides:
 
 ```
 cd
@@ -171,9 +169,7 @@ In the output, look for a file named .bashrc. Other shells might use different f
 
 - **Goal**: Make a backup copy of .bashrc in case you make a mistake and need to revert.
 
-- **How:**
-
-Copy your existing config file to a new file with .bak added:
+- **How**: Copy your existing config file to a new file with .bak added:
 
 ```
 cp .bashrc .bashrc.bak
@@ -189,9 +185,7 @@ cp .bashrc.bak .bashrc
 
 - **Goal**: Open .bashrc in a text editor and add your alias at the bottom.
 
-- **How :**
-
-Open with a simple text editor like nano:
+- **How**: Open with a simple text editor like nano:
 
 ```
 nano .bashrc
@@ -203,18 +197,16 @@ alias lh='ls -lah'
 ```
 - `alias` is the keyword for making command shortcuts.
 - `lh` is the new command you will type to run the alias.
-- `'ls -lah'` is the actual command that will run when you type lh.
+- `'ls -lah'` is the actual command that will run when you type`lh`.
 
-- `'ls -lah'` is the actual command that will run when you type lh.
+- `'ls -lah'` is the actual command that will run when you type`lh` .
 - In nano: Press Ctrl+O to save, then Enter, and Ctrl+X to exit.
 
 4. Save, exit, and reload
 
-- Goal: Apply your changes in the current terminal session (the shell only loads .bashrc when you first open the terminal, so you need to reload it).
+- **Goal**: Apply your changes in the current terminal session (the shell only loads .bashrc when you first open the terminal, so you need to reload it).
 
--** How:**
-
-Reload the configuration file:
+- **How**: Reload the configuration file:
 
 ```
 source ~/.bashrc
@@ -257,13 +249,13 @@ echo "alias rr='source ~/.bashrc'" >> ~/.bashrc && source ~/.bashrc
 **Explanation:**
 
 - **echo "alias rr='source ~/.bashrc'"**
-echo ... prints the text inside the quotes to standard output.
-Here, it prints: alias rr='source ~/.bashrc'.
+ `echo` ... prints the text inside the quotes to standard output.
+Here, it prints:`alias rr='source ~/.bashrc'` .
 
 - **>> ~/.bashrc**
 
-**>>** appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
-This means the text alias rr='source ~/.bashrc' gets added to the end of your .bashrc.
+`>>`appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
+This means the text `alias rr='source ~/.bashrc'` gets added to the end of your .bashrc.
 
 -`&&`
 This is a logical AND. It means "if the previous command succeeded (without errors), then run the next command."
@@ -275,14 +267,14 @@ This reloads your shell configuration so any new aliases, functions, or variable
 
 **Why use && here?**
 
-If the echo ... >> ~/.bashrc somehow fails (for example, due to lack of permissions or disk space), you would not want to reload (source) a possibly corrupted or unchanged Bash configuration file. && ensures you only run source ~/.bashrc if the preceding step succeeded.
+If the`echo ... >> ~/.bashrc` somehow fails (for example, due to lack of permissions or disk space), you would not want to reload (source) a possibly corrupted or unchanged Bash configuration file. `&&`  ensures you only run  `source ~/.bashrc`  if the preceding step succeeded.
 
 2. Test the New Alias
 
 ```
 rr   # Now runs source ~/.bashrc via your alias
 ```
-- Now that `rr`has been added and sourced, you can simply run rr and it will reload your Bash configuration.
+- Now that `rr`has been added and sourced, you can simply run  `rr` and it will reload your Bash configuration.
 
 3. Add Another Alias and Source Using Your New `rr` Alias
 
@@ -290,7 +282,7 @@ rr   # Now runs source ~/.bashrc via your alias
 echo "alias rm='rm -i'" >> ~/.bashrc && rr
 ```
 
-- This command appends alias rm='rm -i' to your bash configuration file.
+- This command appends  `alias rm='rm -i'` to your bash configuration file.
 - Again,`&& rr` says: if the append is successful, run  `rr`(which sources your updated .bashrc).
 
 4. View the Last Few Lines of .bashrc
@@ -623,8 +615,8 @@ echo "Hello $name."
 ```
 echo -e "\nThis is my script.\n"
 ```
-- The -e flag lets echo interpret backslash escapes.
-- \n adds new lines before and after the message, for better readability.
+- The `-e` flag lets echo interpret backslash escapes.
+- `\n` adds new lines before and after the message, for better readability.
 
 5. Show files in current directory:
 
@@ -641,14 +633,14 @@ echo -e "\nCopying the passwd file to your current directory.\n"
 cp /etc/passwd $PWD
 ```
 - Prints a message about copying.
-- cp /etc/passwd $PWD copies the file /etc/passwd to your current directory. (This file contains user account info on Unix systems.)
+- `cp /etc/passwd $PWD` copies the file `/etc/passwd` to your current directory. (This file contains user account info on Unix systems.)
 
 7. Show updated directory contents:
 
 ```
 echo -e "The files in $PWD are now: \n$(ls)"
 ```
-- Runs ls again to show files now that passwd has been copied.
+- Runs `ls` again to show files now that passwd has been copied.
 
 8. Blank line:
 

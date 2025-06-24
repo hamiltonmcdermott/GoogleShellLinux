@@ -41,7 +41,7 @@ When you type a command like ls or nano in your terminal, Bash (your shell) need
 
 - Bash doesn’t magically know how to run every command.
 - Instead, every time you type a command, Bash looks through all the directories listed in the PATH variable (also called $PATH).
-- The $PATH is just a string containing directory paths, separated by colons (:). For example:
+- The `$PATH` is just a string containing directory paths, separated by colons (:). For example:
 
 ```
 /usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
@@ -66,7 +66,7 @@ $ echo $PATH
 **What do you notice about the output?**
 
 - It’s a “search list” for Bash.
-- You’ll often see folders like `/usr/local/bin, /usr/bin`, /bin—these are standard places where apps/scripts live.
+- You’ll often see folders like `/usr/local/bin, /usr/bin , /bin` —these are standard places where apps/scripts live.
 - Order matters: If two folders in your PATH have programs with the same name, the first one found is run.
 
 2. Adding Custom Commands to PATH
@@ -194,7 +194,7 @@ Comments are lines in your code that explain what the code is doing but are NOT 
 
 - How to write one?
 
-Place a # at the start of the line.
+Place a `#` at the start of the line.
 
 Example:
 
@@ -203,7 +203,7 @@ Example:
 echo "Hello, World!" # This is also a comment (after the command)
 ```
 
-** Why use them?**
+**Why use them?**
 
 - To explain your logic or describe what is happening in pieces of code.
 - Makes your scripts easier to read and maintain.
@@ -222,7 +222,7 @@ then
     <do something>
 fi
 ```
-- fi marks the end of the if block (it's just if spelled backward).
+-`fi ` marks the end of the if block (it's just if spelled backward).
 
 Example:
 
@@ -242,7 +242,7 @@ Answer: Nothing!
 
 **Why?**
 
-5 is not greater than 8, so the condition is false. The code (echo ...) inside the then section does not get executed.
+`5`is not greater than `8`, so the condition is false. The code (echo ...) inside the then section does not get executed.
 
 ### If/Else Syntax
 
@@ -345,8 +345,8 @@ That makes sense.
 
 Shell scripting allows you to perform conditional operations by evaluating expressions inside an if statement. Two common operators for comparing values are:
 
-- = (equal to)
-- != (not equal to)
+-  `=`(equal to)
+- `!=`(not equal to)
 
 Syntax:
 
@@ -363,8 +363,8 @@ fi
 ```
 **How it works?**
 
-- [ $x = $y ] checks if the value of variable x is equal to the value of variable y.
-- [ $x = $y ] checks if the value of variable x is equal to the value of variable y.
+- `[ $x = $y ]`checks if the value of variable `x` is equal to the value of variable `y` .
+
 
 Example:
 

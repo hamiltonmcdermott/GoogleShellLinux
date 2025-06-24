@@ -75,7 +75,7 @@ Suppose you create your own script and want to run it by just typing its name (l
 
 **How to add a folder to your PATH**
 
-Guided Exercise:
+### Guided Exercise:
 
 - Go to home directory:
 
@@ -172,7 +172,7 @@ echo $PATH
 | Check it's permanent           |echo $PATH again after opening a new terminal                  |
 
 
-**Reflection:**
+### Reflection:
 
 Take a moment to reflect:
 

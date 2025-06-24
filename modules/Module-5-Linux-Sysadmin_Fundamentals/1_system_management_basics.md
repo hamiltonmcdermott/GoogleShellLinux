@@ -726,7 +726,7 @@ Common Commands Used
 * * * * *
 
 
-Async Lesson: Installing and Managing Packages on Linux
+Installing and Managing Packages on Linux
 =======================================================
 
 > Note: You learned how to install packages in the first lesson with `cmatrix`. Now, we'll dive deeper into how package management works on Linux, why it's important, and explore more practical uses.

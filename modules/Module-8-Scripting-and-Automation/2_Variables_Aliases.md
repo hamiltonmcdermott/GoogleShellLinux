@@ -54,8 +54,8 @@ lh       # Runs "ls -lah"
 
 **Explanation:**
 
-alias lh='ls -lah' This creates a new alias. Here, lh is a shortcut command you’re defining. Whenever you type lh in your terminal and press Enter, it runs ls -lah instead.
-ls lists directory contents
+  `alias lh='ls -lah'` This creates a new alias. Here, lh is a shortcut command you’re defining. Whenever you type lh in your terminal and press Enter, it runs ls -lah instead.
+`ls` lists directory contents
 
 - `-l` is for "long format" (detailed info)
 - `-a` includes hidden files (those starting with .)
@@ -84,8 +84,8 @@ ls       # Now shows in long format only
 ```
 **Explanation:**
 
-- alias ls='ls -l' This redefines (overwrites) the regular ls command (which by default just lists files/folders in columns). Now, whenever you type ls, it’ll always run ls -l (the long format).
-- ls When you type this, now you’ll see the output from ls -l even if you didn’t add -l yourself.
+- `alias ls='ls -l'` This redefines (overwrites) the regular ls command (which by default just lists files/folders in columns). Now, whenever you type ls, it’ll always run `ls -l`(the long format).
+-`ls` When you type this, now you’ll see the output from  `ls -l` even if you didn’t add -l yourself.
 
 Output should resemble the following"
 
@@ -116,8 +116,8 @@ alias         # 'ls' alias should be missing now
 **Explanation:**
 
 - alias Entering just alias lists all current aliases you have set during this terminal session.
-- You’ll see things like lh='ls -lah', ls='ls -l' (if the above have been set), etc.
-- unalias ls This command removes the alias for ls you created earlier. Now, ls will go back to behaving as it did before.
+- You’ll see things like `lh='ls -lah', ls='ls -l'`(if the above have been set), etc.
+- unalias `ls` This command removes the alias for ls you created earlier. Now, ls will go back to behaving as it did before.
 - alias Running alias again shows the current list. Now, the ls alias should be gone!
 
 ### Are Aliases Persistent?
@@ -201,11 +201,11 @@ Scroll to the bottom (or anywhere you prefer in the file) and add your alias. Fo
 ```
 alias lh='ls -lah'
 ```
-- alias is the keyword for making command shortcuts.
-- lh is the new command you will type to run the alias.
-- 'ls -lah' is the actual command that will run when you type lh.
+- `alias` is the keyword for making command shortcuts.
+- `lh` is the new command you will type to run the alias.
+- `'ls -lah'` is the actual command that will run when you type lh.
 
-'ls -lah' is the actual command that will run when you type lh.
+- `'ls -lah'` is the actual command that will run when you type lh.
 - In nano: Press Ctrl+O to save, then Enter, and Ctrl+X to exit.
 
 4. Save, exit, and reload
@@ -227,7 +227,7 @@ source ~/.bashrc
 ```
 lh
 ```
-- It should run the command you aliased (ls -lah), showing a detailed, human-readable list of files.
+- It should run the command you aliased `ls -lah`, showing a detailed, human-readable list of files.
 
 Recap Table
 
@@ -326,11 +326,11 @@ Creating a Variable:
 my_variable='/etc/passwd'
 ```
 
-- my_variable is the name of the variable you want to create.
-- = assigns your variable a value.
-- '/etc/passwd' is the value that your variable holds.
+- `my_variable` is the name of the variable you want to create.
+- `=` assigns your variable a value.
+- `'/etc/passwd'` is the value that your variable holds.
 
-- No spaces: There cannot be any spaces before or after the = sign. For example, this is incorrect: my_variable = '/etc/passwd'
+- No spaces: There cannot be any spaces before or after the `=` sign. For example, this is incorrect:`my_variable = '/etc/passwd'`
 - Quotes: Only needed if the value includes spaces, otherwise optional for simple strings.
 
 Using a Variable:

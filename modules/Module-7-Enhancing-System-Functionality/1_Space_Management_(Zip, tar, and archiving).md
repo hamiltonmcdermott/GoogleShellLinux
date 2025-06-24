@@ -138,7 +138,7 @@ tar [option(s)] [archive_name] [objects_to_archive]
 
 **Why?**  The .tar extension tells you it's a tar archive.
 
-5.`**/var/log**`
+5. `/var/log`
 
 **What?** This is the directory being backed up (all log files).
 

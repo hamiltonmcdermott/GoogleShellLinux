@@ -118,7 +118,7 @@ alias         # 'ls' alias should be missing now
 - `alias` Entering just alias lists all current aliases you have set during this terminal session.
 - You’ll see things like `lh='ls -lah', ls='ls -l'`(if the above have been set), etc.
 - `unalias ls` This command removes the alias for  `ls` you created earlier. Now,`ls` will go back to behaving as it did before.
-- alias Running alias again shows the current list. Now, the  `ls` alias should be gone!
+-`alias` Running `alias` again shows the current list. Now, the  `ls` alias should be gone!
 
 ### Are Aliases Persistent?
 

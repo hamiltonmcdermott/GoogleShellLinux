@@ -115,9 +115,9 @@ alias         # 'ls' alias should be missing now
 ```
 **Explanation:**
 
-- alias Entering just alias lists all current aliases you have set during this terminal session.
+- `alias` Entering just alias lists all current aliases you have set during this terminal session.
 - You’ll see things like `lh='ls -lah', ls='ls -l'`(if the above have been set), etc.
-- unalias `ls` This command removes the alias for  `ls` you created earlier. Now,`ls` will go back to behaving as it did before.
+- `unalias ls` This command removes the alias for  `ls` you created earlier. Now,`ls` will go back to behaving as it did before.
 - alias Running alias again shows the current list. Now, the  `ls` alias should be gone!
 
 ### Are Aliases Persistent?
@@ -248,16 +248,16 @@ echo "alias rr='source ~/.bashrc'" >> ~/.bashrc && source ~/.bashrc
 ```
 **Explanation:**
 
-- **echo "alias rr='source ~/.bashrc'"**
+- `**echo "alias rr='source ~/.bashrc'"**`
  `echo` ... prints the text inside the quotes to standard output.
 Here, it prints:`alias rr='source ~/.bashrc'` .
 
-- **>> ~/.bashrc**
+- `**>> ~/.bashrc**`
 
-`>>`appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
+ - `>>`appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
 This means the text `alias rr='source ~/.bashrc'` gets added to the end of your .bashrc.
 
--`&&`
+- `&&`
 This is a logical AND. It means "if the previous command succeeded (without errors), then run the next command."
 If appending fails, the next command will NOT run.
 

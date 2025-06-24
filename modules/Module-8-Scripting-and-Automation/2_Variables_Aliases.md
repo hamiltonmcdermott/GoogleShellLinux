@@ -57,10 +57,10 @@ lh       # Runs "ls -lah"
 alias lh='ls -lah' This creates a new alias. Here, lh is a shortcut command you’re defining. Whenever you type lh in your terminal and press Enter, it runs ls -lah instead.
 ls lists directory contents
 
-- -l is for "long format" (detailed info)
-- -a includes hidden files (those starting with .)
-- -h shows file sizes in "human readable" format (e.g., 1K, 234M)
-- lh Actually calls your new alias, so you see the directory listing as if you’d typed ls -lah.
+- `-l` is for "long format" (detailed info)
+- `-a` includes hidden files (those starting with .)
+- `-h` shows file sizes in "human readable" format (e.g., 1K, 234M)
+- `lh`   Actually calls your new alias, so you see the directory listing as if you’d typed ls -lah.
 
 Output should resemble the following:
 
@@ -132,10 +132,10 @@ Aliases are NOT persistent by default.
 **To make an alias persistent (so it’s always available when you open a terminal):**
 
 - Add it to your shell’s configuration file, such as:
-- ~/.bashrc or ~/.bash_profile for Bash
-- ~/.zshrc for Zsh
+-  ~/.bashrc or ~/.bash_profile`for Bash
+-  ~/.zshrc for Zsh
 
-Example: Put this line at the end of your ~/.bashrc:
+Example: Put this line at the end of your  ~/.bashrc:
 
 ```
 alias lh='ls -lah'
@@ -265,11 +265,11 @@ Here, it prints: alias rr='source ~/.bashrc'.
 **>>** appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
 This means the text alias rr='source ~/.bashrc' gets added to the end of your .bashrc.
 
-- &&
+-`&&`
 This is a logical AND. It means "if the previous command succeeded (without errors), then run the next command."
 If appending fails, the next command will NOT run.
 
-- source ~/.bashrc
+-`source ~/.bashrc`
 source executes the commands in .bashrc in your current shell (without starting a new one).
 This reloads your shell configuration so any new aliases, functions, or variables are available immediately in your current session.
 
@@ -282,16 +282,16 @@ If the echo ... >> ~/.bashrc somehow fails (for example, due to lack of permissi
 ```
 rr   # Now runs source ~/.bashrc via your alias
 ```
-- Now that rr has been added and sourced, you can simply run rr and it will reload your Bash configuration.
+- Now that `rr`has been added and sourced, you can simply run rr and it will reload your Bash configuration.
 
-3. Add Another Alias and Source Using Your New rr Alias
+3. Add Another Alias and Source Using Your New `rr` Alias
 
 ```
 echo "alias rm='rm -i'" >> ~/.bashrc && rr
 ```
 
 - This command appends alias rm='rm -i' to your bash configuration file.
-- Again, && rr says: if the append is successful, run rr (which sources your updated .bashrc).
+- Again,`&& rr` says: if the append is successful, run  `rr`(which sources your updated .bashrc).
 
 4. View the Last Few Lines of .bashrc
 
@@ -379,12 +379,12 @@ greeting=Hello, World!
 
 Bash has several built-in (predefined) variables:
 
-- $PWD: Prints your current working directory.
-- $USER: Your current username.
-- $HOME: Your home directory (e.g., /home/alice).
-- $HOSTNAME: The network name of your computer.
-- $MACHTYPE: The OS and CPU type (e.g., x86_64-pc-linux-gnu).
-- $UID: User ID number (e.g., 1000 for most normal users, 0 for root).
+- `$PWD`: Prints your current working directory.
+- `$USER`:Your current username.
+- `$HOME`:Your home directory (e.g., /home/alice).
+- `$HOSTNAME`:The network name of your computer.
+- `$MACHTYPE`: The OS and CPU type (e.g., x86_64-pc-linux-gnu).
+- `$UID`:User ID number (e.g., 1000 for most normal users, 0 for root).
 
 Examples: 
 
@@ -463,11 +463,11 @@ file4
 ```
 Step by step:
 
-- ls outputs a list of files/directories in the current working directory.
+-`ls` outputs a list of files/directories in the current working directory.
 
-- $(ls) runs the ls command, captures its output.
+-`$(ls)` runs the ls command, captures its output.
 
-- Without $(), this would not work; you’d just echo the literal string.
+- Without`$()` , this would not work; you’d just echo the literal string.
 
 **Example 2**
 
@@ -489,12 +489,12 @@ file4
 ```
 Explained:
 
-- -e option for echo:
+-`-e` option for echo:
  Enables interpretation of special characters like \n (newline), \t (tab), etc.
 
-- \n: Inserts a new line after the initial message.
--$(ls): As before, gets the directory listing.
-- $(ls): As before, gets the directory listing.
+- `\n`: Inserts a new line after the initial message.
+- `$(ls)`: As before, gets the directory listing.
+
 
 ## Using Variables in Scripts
 
@@ -631,8 +631,8 @@ echo -e "\nThis is my script.\n"
 ```
 echo -e "The files in $PWD are: \n$(ls)"
 ```
-- $PWD is a shell variable for the "present working directory" (your current directory).
-- $(ls) runs the ls command and substitutes its output here, showing the files in the directory.
+- `$PWD` is a shell variable for the "present working directory" (your current directory).
+- `$(ls)` runs the ls command and substitutes its output here, showing the files in the directory.
 
 6. Copy system passwd file:
 

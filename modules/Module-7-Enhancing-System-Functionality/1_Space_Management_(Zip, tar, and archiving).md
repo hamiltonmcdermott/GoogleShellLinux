@@ -84,14 +84,14 @@ Case Study: [Hurricane Michael & Tyndall Air Force Base](<https://www.washington
 
 ### Commonly used tar options
 
-- c : Create a new archive
-- x : Extract files from an archive
-- v : Verbose (shows process)
-- f : Use archive file (must be followed by the filename)
-- z : Compress through gzip
-- j : Compress through bzip2
-- J : Compress through xz
-- t : List contents of archive
+- `c`: Create a new archive
+- `x`: Extract files from an archive
+- `v`: Verbose (shows process)
+- `f`: Use archive file (must be followed by the filename)
+- `z`: Compress through gzip
+- `j`: Compress through bzip2
+- `J`: Compress through xz
+- `t`: List contents of archive
 
 
 ---
@@ -116,7 +116,7 @@ tar [option(s)] [archive_name] [objects_to_archive]
 
 **What?** Allows you to run the command as an administrator.
 
-**Why?** /var/log contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
+**Why?** `/var/log` contains system files. You need higher privileges to back them up. This prevents unauthorized users from copying sensitive system data.
 
 2. **tar**
 
@@ -126,11 +126,11 @@ tar [option(s)] [archive_name] [objects_to_archive]
 
 3. **Options**
 
-c: Create a new archive (we always need this to make a backup).
+- `c`: Create a new archive (we always need this to make a backup).
 
-v: Verbose mode. Lists files being archived on the screen. Not required, but helpful for checking.
+- `v`: Verbose mode. Lists files being archived on the screen. Not required, but helpful for checking.
 
-f: Use this archive file (the next word must be the name of your new archive).
+-  `f`: Use this archive file (the next word must be the name of your new archive).
 
 4. **2018-10-11-hurricane-backup.tar**
 
@@ -138,7 +138,7 @@ f: Use this archive file (the next word must be the name of your new archive).
 
 **Why?**  The .tar extension tells you it's a tar archive.
 
-5. **/var/log**
+5.`**/var/log**`
 
 **What?** This is the directory being backed up (all log files).
 
@@ -205,16 +205,16 @@ You see file permissions, owners, sizes, dates, and file names.
 
 ### What is gzip ?
 
--  gzip is a command-line utility used to compress files, often combined with tar archives to make file storage and transfer more efficient. Compressed tar archives typically have a .tar.gz or .tgz extension.
+- `gzip`  is a command-line utility used to compress files, often combined with tar archives to make file storage and transfer more efficient. Compressed tar archives typically have a .tar.gz or .tgz extension.
 
 #### Managing Archive Storage
 
  - Compression Algorithms:
 
-gzip: Fast, decent compression (.tar.gz)
-bzip2: Higher compression, slower (.tar.bz2)
-xz: Highest compression, slowest (.tar.xz)
-zip: Widely supported, suitable for file exchange.
+`gzip`: Fast, decent compression (.tar.gz)
+`bzip2`:Higher compression, slower (.tar.bz2)
+`x`: Highest compression, slowest (.tar.xz)
+`zip`: Widely supported, suitable for file exchange.
 
 **Note** This module will focus on gzip
 
@@ -272,8 +272,8 @@ The tar command can also extract, decompressing with the z flag.
 sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 ```
 
-- x: Extract files from archive
-- zvvf: As above
+- `x`: Extract files from archive
+- `zvvf`: As above
 
 ---
 
@@ -348,10 +348,10 @@ drwxr-xr-x root/root         0 2019-05-09 17:29 backups/neurology/
 ```
 **Explanation of Syntax:**
 
-t — list the archive’s contents
-vv — show extra detailed (verbose) output
-f — specify filename of the archive
-| less — page through the output for easy reading
+- `t`- list the archive’s contents
+- `vv`- show extra detailed (verbose) output
+-  `f`- specify filename of the archive
+- `| less`-page through the output for easy reading
 
 - If the archive cannot be found, you will see:
 ```
@@ -369,11 +369,11 @@ tar xvvf 10May2019-235536-0700.tar -C restored_emails --wildcards "*.csv"
 ```
 Explanation of Syntax:
 
-x — extract files from the archive
-vv — extra verbose output
-f — specifies the archive filename
--C restored_emails — extracts into the restored_emails directory
---wildcards "*.csv" — only extract files ending in .csv
+- `x`— extract files from the archive
+- `vv`— extra verbose output
+- `f`— specifies the archive filename
+- `-C` restored_emails — extracts into the restored_emails directory
+- `--wildcards "*.csv"`— only extract files ending in .csv
 
 - Verify the Extracted Files
 ```

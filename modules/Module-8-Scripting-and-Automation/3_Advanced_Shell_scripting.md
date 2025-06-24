@@ -33,7 +33,7 @@ By the end of this module, you should be able to:
 
 ## The PATH Variable & Custom Commands
 
-1. What is the PATH Variable?
+1. **What is the PATH Variable?**
 
 When you type a command like ls or nano in your terminal, Bash (your shell) needs to know where the program for that command actually lives on your computer. The PATH variable tells Bash which directories to look in, and in what order.
 
@@ -69,7 +69,7 @@ $ echo $PATH
 - You’ll often see folders like `/usr/local/bin, /usr/bin , /bin` —these are standard places where apps/scripts live.
 - Order matters: If two folders in your PATH have programs with the same name, the first one found is run.
 
-2. Adding Custom Commands to PATH
+2. **Adding Custom Commands to PATH**
 
 Suppose you create your own script and want to run it by just typing its name (like sys_info.sh), instead of having to type the full path every time.
 
@@ -122,13 +122,13 @@ sys_info.sh
 # (Make sure it's executable: chmod +x my_scripts/sys_info.sh)
 ```
 
-3. Making PATH Changes Permanent
+3. **Making PATH Changes Permanent**
 
 If you just do `PATH=$PATH:/home/$(whoami)/my_scripts`,it only lasts for your current terminal session. When you close and open the terminal again, it goes back to the default.
 
-How do you make changes to your PATH permanent?
+**How do you make changes to your PATH permanent?**
 
-Best Practice:
+**Best Practice:**
 
 Always back up your Bash config before editing it:
 
@@ -154,7 +154,7 @@ source ~/.bashrc
 ```
 - This re-reads your ~/.bashrc file, applying the new PATH immediately.
 
-Verify:
+**Verify:**
 
 ```
 echo $PATH
@@ -192,7 +192,7 @@ Write your insights briefly in your Class Notes document.
 
 Comments are lines in your code that explain what the code is doing but are NOT run by the computer.
 
-- How to write one?
+- **How to write one?**
 
 Place a `#` at the start of the line.
 
@@ -210,7 +210,7 @@ echo "Hello, World!" # This is also a comment (after the command)
 
 ### Basic if Syntax
 
-- Purpose:
+- **Purpose:**
 
 if statements let you run certain commands only if some "test" or condition is true.
 
@@ -238,7 +238,7 @@ fi
 
   **What does this script output?**
 
-Answer: Nothing!
+- Answer: Nothing!
 
 **Why?**
 
@@ -275,7 +275,7 @@ fi
 ```
 That is correct!
 ```
-- Knowledge Check: What if you replace`-gt` with`-lt` ?
+- **Knowledge Check: What if you replace`-gt` with`-lt` ?**
 
 ```
 if [ 5 -lt 4 ]

@@ -239,7 +239,7 @@ Why Do We Do This?
 - Permanency: Aliases set directly in the terminal are lost after you close the terminal. Putting them in .bashrc means they're always available every time a new shell session starts.
 - Convenience: Saves time and avoids typing long commands over and over.
 
-## Add Aliases Quickly with echo and &&
+## Add Aliases Quickly with `echo` and `&&`
 
 1. Adding a New Alias and Reloading Automatically
 
@@ -265,7 +265,7 @@ If appending fails, the next command will NOT run.
 source executes the commands in .bashrc in your current shell (without starting a new one).
 This reloads your shell configuration so any new aliases, functions, or variables are available immediately in your current session.
 
-**Why use && here?**
+**Why use   `&&` here?**
 
 If the`echo ... >> ~/.bashrc` somehow fails (for example, due to lack of permissions or disk space), you would not want to reload (source) a possibly corrupted or unchanged Bash configuration file. `&&`  ensures you only run  `source ~/.bashrc`  if the preceding step succeeded.
 
@@ -422,11 +422,11 @@ Summary Table:
 | Local          |Current shell only              |myvar=5            |
 | Environment    |Current shell + child processes |export MYVAR=5     |
 
-### Command Expansion with $()
+### Command Expansion with  `$()`
 
-Command expansion allows you to run a command and insert (“expand to”) its output right into another command or variable. In Bash, this is done with $(...).
+Command expansion allows you to run a command and insert (“expand to”) its output right into another command or variable. In Bash, this is done with  `$(...)`.
 
-**Why use $()?**
+**Why use  `$()` ?**
 
 - You want to use the output of a command as part of another command.
 - It makes scripts more dynamic and avoids manual copying of outputs.

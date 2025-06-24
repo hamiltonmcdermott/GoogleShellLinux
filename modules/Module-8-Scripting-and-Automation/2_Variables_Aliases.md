@@ -54,7 +54,7 @@ lh       # Runs "ls -lah"
 
 **Explanation:**
 
-  `alias lh='ls -lah'` This creates a new alias. Here, lh is a shortcut command you’re defining. Whenever you type lh in your terminal and press Enter, it runs ls -lah instead.
+  `alias lh='ls -lah'` This creates a new alias. Here,`lh` is a shortcut command you’re defining. Whenever you type `lh`  in your terminal and press Enter, it runs `ls -lah` instead.
 `ls` lists directory contents
 
 - `-l` is for "long format" (detailed info)
@@ -102,7 +102,7 @@ alias lh='ls -lah'
 ```
 
 Warning:
-Overwriting built-in commands like this can be confusing if you forget, because ls won’t behave the usual way until you remove the alias.
+Overwriting built-in commands like this can be confusing if you forget, because `ls` won’t behave the usual way until you remove the `alias`.
 
 3. List and Remove Aliases
 
@@ -117,8 +117,8 @@ alias         # 'ls' alias should be missing now
 
 - alias Entering just alias lists all current aliases you have set during this terminal session.
 - You’ll see things like `lh='ls -lah', ls='ls -l'`(if the above have been set), etc.
-- unalias `ls` This command removes the alias for ls you created earlier. Now, ls will go back to behaving as it did before.
-- alias Running alias again shows the current list. Now, the ls alias should be gone!
+- unalias `ls` This command removes the alias for  `ls` you created earlier. Now,`ls` will go back to behaving as it did before.
+- alias Running alias again shows the current list. Now, the  `ls` alias should be gone!
 
 ### Are Aliases Persistent?
 

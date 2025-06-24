@@ -124,7 +124,7 @@ sys_info.sh
 
 3. Making PATH Changes Permanent
 
-If you just do PATH=$PATH:/home/$(whoami)/my_scripts, it only lasts for your current terminal session. When you close and open the terminal again, it goes back to the default.
+If you just do `PATH=$PATH:/home/$(whoami)/my_scripts`,it only lasts for your current terminal session. When you close and open the terminal again, it goes back to the default.
 
 How do you make changes to your PATH permanent?
 

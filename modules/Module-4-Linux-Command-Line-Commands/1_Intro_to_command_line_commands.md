@@ -217,6 +217,10 @@ What you should see:
 Cyber is Cool
 ```
 
+> **Pro Tip:**  
+> Try pushing the up arrow on your keyboard, notice that it will bring back up your previous command.  Keep pushing it and you will see all of your previous commands.  This is a great trick which can be helpful if you need to rerun a previously ran command!
+
+
 * * * * *
 
 ### 2️⃣ Find Out Where You Are: Printing the Working Directory

@@ -63,7 +63,7 @@ You’ll be using file preview commands to do this efficiently:
 ---
 
 
-## Guided Scenario: Using Preview Commands
+## Guided Lesson - Using Preview Commands
 
 In this activity, you'll play the role of a security analyst at ACME Corp. Your manager gives you access to a folder called `evidence_directory` that contains four files: `File1`, `File2`, `File3`, and `File4`. Only one of these is actually an access log. Your job is to use file preview commands to identify the access log and extract important details from it.
 
@@ -220,7 +220,7 @@ Look for activity like:
 **Next Steps:**  
 You’ll now use file preview commands to investigate possible evidence of Candy Corp’s rogue employees. Try each new command, and update your Class Notes with syntax and what you learned.
 
-## Activity: Oh Henry, What Did You Do?
+## Guided Lesson - Oh Henry, What Did You Do?
 
 You're continuing your role as a security analyst at Candy Corp, investigating insider threats. Your manager has pulled files from two suspected employees, Henry and Ruth, and wants you to check if these files contain any readable, useful evidence. Some files may just be gibberish, but others could hold critical secrets.
 
@@ -837,7 +837,7 @@ Try changing the parameter to display different numbers of lines.
 
 * * * * *
 
- Activity: Practice Options
+ Guided Lessons - Practice Options
 --------------------------------
 
 Scenario: You are a security analyst at ACME Corp. Your manager wants you to help clean up server files, but you must be sure not to delete anything needed for future investigations.
@@ -927,8 +927,7 @@ Add what you learned about the `wc` command and its options to your Class Notes.
 
 ➡️ Move on to the next activity, where you'll use these skills to uncover more clues in the investigation!
 
-# Activity: Learn New Commands
-
+# Guided Lesson - Learn New Commands
 Continue your journey as a security analyst at Candy Corp! The company has experienced a network attack targeting its websites, and your task is to analyze website logs to determine which site was hit the hardest.
 
 ---

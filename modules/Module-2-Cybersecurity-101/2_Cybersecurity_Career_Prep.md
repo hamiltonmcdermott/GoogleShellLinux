@@ -68,7 +68,7 @@ Here are just a small subsection of options you can pursue:
 
 ---
 
-## Activity: Cybersecurity Careers Research
+## Guided Lesson - Cybersecurity Careers Research
 
 Before you can chart your path into cybersecurity, it helps to see what the real-world map looks like. Job postings are more than just ads—they’re snapshots of industry demand, showing you what skills, certifications, and experiences employers are looking for right now. Whether you’re just starting out or pivoting from another field, exploring these listings gives you insight into what’s possible and what’s expected.
 
@@ -304,7 +304,7 @@ After building your base, you’ll have the chance to pursue advanced or special
 
 
 
-### Activity: Certifications and Careers
+### Guided Lesson - Certifications and Careers
 
 Before you can decide which certification to pursue next, it helps to see what employers are actually asking for. While industry guides and roadmaps offer great overviews, job listings give you real-time insight into what skills and certifications are in demand right now. This activity puts you in the role of a career researcher—digging through current postings to uncover trends, preferences, and expectations across the cybersecurity job market.
 
@@ -335,7 +335,7 @@ From the results, select five InfoSec positions.
 
 ---
 
-### Activity: Find a Certification Pathway 
+### Guided Lesson - Find a Certification Pathway 
 
 Now that you’ve explored entry-level certifications and seen how they align with real job postings, it’s time to look ahead. As you gain experience and begin to specialize, advanced and domain-specific certifications can help you sharpen your expertise and signal your growth to employers. Whether your path leads toward leadership, deep technical specialization, or a unique industry like healthcare or privacy, choosing the right certification can be a strategic step toward your ideal role.
 
@@ -420,7 +420,7 @@ Examples of softskills include:
 
 20. **Storytelling** - Explaining a breach or risk scenario isn’t just about dumping data—it’s about telling a clear, compelling story that helps others understand impact, urgency, and solutions. Storytelling helps you influence, educate, and lead.
 
-### Activity: Translating your skills to cybersecurity
+### Guided Lesson - Translating your skills to cybersecurity
 
 One of the most powerful tools you already possess is your experience. Whether you’ve worked in hospitality, education, retail, healthcare, or tech, your past roles have helped you develop soft skills. Things like communication, attention to detail, and critical thinking—that are directly applicable in cybersecurity. Before you dive deeper into certifications or specializations, it’s important to step back and recognize the value you already bring to the table.
 
@@ -482,7 +482,7 @@ Whether you’re contributing to a Discord thread, teaming up for a Capture the 
 
 So take what you’ve learned today and make it real. Choose one or two networking opportunities that feel natural to you, and make a move. Reach out. Join the discussion. Ask a question. The cybersecurity world is vast, but it’s also welcoming, and it’s waiting to meet you.
 
-### Activity: Finding Your Cybersecurity Network
+### Guided Lesson - Finding Your Cybersecurity Network
 
 To help build this out, let's research some local opportunities for networking.
 
@@ -623,7 +623,7 @@ Keep in mind the following as you review your profile:
 14. **Join Cybersecurity Groups** - Participate in LinkedIn groups like “Cybersecurity Career Network” or “Women in Cybersecurity” to expand your exposure and connections.
 15. **Featured Section for Content** - Use this section to highlight major posts, certificates, or personal work (like blogs or walkthroughs). It quickly showcases your credibility.
 
-### Activity: Building your Cyber-Ready LinkedIn Profile
+### Guided Lesson - Building your Cyber-Ready LinkedIn Profile
 
 Your LinkedIn profile is often your first impression in the cybersecurity world—and unlike a resume, it’s public, searchable, and always working for you. Whether you’re networking, applying for jobs, or simply exploring the field, a well-crafted profile can connect you with mentors, recruiters, and professional communities that accelerate your growth. This is your opportunity to tell your story: not just where you’ve been, but who you’re becoming.
 

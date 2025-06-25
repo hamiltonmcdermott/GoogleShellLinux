@@ -211,7 +211,7 @@ Done! Your automated task is now scheduled.
 
 ---
 
-### Activity: Schedule Simple Cronjobs
+### Guided Lesson - Schedule Simple Cronjobs
 
 Scenario:
 
@@ -460,7 +460,7 @@ b. If you removed the extension, update your crontab (using crontab -e):
 ---
 
 
-### Activity - Introductions to scripts
+### Guided Lesson - Introductions to scripts
 
 Welcome to your first hands-on scripting activity! In this exercise, you'll step into the role of a junior administrator at Rezifp Pharma Inc., a company dedicated to keeping patient data secure and its networks protected.
 
@@ -487,7 +487,7 @@ Welcome to your first hands-on scripting activity! In this exercise, you'll step
 
 ---
 
-### Solution - - Introductions to scripts
+### Solution - Introductions to scripts
 
 1. Create a directory to hold your scripts in ~/Security_scripts. Then, move into this directory.
  Run the following command

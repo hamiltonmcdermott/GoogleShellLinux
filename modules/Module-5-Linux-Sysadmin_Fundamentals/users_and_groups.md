@@ -297,7 +297,7 @@ Next Steps
 
 * * * * *
 
-Activity: Sudo Wrestling
+Guided Lesson - Sudo Wrestling
 ========================
 
 In this activity, you will investigate and secure Linux sudo privileges---key for any sysadmin. You'll check user permissions, identify if the system is vulnerable to the `sudo less` exploit, and lock down sudo access.
@@ -1063,10 +1063,10 @@ Summary Table of Key Commands and Concepts
 | `adduser <name>` | Create a new user with a home directory, prompts for details. |
 | `addgroup <name>` | Create a new group. |
 | `usermod -L <user>` | Lock an account (disable login). |
-| `usermod -G <group(s)> |  |
+| `usermod -G <group(s)>` |  |
 
 
-Activity: Users and Groups Audit & Remediation
+Guided Lesson - Users and Groups Audit & Remediation
 ==============================================
 
 Scenario

@@ -186,7 +186,7 @@ Here are some of the commands you’ll use:
 
 ---
 
-## Step-by-Step: Hands-On Scenario
+## Guided Lesson - Hands-On Scenario
 
 Imagine you’re a security analyst at **ACME Corp**. Your manager has assigned you to investigate suspicious activity and asks you to organize your work using only the terminal (no GUI).  
 Your tasks:
@@ -462,7 +462,7 @@ Self-Reflection Activity
 
 If you have trouble, search for the command or post a question in your help forum. Get ready to put together these skills to begin your investigation into the rogue employee at Candy Corp!
 
-## Activity: Take Five and Practice the Command Line
+## Guided Lesson - Take Five and Practice the Command Line
 
 Now it's your turn to put your new command line skills to work! In this scenario, you are acting as a security analyst at **Candy Corp**, investigating possible data leaks to a competitor called Sugar Corp.
 
@@ -642,7 +642,7 @@ to jump right to where you need to be.
 
 * * * * *
 
-Activity: Practicing Absolute and Relative Paths
+Guided Lesson - Practicing Absolute and Relative Paths
 ------------------------------------------------
 
 Scenario: You're a security analyst at ACME Corp. Your manager asks you to create additional evidence files in specific folders. You'll need to use both relative and absolute paths.
@@ -790,7 +790,7 @@ Both commands work with absolute and relative paths.
 
 * * * * *
 
-Activity: Move and Copy Practice
+Guided Lesson - Move and Copy Practice
 --------------------------------
 
 Scenario continues: Your manager wants you to move and copy files for your investigation.
@@ -869,7 +869,7 @@ Summary of Key Concepts
 In the next activity, you'll continue preparing evidence as you investigate the suspected rogue employee at Candy Corp. Be sure to update your Class Notes with any new commands and concepts before continuing!
 
 
-## Activity: Find your Milky Way
+## Guided Lesson - Find your Milky Way
 
 You're still a security analyst at **Candy Corp**, continuing your investigation into employees possibly selling secret recipes to Sugar Corp. Now, your manager suspects a second employee is involved and needs you to prepare evidence directories and organize files for both employees.
 

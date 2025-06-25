@@ -361,7 +361,7 @@ Your task:
 Next up: Get ready to use the `find` command in a hands-on activity---locate a secret Candy recipe hidden somewhere in Candy Corp's enormous file system!
 
 
-# Activity: find Your Way
+# Student Activity - find Your Way
 
 Continue your journey as a security analyst at Candy Corp! This time, you're investigating the PeanutButtery.net server, which was targeted because Henry hid a secret, revolutionary candy recipe somewhere in the file system. Your mission: **uncover the hidden recipes using your command-line search skills**.
 
@@ -624,7 +624,7 @@ Goal: Prove (or disprove) that Sally Stealer logged in and made a transfer on Ma
 
 * * * * *
 
-# Activity: Secret Ingredient Sleuthing with `grep`
+# Guided Lesson - Secret Ingredient Sleuthing with `grep`
 
 Continue your investigation as a security analyst for Candy Corp! Even though Sugar Corp may have stolen some secret recipes, they can't produce the candy without a rare plant---**guavaberries**---which only Candy Corp can access. Your manager wants to know **which secret recipes include guavaberries** in the ingredients list.
 
@@ -826,7 +826,7 @@ Feel free to experiment:
 
 You're now ready for the grand finale—using all your new command-line superpowers to help Candy Corp assemble irrefutable evidence for the authorities!
 
-# Activity: Gather Evidence with Command-Line Automation
+# Student Activity - Gather Evidence with Command-Line Automation
 
 Your investigation at Candy Corp is reaching its conclusion! The company is ready to send evidence to the authorities to prove that Sugar Corp is guilty of cyber crime. Your task is to collect several pieces of digital evidence—using only the command line—that clearly demonstrate Sugar’s wrongdoing.
 

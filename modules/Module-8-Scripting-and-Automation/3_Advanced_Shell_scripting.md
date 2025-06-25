@@ -752,7 +752,7 @@ for host in "${hosts[@]}"; do
 
 
 
-## Script Along
+## Guided Lesson - Script Along
 
 Create the Script File
 

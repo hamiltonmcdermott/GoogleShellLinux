@@ -201,7 +201,7 @@ Mathematically, password strength comes down to entropy - a measure of unpredict
 
 The intersection of math and psychology is where most security breakdowns occur. Systems can enforce complexity and length, but they can’t control for the patterns people fall back on when they’re in a rush or under stress. That’s why understanding how John the Ripper and other tools exploit those tendencies is so important: it teaches you to think like an attacker while defending like a strategist. You’ll begin to see that password security isn’t just a technical issue—it’s a deeply human one, built on the tension between convenience and unpredictability.
 
-### Activity - John the Ripper
+### Guided Lesson - John the Ripper
 
 Now that you understand how passwords are stored, reused, and eventually targeted, it’s time to step into the attacker’s shoes and see how password cracking works in practice. In this activity, you’ll use `John the Ripper` to simulate real-world attacks on test user accounts with intentionally weak passwords. You’ll learn how to prepare the system, extract password hashes using the unshadow command, and launch cracking attempts using both default and custom wordlists. The goal isn’t just to break passwords—it’s to see how fast common choices fall apart when put under pressure.
 
@@ -274,7 +274,7 @@ At its core, Bash scripting lets you interact directly with the system’s files
 
 In this section, you’ll write your first auditing script—starting with simple output and building toward meaningful logic. Along the way, you’ll learn how to interpret password aging fields, use system commands in context, and build scripts that could easily become part of a real-world security toolkit. The goal isn’t to memorize syntax—it’s to develop the instincts of someone who doesn’t wait for problems, but hunts for them.
 
-#### Activity: Create a bash script to audit password ages
+#### Guided Lesson - Create a bash script to audit password ages
 
 Now we are going to create a script that will scan all real users (With a UID > 1000), display the aging policy per user, and flagging any accounts that have no expiration or allow instant changes.
 
@@ -398,7 +398,7 @@ A secure user account has strong authentication, minimal privileges, proper expi
 - Account creation and removal are documented in change control logs
 ---
 
-### Activity: Creating Secure Users and Locking Down System Accounts
+### Guided Lesson - Creating Secure Users and Locking Down System Accounts
 
 Creating a user on a Linux system isn’t just about adding a name. It’s about establishing a secure entry point. Whether you’re onboarding a new team member or configuring a service account, the way you structure and secure user accounts can make the difference between a hardened system and a potential breach. In this activity, you’ll learn how to create a secure human user with strong defaults, and how to lock down system or service accounts that shouldn’t be able to log in interactively. The goal is simple: ensure every account has only the access it needs and nothing more.
 
@@ -518,7 +518,7 @@ These practices cover password security, user behavior, system access, logging, 
 - Maintain configuration documentation and change logs
 
 ⸻
-#### Activity: Policy Implementation through `/etc/login.defs`
+#### Guided Lesson - Policy Implementation through `/etc/login.defs`
 
 While user-level settings are important, real security begins with system-wide policy enforcement. The `/etc/login.defs` file controls global authentication defaults for all users—making it the perfect place to harden your system’s password behavior. With just a few lines, you can define how long passwords stay valid, how soon they can be changed, and how strong they need to be. This ensures every new user account inherits a secure baseline, reducing the need for case-by-case configuration. 
 
@@ -596,7 +596,7 @@ Now that you’ve implemented system-wide password and authentication policies, 
 
 What makes Lynis powerful is its simplicity: no GUI, no overhead, just fast, scriptable audits with detailed output. It checks categories like user account management, authentication, logging, kernel settings, and more—flagging what’s secure, what’s suspicious, and what needs attention. After running a scan, Lynis provides a hardening score, lists of suggestions, and logs that you can review, export, or even automate into your security routine.
 
-### Activity: Auditing with Lynis
+### Guided Lesson - Auditing with Lynis
 
 In this activity, you’ll run a full system audit using Lynis to evaluate how well your current security configurations align with best practices. This isn’t just about finding obvious flaws. It’s about uncovering hidden gaps, weak policies, and misconfigurations that might not be immediately visible. By the end of the scan, you’ll have a prioritized list of suggestions tailored to your system, along with a hardening score that reflects your current security posture. Think of it as a professional-grade second opinion on everything you’ve implemented so far.
 

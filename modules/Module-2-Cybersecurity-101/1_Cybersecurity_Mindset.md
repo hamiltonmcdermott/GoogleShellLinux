@@ -105,7 +105,7 @@ This kind of thinking doesn’t come naturally to most people—it has to be dev
 
 Let's continue thinking like cybersecurity professionals:
 
-### Activity: Threat Assessments
+### Student Activity - Threat Assessments
 
 Choose three different technologies or digital tools you use regularly (e.g., your smartphone, email account, home Wi-Fi network, smart speaker, etc.).
 
@@ -235,7 +235,7 @@ This next activity will help you develop that "security mindset." By putting you
 
 * * * * *
 
-### Activity: The Unattended iPhone
+### Student Activity - The Unattended iPhone
 
 !Picture of a thief Stealing a phone
 

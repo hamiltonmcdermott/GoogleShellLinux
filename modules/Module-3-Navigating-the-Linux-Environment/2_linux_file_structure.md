@@ -12,6 +12,16 @@ In this lesson, we’ll introduce you to two essential Linux commands—cd (chan
 
 * * * * *
 
+## Getting Started
+
+1. Make sure you have your **Cloud Shell** or other terminal environment ready.
+2. Open your **Class Notes** 
+3. Work through each activity, trying commands on your own. Record what you learn or notice.
+
+
+---
+
+
 Section 1: Understanding Basic Navigation Commands
 --------------------------------------------------
 

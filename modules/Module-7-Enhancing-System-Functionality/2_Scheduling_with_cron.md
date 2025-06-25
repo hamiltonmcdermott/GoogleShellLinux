@@ -26,7 +26,7 @@ System administration tasks such as performing backups and checking logs must be
 Backups are only useful if they reflect the latest data.
 System health checks are only informative if they’re up to date.
 
-**Reflect:**
+### Reflect:
 
 Can you think of a task in your daily life or work that would be easier if it were automated?
 
@@ -92,7 +92,7 @@ Rather than repeating these tasks by hand, you can automate them using a tool ca
 - The system administrator (root) also has a crontab—with higher privileges and higher risk.
 
 **Warning!**
-You should never edit crontab files directly in /var/spool/cron—use only the crontab command to make changes. Editing files directly can break the cron service.
+You should never edit crontab files directly in `/var/spool/cron`—use only the crontab command to make changes. Editing files directly can break the cron service.
 
 ---
 
@@ -158,12 +158,12 @@ When you open a new crontab, you'll see a section with:
 
 Each field stands for:
 
-- **m**: Minute (0–59)
-- **h:** Hour (0–23)
-- **dom:** Day of Month (1–31)
-- **mon:** Month (1–12)
-- **dow:** Day of Week (0–6, 0=Sunday)
-- **command:** The command to run
+- `m`: Minute (0–59)
+- `h`: Hour (0–23)
+- `dom`: Day of Month (1–31)
+- `mon`: Month (1–12)
+- `dow`:Day of Week (0–6, 0=Sunday)
+- `command`: The command to run
 
 Example:
 
@@ -201,7 +201,7 @@ Deletes everything in your Downloads every Saturday at 11 PM.
 3. Copy and Insert into Crontab
 
 - Copy the generated cronjob line.
-- Paste it into your crontab file with crontab -e in your terminal.
+- Paste it into your crontab file with  `crontab -e`  in your terminal.
 
 ![A screenshot shows the newly generated cronjob ready to be copied.](/modules/Module-7-Enhancing-System-Functionality/Images/11.png)
 
@@ -236,9 +236,9 @@ As always, record every command you use and your reasoning in your Class Notes.
 
 Completing this activity required the following steps:
 
-- Using systemctl to verify that the cron daemon is installed and running.
-- Using  crontab -l to inspect user crontab and verify its validity.
-- Using  crontab -e to edit user crontab files
+- Using `systemctl` to verify that the cron daemon is installed and running.
+- Using `crontab -l` to inspect user crontab and verify its validity.
+- Using `crontab -e` to edit user crontab files
 
 1. Check cron is running:
 
@@ -310,8 +310,8 @@ c. Add this as the first line:
 ```
 **Explaination:**
 
-- #! (shebang) tells your system this is a script.
-- /bin/bash is the interpreter to run it.
+- `#!`(shebang) tells your system this is a script.
+- `/bin/bash` is the interpreter to run it.
 
 d.  Add the crontab commands from earlier:
 
@@ -339,10 +339,11 @@ You should see:
 
 Meaning:
 
--rw-rw-r-- means Not Executable (no x shown).
-rw-: read/write for owner
-rw-: read/write for group
-r--: read for others
+- `-rw-rw-r--` means Not Executable (no x shown).
+- `rw-`: read/write for owner
+- `rw-`: read/write for group
+- `r--`: read for others
+
 Key Point: If there’s no x in these permissions, the file cannot be executed as a script!
 
 b. Make it executable:
@@ -351,7 +352,7 @@ b. Make it executable:
 chmod +x cleanup_downloads.sh
 ls -l
 ```
-- chmod +x cleanup_downloads.sh: Adds execute permission.
+- `chmod +x cleanup_downloads.sh`: Adds execute permission.
 
 Entry changes to show x:
 
@@ -360,9 +361,9 @@ Entry changes to show x:
 ```
 
  - Now you see x in the permissions:
-rwx: read, write, execute for owner
-rwx: read, write, execute for group
-r-x: read, execute for others
+ `rwx`: read, write, execute for owner
+ `rwx`: read, write, execute for group
+ `r-x`: read, execute for others
 
 4. Creating Dummy Files to Test
 
@@ -380,7 +381,7 @@ touch doctors10.docx doctors11.docx
 touch patients20.txt patients44.txt
 ```
 
-- touch <filename> creates empty files.
+- `touch <filename>`-creates empty files.
 You now have:
 2 PDFs
 2 DOCX files
@@ -398,11 +399,11 @@ b. Run your script (needs sudo, because target dirs are protected):
 ```
 sudo ./cleanup_downloads.sh
 ```
-- sudo is needed because script is moving files into protected system directories.
+- `sudo`  is needed because script is moving files into protected system directories.
 
 **Note:**
 
-If you get an error like mv: target '/usr/share/doctors' is not a directory, create the directories:
+If you get an error like  `mv: target '/usr/share/doctors'` is not a directory, create the directories:
 
 ```
 sudo mkdir -p /usr/share/{doctors,patients,treatments}
@@ -436,8 +437,8 @@ b. Add this line to run your script every day at 6 pm:
 
 Explaination:
 
-- 0 18 * * * = At 6:00 PM every day
-- ~/Documents/custom_scripts/cleanup_downloads.sh = Run the script
+- `0 18 * * *`= At 6:00 PM every day
+- `~/Documents/custom_scripts/cleanup_downloads.sh`= Run the script
 
 Benefit: Your entire organization/move process is scheduled automatically and kept clean daily—no need to repeat move commands in cron!
 

@@ -54,13 +54,13 @@ lh       # Runs "ls -lah"
 
 **Explanation:**
 
-alias lh='ls -lah' This creates a new alias. Here, lh is a shortcut command you’re defining. Whenever you type lh in your terminal and press Enter, it runs ls -lah instead.
-ls lists directory contents
+  `alias lh='ls -lah'` This creates a new alias. Here,`lh` is a shortcut command you’re defining. Whenever you type `lh`  in your terminal and press Enter, it runs `ls -lah` instead.
+`ls` lists directory contents
 
-- -l is for "long format" (detailed info)
-- -a includes hidden files (those starting with .)
-- -h shows file sizes in "human readable" format (e.g., 1K, 234M)
-- lh Actually calls your new alias, so you see the directory listing as if you’d typed ls -lah.
+- `-l` is for "long format" (detailed info)
+- `-a` includes hidden files (those starting with .)
+- `-h` shows file sizes in "human readable" format (e.g., 1K, 234M)
+- `lh`   Actually calls your new alias, so you see the directory listing as if you’d typed  `ls -lah`.
 
 Output should resemble the following:
 
@@ -84,8 +84,8 @@ ls       # Now shows in long format only
 ```
 **Explanation:**
 
-- alias ls='ls -l' This redefines (overwrites) the regular ls command (which by default just lists files/folders in columns). Now, whenever you type ls, it’ll always run ls -l (the long format).
-- ls When you type this, now you’ll see the output from ls -l even if you didn’t add -l yourself.
+- `alias ls='ls -l'` This redefines (overwrites) the regular ls command (which by default just lists files/folders in columns). Now, whenever you type ls, it’ll always run `ls -l`(the long format).
+-`ls` When you type this, now you’ll see the output from  `ls -l` even if you didn’t add `-l` yourself.
 
 Output should resemble the following"
 
@@ -102,7 +102,7 @@ alias lh='ls -lah'
 ```
 
 Warning:
-Overwriting built-in commands like this can be confusing if you forget, because ls won’t behave the usual way until you remove the alias.
+Overwriting built-in commands like this can be confusing if you forget, because `ls` won’t behave the usual way until you remove the `alias`.
 
 3. List and Remove Aliases
 
@@ -115,10 +115,10 @@ alias         # 'ls' alias should be missing now
 ```
 **Explanation:**
 
-- alias Entering just alias lists all current aliases you have set during this terminal session.
-- You’ll see things like lh='ls -lah', ls='ls -l' (if the above have been set), etc.
-- unalias ls This command removes the alias for ls you created earlier. Now, ls will go back to behaving as it did before.
-- alias Running alias again shows the current list. Now, the ls alias should be gone!
+- `alias` Entering just alias lists all current aliases you have set during this terminal session.
+- You’ll see things like `lh='ls -lah', ls='ls -l'`(if the above have been set), etc.
+- `unalias ls` This command removes the alias for  `ls` you created earlier. Now,`ls` will go back to behaving as it did before.
+-`alias` Running `alias` again shows the current list. Now, the  `ls` alias should be gone!
 
 ### Are Aliases Persistent?
 
@@ -132,10 +132,10 @@ Aliases are NOT persistent by default.
 **To make an alias persistent (so it’s always available when you open a terminal):**
 
 - Add it to your shell’s configuration file, such as:
-- ~/.bashrc or ~/.bash_profile for Bash
-- ~/.zshrc for Zsh
+-  ~/.bashrc or ~/.bash_profile`for Bash
+-  ~/.zshrc for Zsh
 
-Example: Put this line at the end of your ~/.bashrc:
+Example: Put this line at the end of your  ~/.bashrc:
 
 ```
 alias lh='ls -lah'
@@ -148,9 +148,7 @@ Then, reload with source ~/.bashrc, or just start a new terminal session.
 
 - **Goal**: Locate the shell configuration file where aliases are stored, commonly called .bashrc for the Bash shell.
 
-- **How:**
-
-- First, ensure you're in your home directory, where your config file resides:
+- **How**: First, ensure you're in your home directory, where your config file resides:
 
 ```
 cd
@@ -171,9 +169,7 @@ In the output, look for a file named .bashrc. Other shells might use different f
 
 - **Goal**: Make a backup copy of .bashrc in case you make a mistake and need to revert.
 
-- **How:**
-
-Copy your existing config file to a new file with .bak added:
+- **How**: Copy your existing config file to a new file with .bak added:
 
 ```
 cp .bashrc .bashrc.bak
@@ -189,9 +185,7 @@ cp .bashrc.bak .bashrc
 
 - **Goal**: Open .bashrc in a text editor and add your alias at the bottom.
 
-- **How :**
-
-Open with a simple text editor like nano:
+- **How**: Open with a simple text editor like nano:
 
 ```
 nano .bashrc
@@ -201,20 +195,18 @@ Scroll to the bottom (or anywhere you prefer in the file) and add your alias. Fo
 ```
 alias lh='ls -lah'
 ```
-- alias is the keyword for making command shortcuts.
-- lh is the new command you will type to run the alias.
-- 'ls -lah' is the actual command that will run when you type lh.
+- `alias` is the keyword for making command shortcuts.
+- `lh` is the new command you will type to run the alias.
+- `'ls -lah'` is the actual command that will run when you type`lh`.
 
-'ls -lah' is the actual command that will run when you type lh.
+- `'ls -lah'` is the actual command that will run when you type`lh` .
 - In nano: Press Ctrl+O to save, then Enter, and Ctrl+X to exit.
 
 4. Save, exit, and reload
 
-- Goal: Apply your changes in the current terminal session (the shell only loads .bashrc when you first open the terminal, so you need to reload it).
+- **Goal**: Apply your changes in the current terminal session (the shell only loads .bashrc when you first open the terminal, so you need to reload it).
 
--** How:**
-
-Reload the configuration file:
+- **How**: Reload the configuration file:
 
 ```
 source ~/.bashrc
@@ -227,7 +219,7 @@ source ~/.bashrc
 ```
 lh
 ```
-- It should run the command you aliased (ls -lah), showing a detailed, human-readable list of files.
+- It should run the command you aliased `ls -lah`, showing a detailed, human-readable list of files.
 
 Recap Table
 
@@ -247,7 +239,7 @@ Why Do We Do This?
 - Permanency: Aliases set directly in the terminal are lost after you close the terminal. Putting them in .bashrc means they're always available every time a new shell session starts.
 - Convenience: Saves time and avoids typing long commands over and over.
 
-## Add Aliases Quickly with echo and &&
+## Add Aliases Quickly with `echo` and `&&`
 
 1. Adding a New Alias and Reloading Automatically
 
@@ -256,42 +248,42 @@ echo "alias rr='source ~/.bashrc'" >> ~/.bashrc && source ~/.bashrc
 ```
 **Explanation:**
 
-- **echo "alias rr='source ~/.bashrc'"**
-echo ... prints the text inside the quotes to standard output.
-Here, it prints: alias rr='source ~/.bashrc'.
+- `**echo "alias rr='source ~/.bashrc'"**`
+ `echo` ... prints the text inside the quotes to standard output.
+Here, it prints:`alias rr='source ~/.bashrc'` .
 
-- **>> ~/.bashrc**
+- `**>> ~/.bashrc**`
 
-**>>** appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
-This means the text alias rr='source ~/.bashrc' gets added to the end of your .bashrc.
+ - `>>`appends the output of the previous command to the file ~/.bashrc (your Bash configuration file in your home directory).
+This means the text `alias rr='source ~/.bashrc'` gets added to the end of your .bashrc.
 
-- &&
+- `&&`
 This is a logical AND. It means "if the previous command succeeded (without errors), then run the next command."
 If appending fails, the next command will NOT run.
 
-- source ~/.bashrc
+-`source ~/.bashrc`
 source executes the commands in .bashrc in your current shell (without starting a new one).
 This reloads your shell configuration so any new aliases, functions, or variables are available immediately in your current session.
 
-**Why use && here?**
+**Why use   `&&` here?**
 
-If the echo ... >> ~/.bashrc somehow fails (for example, due to lack of permissions or disk space), you would not want to reload (source) a possibly corrupted or unchanged Bash configuration file. && ensures you only run source ~/.bashrc if the preceding step succeeded.
+If the`echo ... >> ~/.bashrc` somehow fails (for example, due to lack of permissions or disk space), you would not want to reload (source) a possibly corrupted or unchanged Bash configuration file. `&&`  ensures you only run  `source ~/.bashrc`  if the preceding step succeeded.
 
 2. Test the New Alias
 
 ```
 rr   # Now runs source ~/.bashrc via your alias
 ```
-- Now that rr has been added and sourced, you can simply run rr and it will reload your Bash configuration.
+- Now that `rr`has been added and sourced, you can simply run  `rr` and it will reload your Bash configuration.
 
-3. Add Another Alias and Source Using Your New rr Alias
+3. Add Another Alias and Source Using Your New `rr` Alias
 
 ```
 echo "alias rm='rm -i'" >> ~/.bashrc && rr
 ```
 
-- This command appends alias rm='rm -i' to your bash configuration file.
-- Again, && rr says: if the append is successful, run rr (which sources your updated .bashrc).
+- This command appends  `alias rm='rm -i'` to your bash configuration file.
+- Again,`&& rr` says: if the append is successful, run  `rr`(which sources your updated .bashrc).
 
 4. View the Last Few Lines of .bashrc
 
@@ -326,11 +318,11 @@ Creating a Variable:
 my_variable='/etc/passwd'
 ```
 
-- my_variable is the name of the variable you want to create.
-- = assigns your variable a value.
-- '/etc/passwd' is the value that your variable holds.
+- `my_variable` is the name of the variable you want to create.
+- `=` assigns your variable a value.
+- `'/etc/passwd'` is the value that your variable holds.
 
-- No spaces: There cannot be any spaces before or after the = sign. For example, this is incorrect: my_variable = '/etc/passwd'
+- No spaces: There cannot be any spaces before or after the `=` sign. For example, this is incorrect:`my_variable = '/etc/passwd'`
 - Quotes: Only needed if the value includes spaces, otherwise optional for simple strings.
 
 Using a Variable:
@@ -379,12 +371,12 @@ greeting=Hello, World!
 
 Bash has several built-in (predefined) variables:
 
-- $PWD: Prints your current working directory.
-- $USER: Your current username.
-- $HOME: Your home directory (e.g., /home/alice).
-- $HOSTNAME: The network name of your computer.
-- $MACHTYPE: The OS and CPU type (e.g., x86_64-pc-linux-gnu).
-- $UID: User ID number (e.g., 1000 for most normal users, 0 for root).
+- `$PWD`: Prints your current working directory.
+- `$USER`:Your current username.
+- `$HOME`:Your home directory (e.g., /home/alice).
+- `$HOSTNAME`:The network name of your computer.
+- `$MACHTYPE`: The OS and CPU type (e.g., x86_64-pc-linux-gnu).
+- `$UID`:User ID number (e.g., 1000 for most normal users, 0 for root).
 
 Examples: 
 
@@ -430,11 +422,11 @@ Summary Table:
 | Local          |Current shell only              |myvar=5            |
 | Environment    |Current shell + child processes |export MYVAR=5     |
 
-### Command Expansion with $()
+### Command Expansion with  `$()`
 
-Command expansion allows you to run a command and insert (“expand to”) its output right into another command or variable. In Bash, this is done with $(...).
+Command expansion allows you to run a command and insert (“expand to”) its output right into another command or variable. In Bash, this is done with  `$(...)`.
 
-**Why use $()?**
+**Why use  `$()` ?**
 
 - You want to use the output of a command as part of another command.
 - It makes scripts more dynamic and avoids manual copying of outputs.
@@ -463,11 +455,11 @@ file4
 ```
 Step by step:
 
-- ls outputs a list of files/directories in the current working directory.
+-`ls` outputs a list of files/directories in the current working directory.
 
-- $(ls) runs the ls command, captures its output.
+-`$(ls)` runs the ls command, captures its output.
 
-- Without $(), this would not work; you’d just echo the literal string.
+- Without`$()` , this would not work; you’d just echo the literal string.
 
 **Example 2**
 
@@ -489,12 +481,12 @@ file4
 ```
 Explained:
 
-- -e option for echo:
+-`-e` option for echo:
  Enables interpretation of special characters like \n (newline), \t (tab), etc.
 
-- \n: Inserts a new line after the initial message.
--$(ls): As before, gets the directory listing.
-- $(ls): As before, gets the directory listing.
+- `\n`: Inserts a new line after the initial message.
+- `$(ls)`: As before, gets the directory listing.
+
 
 ## Using Variables in Scripts
 
@@ -623,16 +615,16 @@ echo "Hello $name."
 ```
 echo -e "\nThis is my script.\n"
 ```
-- The -e flag lets echo interpret backslash escapes.
-- \n adds new lines before and after the message, for better readability.
+- The `-e` flag lets echo interpret backslash escapes.
+- `\n` adds new lines before and after the message, for better readability.
 
 5. Show files in current directory:
 
 ```
 echo -e "The files in $PWD are: \n$(ls)"
 ```
-- $PWD is a shell variable for the "present working directory" (your current directory).
-- $(ls) runs the ls command and substitutes its output here, showing the files in the directory.
+- `$PWD` is a shell variable for the "present working directory" (your current directory).
+- `$(ls)` runs the ls command and substitutes its output here, showing the files in the directory.
 
 6. Copy system passwd file:
 
@@ -641,14 +633,14 @@ echo -e "\nCopying the passwd file to your current directory.\n"
 cp /etc/passwd $PWD
 ```
 - Prints a message about copying.
-- cp /etc/passwd $PWD copies the file /etc/passwd to your current directory. (This file contains user account info on Unix systems.)
+- `cp /etc/passwd $PWD` copies the file `/etc/passwd` to your current directory. (This file contains user account info on Unix systems.)
 
 7. Show updated directory contents:
 
 ```
 echo -e "The files in $PWD are now: \n$(ls)"
 ```
-- Runs ls again to show files now that passwd has been copied.
+- Runs `ls` again to show files now that passwd has been copied.
 
 8. Blank line:
 

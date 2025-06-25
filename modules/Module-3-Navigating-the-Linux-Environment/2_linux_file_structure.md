@@ -50,14 +50,19 @@ Before you can fully understand how Linux organizes its files and directories, i
 
 - The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other directories branching from it.
 
-> Try:
->
-> ```
-> cd /
-> ls
-> ```
->
-> *You'll see important directories like `bin`, `boot`, `dev`, `etc`, `home`, `root`, `tmp`, `usr`, and others.*
+> Try the following two commands:
+> 1) cd /
+> 2) ls
+
+What do these commands do?
+- `cd /`
+This command changes your current working directory to the root directory (/). The root directory is the top-most folder in the Linux file system. No matter where you are, running cd / takes you to the starting point of all files and directories.
+
+- `ls`
+  
+This command lists the contents of the current directory. Right after running cd /, it will show you all the main folders located at the root level.
+
+You'll see important directories like bin (essential system programs), boot (boot loader files), dev (device files), etc (configuration files), home (users' personal folders), root (administrator's home folder), tmp (temporary files), usr (user programs and data), and others. Each of these plays a crucial role in how Linux is organized!
 
 * * * * *
 Section 3: Guided Exploration of Major Directories

@@ -16,7 +16,7 @@ Before diving into specialized areas like ethical hacking, digital forensics, cl
 
 ---
 
-**Cyber Fundamentals 1** provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
+This course provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
 
 Here’s what you’ll gain, a toolkit that will empower you throughout your entire career:
 

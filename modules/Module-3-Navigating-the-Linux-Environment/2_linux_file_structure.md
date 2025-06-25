@@ -15,6 +15,9 @@ In this lesson, we’ll introduce you to two essential Linux commands—cd (chan
 Section 1: Understanding Basic Navigation Commands
 --------------------------------------------------
 
+> Note:
+> For now, just review these commands, we will be trying them out shortly!
+
 ### `cd` --- Change Directory
 
 -   Use to move from your current folder to another.

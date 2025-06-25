@@ -72,7 +72,7 @@ This command changes your current working directory to the root directory (/). T
   
 This command lists the contents of the current directory. Right after running cd /, it will show you all the main folders located at the root level.
 
-You'll see important directories like bin (essential system programs), boot (boot loader files), dev (device files), etc (configuration files), home (users' personal folders), root (administrator's home folder), tmp (temporary files), usr (user programs and data), and others. Each of these plays a crucial role in how Linux is organized!
+You'll see important directories like `bin` (essential system programs), `boot` (boot loader files), `dev` (device files), `etc` (configuration files), `home` (users' personal folders), `root` (administrator's home folder), `tmp` (temporary files), usr (user programs and data), and others. Each of these plays a crucial role in how Linux is organized, which we are about to cover!
 
 * * * * *
 Section 3: Guided Exploration of Major Directories

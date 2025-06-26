@@ -306,7 +306,7 @@ sudo find /root/desktop -type d -iname logs
 
 * * * * *
 
-### Now lets Practice: Find Command Demonstration
+### Guided Lesson: Find Command Demonstration
 
 Imagine you're a security analyst at ACME Corp. Your manager instructs you to quickly find all Apache web server logs for October 13th.
 

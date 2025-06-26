@@ -876,7 +876,7 @@ In IT, no one remembers every option! That's why professionals use man pages (ma
 
 * * * * *
 
-### Man Pages Activity
+### Man Pages Guided Practice
 
 Scenario: Your manager asks you to count the number of server logins on October 13, 2019, using the `wc` command---but you don't know how to use it!
 

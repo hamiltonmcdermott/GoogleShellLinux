@@ -46,7 +46,7 @@ In this lesson, you'll explore how Linux controls who can run what on the system
 -----------------------------------------------
 
 -   Every file and program in Linux has permissions. These determine which users or groups can access or modify them.
-   - While we will do a deeper dive into users and groups in the next lesson, Inote that, a `user` is an individual account that represents a person or service with permissions to access files and run programs (for example, the user alice). A `group` is a collection of users that share the same access rights (for example, the group developers gives all its members the same permissions to certain files or directories).
+  - While we will do a deeper dive into users and groups in the next lesson, note that a `user` is an individual account that represents a person or service with permissions to access files and run programs (for example, the user alice). A `group` is a collection of users that share the same access rights (for example, the group developers gives all its members the same permissions to certain files or directories).
 -   Administrators (and security) can also control access at the group level---only allowing groups like "marketing" or "accounting" to use specific tools.
 -   Root is the superuser on Linux. Root has full system access and is unrestricted by normal permissions.
 -   Sensitive files (like `/etc/shadow`) are only accessible to root for a reason: they hold critical configuration and password information.

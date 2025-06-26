@@ -289,7 +289,7 @@ Good luck, and remember---attention to detail is the key to effective digital in
 
 # Solution Guide: Oh Henry, What Did You Do?
 
-This guide walks through the solution for the "Oh Henry, What Did You Do?" async activity. Use these steps and sample commands to check your work.
+This guide walks through the solution for the "Oh Henry, What Did You Do?" activity. Use these steps and sample commands to check your work.
 
 ---
 
@@ -498,7 +498,7 @@ This command displays the contents of both `1.txt` and `2.txt` one after another
 
 * * * * *
 
-Guided Async Activity: Combining Log Files
+Guided Activity: Combining Log Files
 ------------------------------------------
 
 Scenario: You're a security analyst at ACME Corp. Your manager gives you four log files from a suspected rogue employee. Your challenge: Combine the logs into one single file called `rogue_employee_log_evidence` for further analysis.

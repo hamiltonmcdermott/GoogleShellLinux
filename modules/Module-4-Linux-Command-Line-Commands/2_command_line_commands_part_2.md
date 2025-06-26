@@ -65,7 +65,7 @@ You’ll be using file preview commands to do this efficiently:
 
 ## Guided Scenario: Using Preview Commands
 
-In this activity, you'll play the role of a security analyst at ACME Corp. Your manager gives you access to a folder called `evidence_directory` that contains four files: `File1`, `File2`, `File3`, and `File4`. Only one of these is actually an access log. Your job is to use file preview commands to identify the access log and extract important details from it.
+In this guided lesson, you'll play the role of a security analyst at ACME Corp. Your manager gives you access to a folder called `evidence_directory` that contains four files: `File1`, `File2`, `File3`, and `File4`. Only one of these is actually an access log. Your job is to use file preview commands to identify the access log and extract important details from it.
 
 You'll be practicing the following commands:
 - `more` and `less`: For paging through entire files
@@ -73,7 +73,6 @@ You'll be practicing the following commands:
 - Using options with these commands to customize what you see
 
 Let's go step by step and explain what's happening along the way.
-
 
 
 ### 1️⃣ Navigate to the Evidence Directory

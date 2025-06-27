@@ -10,6 +10,8 @@ Implementing strong security policies and hardening your server isn’t about pa
 
 These practices cover password security, user behavior, system access, logging, and configuration management—designed to create a consistent, low-risk environment.
 
+The following best practices break down the key areas where you can implement these security measures for maximum impact:
+
 **Authentication & Password Policies**
 - Enforce strong password hashing (e.g., `yescrypt` or SHA-512) via `/etc/login`.defs
 - Set minimum password age (e.g., 7 days) to prevent immediate re-use

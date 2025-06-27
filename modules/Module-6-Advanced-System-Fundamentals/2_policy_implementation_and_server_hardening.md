@@ -13,34 +13,23 @@ These practices cover password security, user behavior, system access, logging, 
 The following best practices break down the key areas where you can implement these security measures for maximum impact:
 
 **Authentication & Password Policies**
-- Enforce strong password hashing (e.g., `yescrypt` or SHA-512) via `/etc/login`.defs
+- Enforce strong password hashing (e.g., `yescrypt` or SHA-512)
 - Set minimum password age (e.g., 7 days) to prevent immediate re-use
 - Set maximum password age (e.g., 90 days) to enforce periodic changes
 - Configure password expiration warnings (e.g., 14 days)
-- Use pam_pwquality or pam_cracklib to enforce password complexity
-- Lock accounts after failed login attempts using `pam_tally2` or `pam_faillock`
+- Enforce password complexity
+- Lock accounts after failed login attempts
 - Require 2FA (Two-Factor Authentication) for privileged users when supported
 
 **User & Account Management**
 - Set account expiration dates for temporary users
-- Restrict shell access for system and service accounts (`/usr/sbin/nologin`)
 - Review accounts with UID < 1000 for unnecessary access
 - Disable or delete unused accounts
 - Enforce least privilege by carefully assigning group memberships and sudo access
 - Use visudo to audit and limit root-level commands
 
-
-**System Access & Network Hardening**
-- Disable root SSH login (PermitRootLogin no in `/etc/ssh/sshd_config`)
-- Enforce key-based authentication for SSH
-- Use firewalls like UFW or iptables to block unused ports and services
-- Limit listening services to localhost when possible
-- Use `/etc/security/limits.conf` to enforce user resource limits (e.g., max open files)
-
 **Monitoring & Auditing**
 - Enable and regularly review `/var/log/auth.log` for login attempts and sudo use
-- Use `Lynis` or `OpenSCAP` to regularly audit system security posture
-- Use lastlog, faillog, and who to monitor account behavior
 - Set up automated alerts for login failures and account lockouts
 
 **System Integrity & Maintenance**

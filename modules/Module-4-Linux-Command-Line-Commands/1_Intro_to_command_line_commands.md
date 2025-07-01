@@ -158,9 +158,7 @@ A window with a prompt ending in `$` and a blinking cursor—ready for you to ty
 
 Most people are used to managing files in a *graphical user interface* (GUI), like Windows Explorer or Mac Finder.
 
-![Screenshot of the Windows Explorer GUI.](Images/terminal1.png)
-
-In GUI environments like this, you can:
+In GUI environments, you can:
 - View your current folder by looking at the directory path displayed at the top.
 - Navigate into folders by clicking on them.
 - Create new folders by right-clicking and selecting **New > Folder**.

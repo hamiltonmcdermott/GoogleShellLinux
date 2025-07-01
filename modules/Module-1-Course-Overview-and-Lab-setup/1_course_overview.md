@@ -230,7 +230,7 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 ---
 
 ### **Module 1: Orientation, Course Structure, Lab setup and Capstone Introduction**
-- **Welcome and expectations:** Meet your instructor, classmates, and get familiar with course resources.
+- **Welcome and expectations:** Welcome, introductions, setting expectations
 - **Course structure and navigation:** Learn how assignments, labs, quizzes, and assessments are organized.
 - **Tech setup:** Get access to your virtual machine or cloud lab environment. Troubleshoot any issues.
 - **Learning success tips:** How to organize time, ask for help, and succeed in an async/online or blended format.
@@ -240,10 +240,10 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 
 ### **Modules 2: Introduction to Cybersecurity Careers & Communication**
 - **What is cybersecurity?** History, current trends, and why this field is essential.
-- **Major areas and job roles:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
+- **Cybersecurity Pathways:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
 - **Career awareness:** Certifications, job growth, real-world impact of cyber roles.
-- **Communication skills:** Introduction to professional writing, documentation, and teamwork in cyber.
-- **Basic cyber ethics and culture:** Responsible behavior, community standards, and legal requirements.
+- **Leveraging Transferable Skills:** Identify soft skills relevant to cybersecurity.
+- **Professional Presence Building:** Importance of a consistent, credible online image,craft a targeted cybersecurity resume,optimize LinkedIn/online profiles
 - **Personal reflection:** What cyber paths interest you? Setting goals for your learning journey.
 
 ---
@@ -253,7 +253,7 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 - **Distributions and flavors:** Ubuntu, CentOS, Kali, and others; similarities and differences.
 - **Command line basics:** Terminal navigation, working with files and directories (`pwd`, `ls`, `cd`, `cp`, `mv`, `rm`).
 - **File system structure:** Understanding the Linux directory tree and important folders.
-- **Permissions and privileges:** Basics of `chmod`, `chown`, `sudo`, and why user accounts matter.
+- **Command line and bash:** 	Use/chain commands, absolute/relative paths, file ops, previewing, troubleshooting
 - **Essential commands:** Viewing/creating files (`cat`, `touch`, `nano`), getting system help (`man`, `--help`), and keyboard shortcuts.
 - **Capstone Introduction:** Introduction to the Linux Hardening Capstone Project
 

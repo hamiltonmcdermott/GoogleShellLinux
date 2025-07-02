@@ -260,29 +260,29 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 ---
 
 ### **Modules 5-6: Linux System Administration Basics**
-- **User and group management:** Creating users, setting passwords, and basic group administration.
-- **System processes:** Viewing/running/stopping system processes (`ps`, `top`, `htop`, `kill`).
-- **System monitoring:** Checking disk usage, memory, uptime, and system logs.
-- **Basic networking:** Simple network troubleshooting commands (`ping`, `ifconfig`/`ip`, `netstat`).
-- **Introduction to package management:** Installing, updating, and removing software with package managers (`apt`, `yum`, etc.).
-- **Introduction to system security:** Principle of least privilege, securing default accounts, system update best practices.
+- **User and group management:** Add users, set passwords, and manage group memberships for basic account control.
+- **System processes:** View, run, and terminate system processes using tools like `ps`, `top`, `htop`, and `kill`.
+- **System monitoring:** Monitor system health by checking disk usage, memory consumption, uptime, and log files.
+- **Basic networking:** Use essential commands like `ping`, `ifconfig`/`ip`, and `netstat` for troubleshooting connectivity.
+- **Introduction to package management:** Install, update, or remove software using package managers such as `apt`, `yum`, and others.
+- **Introduction to system security:** Apply least privilege principles, secure default accounts, and follow best practices for system updates.
 
 ---
 
 ### **Modules 7-8: Advanced System Functionality**
-- **Archiving and compression:** Creating and extracting archives with `tar`, `gzip`, `zip`, and `unzip`.
-- **Scheduling tasks:** Automating with `cron` and `at` to schedule backups or recurring system tasks.
-- **Shell scripting essentials:** Writing and running basic shell scripts (loops, variables, user input).
-- **Automation and real-world workflows:** Example automation tasks and chaining commands with pipes and redirection.
-- **Backups and recovery basics:** Approaches to safeguard and restore system data.
+- **Archiving and compression:** Use tools like `tar`, `gzip`, `zip`, and `unzip` to create and extract compressed files.
+- **Scheduling tasks:** Schedule automated jobs with `cron` and `at` for tasks like backups and routine maintenance.
+- **Shell scripting essentials:** Write basic shell scripts using variables, loops, and user input for automation.
+- **Automation and real-world workflows:** Build practical automation by chaining commands with pipes and redirection.
+- **Backups and recovery basics:** Learn basic strategies for protecting and restoring system data effectively.
 
 ---
 
 ### **Module 9: Capstone Project - Secure, Audit, and Harden a Linux System**
-- **Scenario-based security challenge:** Apply everything learned by “defending” a Linux server.
-- **Hardening essentials:** Implement password policies, firewall rules, user restrictions, and update management.
-- **Audit and documentation:** Demonstrate the steps taken, provide logs and written summaries like a real cyber professional.
-- **Reflection and next steps:** Analyze successes and areas for improvement; set goals for further study and certification.
+- **Scenario-based security challenge:** Put your skills to the test by securing and defending a Linux system in a realistic challenge.
+- **Hardening essentials:** Apply system hardening techniques such as enforcing password policies, configuring firewall rules, restricting users, and managing updates.
+- **Audit and documentation:** Record all actions taken, include relevant logs, and produce a professional-level summary report.
+- **Reflection and next steps:** Review your performance, identify improvement areas, and define goals for continued learning or certification.
 
 ---
 

@@ -306,7 +306,9 @@ sudo find /root/desktop -type d -iname logs
 
 * * * * *
 
-### Now lets Practice: Find Command Demonstration
+### Guided Lesson: Find Command Demonstration
+
+Now lets practice!
 
 Imagine you're a security analyst at ACME Corp. Your manager instructs you to quickly find all Apache web server logs for October 13th.
 
@@ -571,8 +573,9 @@ Tip: You can combine options under a single hyphen, like `-il`.
 
 * * * * *
 
-Now lets Practice : Using `grep` for Security Investigations
+Guided Lesson : Using `grep` for Security Investigations
 -----------------------------------------------------------------
+Now lets practice!
 
 Imagine you're again working for ACME Corp. Your manager is investigating illegal money transfers made on May 17. Suspect: Sally Stealer.
 

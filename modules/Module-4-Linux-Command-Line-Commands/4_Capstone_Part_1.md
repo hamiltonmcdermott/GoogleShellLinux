@@ -1,4 +1,4 @@
-#  Capstone Preview: Hardening a Linux Server
+# Capstone Preview: Hardening a Linux Server
 
 ## What to Expect for Your Final Project
 
@@ -204,3 +204,154 @@ When you are finished working:
 
 When you're ready to continue your capstone project, repeat the same process
 
+## Capstone Project
+
+### Overview
+
+In this capstone, you will step into the role of a cybersecurity specialist charged with protecting a fictional organization. You’ll be handed control of a poorly configured Linux server riddled with common security oversights. Your job? Audit the system, uncover vulnerabilities, and apply best-practice security measures to transform it into a hardened, reliable asset.
+
+This challenge draws directly from the lessons and hands-on experience you’ve built up throughout the course. You’ll need to apply your knowledge of:
+	•	Terminal commands
+	•	Linux operating system fundamentals
+	•	User and permission management
+	•	Network configuration and security
+	•	Log monitoring and analysis
+	•	Shell scripting and automation
+
+The capstone is divided into three progressive parts, each targeting a critical area of system security and management.
+
+Part 1: Harden Users, Groups, Files, and Directories
+
+You’ll start with the basics—securing the internal structure of the system. Using the tools and concepts from your Linux Environment and Linux Fundamentals lessons, you will:
+	•	Audit all user accounts to identify unused, duplicate, or suspicious entries.
+	•	Lock down group memberships to ensure users only have access to what they need.
+	•	Review and repair file and directory permissions using chmod, chown, and ls -l.
+	•	Eliminate insecure default files and restrict sensitive data to only authorized users.
+
+In this phase, your focus is on reducing internal threats and creating a secure, organized environment—one where access is controlled and accountability is enforced.
+
+⸻
+
+Part 2: Secure SSH, Services, Packages, and Logging
+
+Once your file system and user base are secure, you’ll shift your focus outward—toward the network-facing and service-level configuration. You’ll continue the hardening process by:
+	•	Securing SSH with key settings (e.g., disabling root login, enforcing key-based authentication).
+	•	Managing system packages—removing outdated or unnecessary software and applying updates.
+	•	Disabling unneeded services that present risk or consume unnecessary resources.
+	•	Configuring system logging so that events are tracked, suspicious behavior is recorded, and logs are properly rotated and protected.
+
+This part integrates knowledge from your lessons on networking and Enhancing System Functionality, building on what you’ve learned to create a more secure and observable system.
+
+⸻
+
+Part 3: Automate and Schedule Your Work
+
+With your system now hardened, your final task is to make your work repeatable, scalable, and persistent. You’ll automate the tasks completed in Parts 1 and 2 using shell scripts, and set up scheduled jobs so your changes are maintained over time. Specifically, you will:
+	•	Write clear, reusable scripts that perform key hardening and audit tasks.
+	•	Use tools like cron to schedule system checks, user audits, and package updates.
+	•	Document your code and logic so that your automation can be reviewed, maintained, or expanded by another admin.
+
+This phase pulls from your scripting and system enhancement training, reinforcing the idea that security isn’t a one-time task—it’s an ongoing process.
+
+⸻
+
+By the end of this capstone, you’ll have taken a broken system and brought it up to professional standards. Along the way, you’ll demonstrate your ability to think critically, implement technical solutions, and prepare for real-world system administration and security tasks.
+
+You’ve got the knowledge. Now it’s time to prove you can apply it. Ready?
+---
+
+
+### The Client
+
+Client Background: *The Baker Street Corporation*
+
+The *Baker Street Corporation (BSC)* is a mid-sized consulting firm known for handling sensitive contracts in the financial and government sectors. Their Linux server hosts confidential documents, internal scripts, and private employee data vital to their daily operations. While the company excels in its core consulting services, its IT infrastructure has lagged behind modern security standards—making it an increasingly attractive target for cyberattacks.
+
+Following a recent internal audit, several red flags were raised about weak password policies, leftover user accounts from terminated employees, insecure SSH configurations, and lack of automated system monitoring. In response, *BSC* has reached out to a cybersecurity consultant—you—to evaluate and secure the system.
+
+⸻
+
+### Your Mission: Secure the System Before It’s Too Late
+
+You’ve been brought in as the lead security specialist tasked with hardening BSC’s primary Linux server. Your job is to conduct a full audit, identify vulnerabilities, apply necessary fixes, and ensure the system can maintain those security standards over time.
+
+But like any good specialist, you don’t charge in blind.
+
+⸻
+
+**Step Zero: Know the Battlefield**
+
+Before making a single change, you need to understand exactly what you’re working with. Think of this step as a digital reconnaissance mission. You’ll begin by:
+	•	Gathering key details about the Linux operating system.
+	•	Documenting system health and configuration information.
+	•	Creating a full-system backup—so if anything breaks during the hardening process, you can roll back safely.
+
+⸻
+
+### Capstone Part 1 - Pre-hardening steps
+
+Before diving into the hands-on security hardening process, you need to understand the system you’re working with. Just like a mechanic checks under the hood before making changes, you must begin with a full assessment of the Linux server’s current state. This baseline snapshot is critical—not only for documenting your progress, but for protecting yourself in case something breaks during the hardening process.
+
+In cybersecurity, one golden rule applies: always back up before you break things.
+
+So, before making a single change, take time to explore, document, and preserve the system in its current form. This step will also reinforce your Linux command line skills, especially when working with system information and archive tools. If a command is unfamiliar, don’t panic—research is part of the process. You’re not just learning to follow instructions—you’re learning how to solve real problems.
+
+⸻
+
+**System Discovery and Documentation**
+
+To begin, collect and record essential system information. You’ll include these findings in your Summary Report, which will serve as proof of your initial system state. This information will also be useful if you need to troubleshoot issues later.
+
+Complete the following tasks:
+- Document the following system information:
+  - Hostname (hostname)
+  - OS version (cat /etc/os-release or uname -a)
+  - Memory details (free -h)
+  - Uptime (uptime)
+
+💡 Tip: Use man or search online to understand what each command does and how to format the output clearly in your report.
+
+- Add these details to your Summary Report
+  - Include command outputs.
+  - Provide explanations where appropriate.
+  - Label your screenshots clearly to show what each one is documenting.
+
+⸻
+
+**Creating a Backup**
+
+Once documentation is complete, it’s time to create a full backup of the current system state. You’ll use the tar command to compress everything into a single archive file—but you’ll exclude several directories that don’t need to be backed up (like /proc, /tmp, and /sys).
+
+Use the following command exactly as written:
+
+```bash
+tar -cvpzf /baker_street_backup.tar.gz --exclude=/baker_street_backup.tar.gz --exclude=/proc --exclude=/tmp --exclude=/mnt --exclude=/sys --exclude=/dev --exclude=/run /
+```
+
+This command will:
+- Compress the root (/) directory and its contents into a .tar.gz archive.
+- Skip system-specific or unnecessary folders.
+- Create the archive in the root directory with the name baker_street_backup.tar.gz.
+
+✅ Final Checklist for This Section
+
+As you complete each step, mark it off on your personal checklist:
+	•	Hostname collected and documented
+	•	OS version identified and documented
+	•	Memory info documented
+	•	Uptime recorded
+	•	tar backup created and saved to root
+	•	Screenshots added to report
+	•	Summary Report updated
+
+📸 Don’t forget your screenshots! These serve as proof and help you if you need to backtrack.
+
+⸻
+
+Once you’ve completed your documentation and secured your backup, you’ve officially crossed the threshold from preparation to execution. The groundwork is in place—now it’s time to roll up your sleeves and begin the hardening process in earnest.
+
+In Module 6, you’ll turn your focus to the core of the system’s internal security: users, groups, and file permissions. These elements form the foundation of access control. Misconfigured accounts or overly permissive files can be exploited in seconds.
+
+Your job is to make sure that doesn’t happen.
+
+Let’s get to work.

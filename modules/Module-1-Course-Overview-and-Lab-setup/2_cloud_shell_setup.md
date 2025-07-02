@@ -76,8 +76,7 @@ Google Cloud Shell is much more than just a browser-based terminal—it’s a po
 
 ### 5. **Explore Google Cloud Platform Safely**
 
-- **GCP tools at your fingertips:** Explore cloud computing, networking, and storage options with Google’s cloud command-line utilities, already installed and pre-configured.
-- **Sandbox projects:** Try out deploying web servers, learning basic networking, or testing cloud APIs without affecting your personal computer.
+- **Tools at your fingertips:** Explore cloud computing, networking, and storage options with Google’s cloud command-line utilities, already installed and pre-configured.
 - **Free monthly quota:** Run your labs without worrying about unexpected charges (just use the free tier).
 
 

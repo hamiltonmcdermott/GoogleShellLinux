@@ -16,7 +16,7 @@ Before diving into specialized areas like ethical hacking, digital forensics, cl
 
 ---
 
-**Cyber Fundamentals 1** provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
+This course provides this foundation. This course is your entryway into the world of cybersecurity, designed to prepare you for what comes next by building up the essential skills and habits that every security expert relies upon.
 
 Here’s what you’ll gain, a toolkit that will empower you throughout your entire career:
 
@@ -202,8 +202,24 @@ As we progress, we’ll show you the **various pathways and next courses you can
 - **Live, instructor-led lessons and unscripted office hours:** Deep dives and troubleshooting support from expert instructors.
 - **Self-paced asynchronous labs:** Every core skill you learn will be immediately tested and reinforced through practice in your own dedicated Linux environment.
 - **Step-by-step guidance:** No prior experience required—every section builds logically, with examples, explanations, and verification at every stage.
-- **Capstone projects:** Each phase concludes with a scenario that challenges you to “think like a defender and an attacker”, simulating what real security professionals experience.
 - **Portfolio-building:** Your work here can showcase your skills to future employers or educators.
+- **Capstone projects:** Each phase concludes with a scenario that challenges you to “think like a defender and an attacker”, simulating what real security professionals experience.
+
+ --- 
+
+**Introducing Your Capstone Project: Securing a Real-World Linux Server**
+
+As you progress through this course, you'll be preparing for a major hands-on challenge: the Capstone Project. In this capstone, you'll step into the role of a cybersecurity specialist tasked with hardening a vulnerable Linux server---just like a real-world IT pro.
+
+But don't worry, you won't be tackling this all at once! You'll be working on the capstone in manageable stages across several modules.
+
+-   In Module 4, you'll begin by exploring and documenting the initial state of your server.
+-   As your skills grow, you'll build on this work in Modules 6 and 8, hardening critical parts of the system step by step.
+-   In Module 9, you'll bring everything together---conducting a final audit and preparing your work for presentation.
+
+By spreading out the capstone over multiple modules, you'll gain experience in auditing, configuring, securing, and automating a Linux environment---developing both technical ability and real-world documentation skills. When you finish, you'll have a full project to showcase your expertise and a practical understanding of how to defend real systems against attack!
+
+More details of your capstone project will be included in the 4th module of this course.
 
 ---
 
@@ -214,20 +230,20 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 ---
 
 ### **Module 1: Orientation, Course Structure, Lab setup and Capstone Introduction**
-- **Welcome and expectations:** Meet your instructor, classmates, and get familiar with course resources.
+- **Welcome and expectations:** Welcome, introductions, setting expectations
 - **Course structure and navigation:** Learn how assignments, labs, quizzes, and assessments are organized.
 - **Tech setup:** Get access to your virtual machine or cloud lab environment. Troubleshoot any issues.
 - **Learning success tips:** How to organize time, ask for help, and succeed in an async/online or blended format.
-- **Capstone Introduction:** Introduction to the Linux Hardening Capstone Project
+
 
 ---
 
 ### **Modules 2: Introduction to Cybersecurity Careers & Communication**
 - **What is cybersecurity?** History, current trends, and why this field is essential.
-- **Major areas and job roles:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
+- **Cybersecurity Pathways:** Explore offensive (red team), defensive (blue team), GRC, DevSecOps, forensics, and more.
 - **Career awareness:** Certifications, job growth, real-world impact of cyber roles.
-- **Communication skills:** Introduction to professional writing, documentation, and teamwork in cyber.
-- **Basic cyber ethics and culture:** Responsible behavior, community standards, and legal requirements.
+- **Leveraging Transferable Skills:** Identify soft skills relevant to cybersecurity.
+- **Professional Presence Building:** Importance of a consistent, credible online image,craft a targeted cybersecurity resume,optimize LinkedIn/online profiles
 - **Personal reflection:** What cyber paths interest you? Setting goals for your learning journey.
 
 ---
@@ -237,8 +253,9 @@ Below is a detailed outline of the journey you'll take in Cyber Fundamentals 1. 
 - **Distributions and flavors:** Ubuntu, CentOS, Kali, and others; similarities and differences.
 - **Command line basics:** Terminal navigation, working with files and directories (`pwd`, `ls`, `cd`, `cp`, `mv`, `rm`).
 - **File system structure:** Understanding the Linux directory tree and important folders.
-- **Permissions and privileges:** Basics of `chmod`, `chown`, `sudo`, and why user accounts matter.
+- **Command line and bash:** 	Use/chain commands, absolute/relative paths, file ops, previewing, troubleshooting
 - **Essential commands:** Viewing/creating files (`cat`, `touch`, `nano`), getting system help (`man`, `--help`), and keyboard shortcuts.
+- **Capstone Introduction:** Introduction to the Linux Hardening Capstone Project
 
 ---
 

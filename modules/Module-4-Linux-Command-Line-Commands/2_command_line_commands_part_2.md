@@ -65,7 +65,7 @@ You’ll be using file preview commands to do this efficiently:
 
 ## Guided Lesson - Using Preview Commands
 
-In this activity, you'll play the role of a security analyst at ACME Corp. Your manager gives you access to a folder called `evidence_directory` that contains four files: `File1`, `File2`, `File3`, and `File4`. Only one of these is actually an access log. Your job is to use file preview commands to identify the access log and extract important details from it.
+In this guided lesson, you'll play the role of a security analyst at ACME Corp. Your manager gives you access to a folder called `evidence_directory` that contains four files: `File1`, `File2`, `File3`, and `File4`. Only one of these is actually an access log. Your job is to use file preview commands to identify the access log and extract important details from it.
 
 You'll be practicing the following commands:
 - `more` and `less`: For paging through entire files
@@ -73,7 +73,6 @@ You'll be practicing the following commands:
 - Using options with these commands to customize what you see
 
 Let's go step by step and explain what's happening along the way.
-
 
 
 ### 1️⃣ Navigate to the Evidence Directory
@@ -289,7 +288,7 @@ Good luck, and remember---attention to detail is the key to effective digital in
 
 # Solution Guide: Oh Henry, What Did You Do?
 
-This guide walks through the solution for the "Oh Henry, What Did You Do?" async activity. Use these steps and sample commands to check your work.
+This guide walks through the solution for the "Oh Henry, What Did You Do?" activity. Use these steps and sample commands to check your work.
 
 ---
 
@@ -498,7 +497,7 @@ This command displays the contents of both `1.txt` and `2.txt` one after another
 
 * * * * *
 
-Guided Async Activity: Combining Log Files
+Guided Activity: Combining Log Files
 ------------------------------------------
 
 Scenario: You're a security analyst at ACME Corp. Your manager gives you four log files from a suspected rogue employee. Your challenge: Combine the logs into one single file called `rogue_employee_log_evidence` for further analysis.
@@ -877,7 +876,7 @@ In IT, no one remembers every option! That's why professionals use man pages (ma
 
 * * * * *
 
-### Man Pages Activity
+### Man Pages Guided Practice
 
 Scenario: Your manager asks you to count the number of server logins on October 13, 2019, using the `wc` command---but you don't know how to use it!
 

@@ -255,12 +255,12 @@ gunzip 2018-10-12-hurricane-backup.tar
 ```
 sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
 ```
-- c: Create a new archive
-- z: Compress with gzip
-- v: Verbose output
-- v: (Optional) More verbosity
-- f: Use archive file
-- /var/log: Source directory
+- `c`: Create a new archive
+- `z`: Compress with gzip
+- `v`: Verbose output
+- `v`: (Optional) More verbosity
+- `f`: Use archive file
+- `/var/log`: Source directory
 
 ### Extracting Compressed tar.gz Archive
 

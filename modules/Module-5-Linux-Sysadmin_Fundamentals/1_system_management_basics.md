@@ -100,7 +100,7 @@ Knowledge Check
 In the next section, you'll use these commands and concepts in a hands-on activity. Review the commands and your notes before moving on!
 
 
-Monitoring Processes with `top` and `ps`
+Guided Lesson: Monitoring Processes with `top` and `ps`
 ----------------------------------------
 
 ### Introduction
@@ -484,12 +484,6 @@ Step 7: Reflect & Report
 
 * * * * *
 
-Submission
-----------
-
-If required, submit your `~/currently_running_processes` file and your written report.
-
-* * * * *
 
 You have successfully completed a real-world style process audit and intervention!
 

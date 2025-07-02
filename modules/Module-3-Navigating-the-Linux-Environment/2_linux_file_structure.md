@@ -12,8 +12,21 @@ In this lesson, we’ll introduce you to two essential Linux commands—cd (chan
 
 * * * * *
 
+## Getting Started
+
+1. Make sure you have your **Cloud Shell** environment ready.
+2. Open your **Class Notes** 
+3. Work through each activity, trying commands on your own. Record what you learn or notice.
+
+
+---
+
+
 Section 1: Understanding Basic Navigation Commands
 --------------------------------------------------
+
+> Note:
+> For now, just review these commands, we will be trying them out shortly!
 
 ### `cd` --- Change Directory
 
@@ -47,14 +60,19 @@ Before you can fully understand how Linux organizes its files and directories, i
 
 - The root directory (`/`) is the single parent of every file and directory on a Linux system. Think of it as the trunk of a tree, with all other directories branching from it.
 
-> Try:
->
-> ```
-> cd /
-> ls
-> ```
->
-> *You'll see important directories like `bin`, `boot`, `dev`, `etc`, `home`, `root`, `tmp`, `usr`, and others.*
+> Try the following two commands:
+> 1) cd /
+> 2) ls
+
+What do these commands do?
+- `cd /`
+This command changes your current working directory to the root directory (/). The root directory is the top-most folder in the Linux file system. No matter where you are, running cd / takes you to the starting point of all files and directories.
+
+- `ls`
+  
+This command lists the contents of the current directory. Right after running cd /, it will show you all the main folders located at the root level.
+
+You'll see important directories like `bin` (essential system programs), `boot` (boot loader files), `dev` (device files), `etc` (configuration files), `home` (users' personal folders), `root` (administrator's home folder), `tmp` (temporary files), usr (user programs and data), and others. Each of these plays a crucial role in how Linux is organized, which we are about to cover!
 
 * * * * *
 Section 3: Guided Exploration of Major Directories
@@ -97,22 +115,8 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
 
 #### /etc/passwd
 
--   What is it? A text file containing all user account information EXCEPT for the password itself. Each line describes a user on the system, including:
-
-    -   Username
-    -   User ID (UID)
-    -   Group ID (GID)
-    -   User's real name/description
-    -   Home directory
-    -   Default shell
-
-    Example entry:
-
-    ```
-    alice:x:1000:1000:Alice:/home/alice:/bin/bash
-    ```
-
-    The `x` above shows that the actual password is not stored here.
+-   What is it? A text file containing all user account information EXCEPT for the password itself.
+  - We will be diving into this file in an upcoming lesson.   
 
 -   Why is this file important for cybersecurity?
 
@@ -127,19 +131,13 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
 #### /etc/shadow
 
 -   What is it? A highly protected file containing the hashed passwords for user accounts. *Hashing* means turning a password into a fixed string of characters using a one-way function; the system checks passwords by comparing hashes.
+  - We will be diving into this file in an upcoming lesson.   
 
-    Example entry:
-
-    ```
-    alice:$6$Q1D2C2...$pYsQsvf...:18965:0:99999:7:::
-    ```
-
-    Only the root user (administrator) can read `/etc/shadow`.
 
 -   Why is this file critical for cybersecurity?
 
     -   If an attacker gets access to `/etc/shadow`, they can attempt *offline* password cracking attacks---trying to guess user passwords without triggering alerts.
-    -   Strong permissions (typically `-rw-r----- root shadow`) are vital. Any misconfiguration can expose all user credentials.
+    -   Strong permissions are vital. Any misconfiguration can expose all user credentials.
     -   Forensic analysts check timestamps, new accounts, or suspicious password hashes here after suspected breaches.
 
 
@@ -171,7 +169,8 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
 -   Only root can access this folder.
 -   Security: Often contains scripts, tools, or sensitive data used by the admin---targeted by attackers who gain elevated privileges.
 
-> Hands-on: Try: `ls /root` (You may need `sudo ls /root`)
+> Hands-on: Try: `sudo ls /root`
+> Note, that we had to add `sudo` to this command as this is a higher privileged directory.
 
 * * * * *
 
@@ -218,7 +217,7 @@ You'll revisit these critical areas many times as you progress in Linux, securit
 
 * * * * *
 
-Linux File System Exploration Activity
+Activity: Linux File System Exploration
 ======================================
 
 Objective: Practice using `ls` and `cd` to navigate the Linux file system. Discover important directories and files, research unfamiliar items, build a directory map, and explore some advanced system directories.

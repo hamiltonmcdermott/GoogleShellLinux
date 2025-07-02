@@ -215,7 +215,7 @@ But don't worry, you won't be tackling this all at once! You'll be working on th
 
 -   In Module 4, you'll begin by exploring and documenting the initial state of your server.
 -   As your skills grow, you'll build on this work in Modules 6 and 8, hardening critical parts of the system step by step.
--   In Module 9, you'll bring everything together---conducting a final audit and preparing your work for presentation.
+-   In Module 9, you'll bring everything together---conducting a final audit and preparing your work for a final report.
 
 By spreading out the capstone over multiple modules, you'll gain experience in auditing, configuring, securing, and automating a Linux environment---developing both technical ability and real-world documentation skills. When you finish, you'll have a full project to showcase your expertise and a practical understanding of how to defend real systems against attack!
 

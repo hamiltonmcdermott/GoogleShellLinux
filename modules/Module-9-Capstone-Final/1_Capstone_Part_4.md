@@ -14,6 +14,18 @@ Why does this matter? In real-world environments, technical work without documen
 
 By completing this final step, you’re doing more than finishing a project—you’re demonstrating that you can take ownership of the entire hardening lifecycle, from assessment to action to communication. This is the capstone of your work, the artifact that turns your technical effort into a polished, client-ready product. Make it count.
 
+
+* * * * *
+
+### Accessing your Capstone
+
+
+Run the command `./capstone_container_start` to return to the container.
+
+This command will verify that the latest version of the container is installed, running, and will connect you automatically.
+
+If this command is not found, you will need to return to module 4, and download the script.
+
 ___
 
 ### Continuing Background: The Client

@@ -112,13 +112,13 @@ Before you can work on your Capstone project, you need to know how to access and
 
 ---
 
-### 1\. **Open Your Terminal**
+### 1. **Open Your Terminal**
 
 You’ll be working from the command line—just like a real security pro. This will be your Google Cloud Shell.
 
 ---
 
-### 2\. **Environment Setup**
+### 2. **Environment Setup**
 
 Before you can use your capstone environment, you’ll need to configure your lab for this course.  
 This setup step prepares everything behind the scenes so your capstone project will run smoothly.
@@ -128,52 +128,14 @@ Run the following command to set up your environment:
 
 ```sh
 # Placeholder: Replace with the actual wget command when available
-wget <URL-to-setup-script> && bash <script-name>.sh
+cd ~/ &&wget <URL-to-setup-script> && chmod +x capstone_container_start.sh && ./capstone_container_start.sh
 ```
-
-
-
-### 3\. **Navigate to the Capstone Directory**
-
-Your capstone project folder is called `capstone`. First, we need to move into that directory:
-> Note: folder is synonymous with directory.
-
-```sh
-cd ~/capstone
-```
-Explanation:
-
--   `cd` = "change directory"
--   `~` = your home folder
--   `capstone` = the project directory
-
-Now, you're inside the capstone folder which contains all the files and scripts you need for your project.
-
-* * * * *
-
-### 4\. Start Your Capstone Project Environment
-
-Inside the capstone directory is a script (automated program) called `capstone_start.sh`. This script will:
-
--   Launch the Docker container that contains your vulnerable Linux server
--   Automatically log you in as the project user so you can begin working
-
-To start your environment, type:
-
-```
-./capstone_start.sh
-```
-
-Explanation:
-
--   The `./` tells Linux to run the script from your current location
--   `capstone_start.sh` is the file name of the script
 
 After this runs, you'll be using the vulnerable Linux system *inside* the Docker container.
 
 * * * * *
 
-### 5\. Working in the Capstone Environment
+### 3. Working in the Capstone Environment
 
 You are now "inside" your capstone Linux server.
 
@@ -183,26 +145,37 @@ You are now "inside" your capstone Linux server.
 
 * * * * *
 
-### 6\. Saving Your Work
+### 4. Saving Your Work
 
--   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal (unless your instructor says otherwise).
+-   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal 
 -   Always double-check your instructions to make sure you're saving files in the correct locations.
+
+* * * * * 
+  
+### 5. Creating the environment
+
+From inside your container you should see `root@Baker_Street_Linux_Server:/# ` in your terminal
+
+- You will need to run the following setup command to prepare the environment
+```sh
+cd ~/ &&wget <URL-to-setup-script> && chmod +x container_setup.sh && ./container_setup.sh
+```
 
 * * * * *
 
-### 6\. Leaving the Capstone Environment
+### 6. Leaving the Capstone Environment
 
 When you are finished working:
 
--   Type `exit` and press Enter, or press `Ctrl + D`
+-   Type `exit` and press Enter
 -   This will safely log you out of the vulnerable server and take you back to your regular terminal prompt (outside the Docker container)
 -   Now you can close your terminal or computer if needed
 
 * * * * *
 
-### 7\. Returning to the Capstone Project Later
+### 7. Returning to the Capstone Project Later
 
-When you're ready to continue your capstone project, repeat the same process
+Run the command `./capstone_container_start` to return to the container.
 
 ## Capstone Project
 

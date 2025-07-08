@@ -80,7 +80,7 @@ Let's go step by step and explain what's happening along the way.
 First, use `cd` (change directory) to go into the folder that contains the files you'll investigate:
 
 ```sh
-cd /03-instructor/day1/preview_demonstration/evidence_directory
+cd ~/activities/preview_demonstration/evidence_directory
 ```
 
 What does this do?
@@ -507,7 +507,7 @@ Your steps:
 1.  Navigate to the directory containing the log files:
 
     ```
-    cd /03-instructor/day1/cat_demonstration/Logfile_evidence
+    cd ~/activities/cat_demonstration/Logfile_evidence
     ```
 
 2.  Confirm the directory contains the log files:

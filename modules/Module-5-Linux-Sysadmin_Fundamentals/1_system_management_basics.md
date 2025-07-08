@@ -51,6 +51,9 @@ Goal: Learn to tell the difference between normal, runaway, or malicious process
 
 *Administrators use `top` and `ps` to check system health. If a machine runs out of resources, it can become slow or unusable.*
 
+> Note:
+>   The `top`, `ps`, and `kill` commands work regardless of your current location in the Linux file system. These are global commands, meaning you can run them from any directory because they interact with the system as a whole---not just your current folder.
+
 * * * * *
 
 ### 💡 Self-Check: Why could attackers run programs that use a lot of resources?

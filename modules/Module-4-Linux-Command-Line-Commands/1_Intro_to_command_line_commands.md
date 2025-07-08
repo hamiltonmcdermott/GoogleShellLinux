@@ -244,17 +244,12 @@ What this does:
 -   `pwd` stands for "print working directory."
 -   It shows the absolute path (location) of your current folder in the system hierarchy.
 
-What you should see (your output will differ based on your setup):
+What you should see (your output will differ based on your username):
 
 ```
 /home/YOURUSERNAME
 ```
 
-or
-
-```
-/home/YOURUSERNAME/somefolder
-```
 
 This is helpful for: Making sure you always know *where* you are before creating, moving, or deleting files.
 

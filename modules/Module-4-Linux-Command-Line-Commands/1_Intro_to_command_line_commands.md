@@ -280,18 +280,20 @@ Look for a folder named security_evidence---you'll need it in the next step.
 
 ### 4️⃣ Move Into the Target Directory: Changing Directory
 
-Now let's go into the `security_evidence` directory. Type:
+Now let's go into the `activities` directory, note that this is the directory where you will be doing a lot of your class activities.
+
+Type:
 
 ```
-cd security_evidence
+cd activities
 ```
 
 What this does:
 
 -   `cd` stands for "change directory."
--   It moves you from your current folder into the one named after the command (`security_evidence`).
+-   It moves you from your current folder into the one named after the command (`activities`).
 
-Pro Tip: Type the first few letters (`cd sec`) and hit the Tab key. If only one possible match exists, the name will autocomplete for you!
+Pro Tip: Type the first few letters (`cd act`) and hit the Tab key. If only one possible match exists, the name will autocomplete for you!
 
 Verify you're now inside the right folder by checking your location again:
 
@@ -302,18 +304,42 @@ pwd
 Expected output (your path will vary):
 
 ```
-/home/YOURUSERNAME/security_evidence
+/home/YOURUSERNAME/activities
 ```
 
 * * * * *
 
 ### 5️⃣ Create New Folders: Making Directories
 
-In your new location, let's make two folders for organizing evidence. Type these two commands, pressing Enter after each:
+In your new location, let's make a folders for doing our practice. Type this command and press enter
+
+```
+mkdir practice
+```
+
+What this does:
+
+-   `mkdir` stands for "make directory."
+-   This command creates a new, empty folder with the name you provide after the command, `practice`
+
+Check your work: Type:
+
+```
+ls
+---
+
+Now change into this practice directory with the following command:
+
+```
+cd practice
+---
+
+Now lets make a few more directories for our practice, type them one at a time and press enter after each command
 
 ```
 mkdir Case1
 mkdir Case2
+mkdir Case3
 ```
 
 What this does:
@@ -330,7 +356,7 @@ ls
 Expected output:
 
 ```
-Case1  Case2
+Case1  Case2 Case3
 ```
 
 This shows that both folders were created successfully.
@@ -423,18 +449,27 @@ What this does:
 Sample output:
 
 ```
-1  echo "Hello World"
-2  pwd
-3  ls
-4  cd security_evidence
-5  mkdir Case1
-6  mkdir Case2
-7  ls
-8  cd Case1
-9  touch case1_evidence
-10 ls
-11 clear
-12 history
+  1  cd ~
+  2  echo "Cyber is Cool"
+  3  pwd
+  4  ls
+  5  cd activities
+  6  pwd
+  7  mkdir practice
+  8  ls
+  9  cd practice
+ 10  mkdir Case1
+ 11  mkdir Case2
+ 12  mkdir Case3
+ 13  ls
+ 14  rmdir Case3
+ 15  ls
+ 16  cd Case1
+ 17  touch case1_evidence
+ 18  ls
+ 19  rm mistake.txt
+ 20  clear
+ 21  history
 ```
 
 You're done with your first round of command line navigation! Take a screenshot of your terminal or paste your favorite commands/tricks into your Class Notes Google Doc.

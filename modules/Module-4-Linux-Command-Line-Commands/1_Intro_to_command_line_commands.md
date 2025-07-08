@@ -214,7 +214,7 @@ echo "Cyber is Cool"
 
 What this does:
 
--   `Cyber is Cool` is a command that prints text or variables to the terminal.
+-   `echo` is a command that prints text or variables to the terminal.
 -   Whatever you put inside the quotes will be displayed by the terminal.
 
 What you should see:

@@ -105,7 +105,6 @@ apt update
 
 ```
 sudo su
-# password may be required (try your current user's password)
 whoami
 ```
 

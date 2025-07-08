@@ -363,10 +363,9 @@ Step 1: Start the Simulation
 1.  In your terminal, run the following command to simulate suspicious activity:
 
     ```
-    sudo bash /home/instructor/Documents/research/a9xk.sh
+    sudo bash ~/a9xk.sh
     ```
 
-    -   Password: `cybersecurity`
     -   Wait for the command to finish. (You'll see your normal prompt after it runs.)
 
 * * * * *
@@ -375,6 +374,10 @@ Step 2: Investigate the Suspicious Script
 -----------------------------------------
 
 2\. Read the contents of the script file (in case you haven't already):
+
+    ```
+    cat ~/a9xk.sh
+    ```
 
 * * * * *
 
@@ -502,7 +505,7 @@ Step 1: Run the Suspicious Script
 Command:
 
 ```
-sudo bash /home/instructor/Documents/research/a9xk.sh
+sudo bash ~/a9xk.sh
 ```
 
 -   Effect: This runs a script that likely starts a CPU-intensive process (e.g. using `stress`).
@@ -516,7 +519,7 @@ Step 2: Review the Script's Contents
 Command:
 
 ```
-cat /home/instructor/Documents/research/a9xk.sh
+cat ~/a9xk.sh
 ```
 
 Expected Output:
@@ -705,7 +708,7 @@ Example answers for a report:
 Common Commands Used
 --------------------
 
--   `cat /home/instructor/Documents/research/a9xk.sh`
+-   `cat ~/a9xk.sh`
 -   `top`
 -   `ps aux > ~/currently_running_processes`
 -   `ps a`

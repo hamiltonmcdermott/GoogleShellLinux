@@ -64,8 +64,10 @@ By the end of this lesson, you will be able to:
 
 ---
 
-> **Pro Tip:**
+> **Pro Tip 1:**
 > Remember, all Linux commands and file/directory names are case sensitive. Case1 is not the same as case1. Be careful when typing commands and names to avoid errors due to capitalization!
+> 
+> **Pro Tip 2:**
 > Even experienced professionals constantly look up command options or errors. Pay attention to what commands surprise you, and jot them down—they may come in handy on your capstone or in your future career.
 
 ---

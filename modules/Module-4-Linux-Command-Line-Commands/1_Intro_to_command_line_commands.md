@@ -198,7 +198,15 @@ Let’s walk through each step using Google Cloud Shell:
 
 ### 1️⃣ Run Your First Command: Displaying a Message
 
-Let's get started by running a basic command in the terminal. This was a command we introduced during the first module.  At the prompt, type the following and press Enter:
+Before we begin, it's important that everyone is starting from the same place in their Cloud Shell environment. For consistency, we need to make sure you are working from your home directory. To do this, type the following command and press Enter:
+
+```
+cd ~
+```
+
+The `cd` command stands for "change directory," and the tilde symbol (`~`) is a shortcut for your home directory. Running this command ensures you are in the correct location before proceeding with the rest of the lesson. Please go ahead and run this command now.
+
+Now let's get started by running a basic command in the terminal. This was a command we introduced during the first module.  At the prompt, type the following and press Enter:
 
 ```
 echo "Cyber is Cool"

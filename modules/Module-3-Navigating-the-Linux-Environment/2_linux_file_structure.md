@@ -38,6 +38,8 @@ Section 1: Understanding Basic Navigation Commands
 ### `ls` --- List Directory Contents
 
 -   Use to see what files and directories are inside a directory.
+> Note:
+> In an upcoming lesson, you will learn how to differenteate between a file and a directory.
 -   Syntax: `ls [options] [directory]`
     -   `ls` (just the command alone) lists files where you are.
     -   `ls /home` lists what's inside `/home`.

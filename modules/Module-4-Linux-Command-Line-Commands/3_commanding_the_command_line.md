@@ -41,7 +41,7 @@ Put yourself back in the role of a security analyst at Candy Corp. Thanks to you
 
 ### Instructions
 
-Complete all steps **using only the command line**, working in the `/03-student/day2/warmup/` directory:
+Complete all steps **using only the command line**, working in the `~/activities/warmup/` directory:
 
 1. **Make a directory** called `additional_evidence` inside `warmup`.
 2. **Navigate** to the directory that contains the `physical_access_logs` directory.
@@ -89,7 +89,7 @@ Here is one way to complete the warm-up. Your specific file names may vary based
 ## 1. Change to the Activity Directory
 
 ```sh
-cd /03-student/day2/warmup/
+cd ~/activities/warmup/
 ```
 
 * * * * *
@@ -317,7 +317,7 @@ Your task:
 1.  Navigate into the demonstration directory:
 
     ```
-    cd /03-instructor/day2/find_demonstration/
+    cd ~/activities/find_demonstration/
     ```
 
 2.  Find the "apache" directory (case-insensitive):
@@ -371,12 +371,12 @@ Continue your journey as a security analyst at Candy Corp! This time, you're inv
 
 ## Instructions
 
-Complete the following steps using only the command line, working in the `/03-student/day2/finding_your_way/` folder on your Ubuntu VM:
+Complete the following steps using only the command line, working in the `~/activities/finding_your_way/` folder on your Ubuntu VM:
 
 1. **Navigate into the `PeanutButtery.net` directory.**
    - Use:
      ```sh
-     cd /03-student/day2/finding_your_way/PeanutButtery.net
+     cd ~/activities/finding_your_way/PeanutButtery.net
      ```
 
 2. **Find all directories that include the word "secret" in their names.**
@@ -420,7 +420,7 @@ When finished, compare your steps and answers with the solution file below.
 ## 1. Navigate into the Target Directory
 
 ```sh
-cd /03-student/day2/finding_your_way/PeanutButtery.net
+cd ~/activities/finding_your_way/PeanutButtery.net
 ```
 
 * * * * *
@@ -586,7 +586,7 @@ Goal: Prove (or disprove) that Sally Stealer logged in and made a transfer on Ma
 1.  Navigate to the grep demonstration folder:
 
     ```
-    cd /03-instructor/day2/grep_demonstration/
+    cd ~/activities/grep_demonstration/
     ```
 
 2.  List all log files:
@@ -633,7 +633,7 @@ Continue your investigation as a security analyst for Candy Corp! Even though Su
 
 ## Instructions
 
-Using only the command line, complete the following steps in the `/03-student/day2/finding_your_way/` folder on your Ubuntu virtual machine:
+Using only the command line, complete the following steps in the `~/activities/finding_your_way/` folder on your Ubuntu virtual machine:
 
 1\. **Navigate back into the `PeanutButtery.net` directory** that contains the secret recipes.
     - Recall: `grep` by default does **not** search subdirectories. Be sure you're in the directory where the secret recipes are.
@@ -675,7 +675,7 @@ Scroll down to check your answers with the solution.
 ## 1. Navigate to the Directory
 
 ```sh
-cd /03-student/day2/finding_your_way/PeanutButtery.net
+cd ~/activities/finding_your_way/PeanutButtery.net
 ```
 
 2\. Search for `guavaberries` in All Files (Current Directory Only)
@@ -789,7 +789,7 @@ You need to count **how many such transfers** Sally has made.
 
 1. **Navigate to the activity directory:**
     ```sh
-    cd /03-instructor/day2/pipes_demonstration
+    cd ~/activities/pipes_demonstration
     ```
 
 2. **See Sally’s large transfers using grep:**
@@ -837,7 +837,7 @@ Your investigation at Candy Corp is reaching its conclusion! The company is read
 
 ## Instructions
 
-Complete the following steps using only the command line, in the `/03-student/day2/Gathering_Evidence` directory of your Ubuntu VM:
+Complete the following steps using only the command line, in the `~/activities/Gathering_Evidence` directory of your Ubuntu VM:
 
 1. **Create a directory** called `Sugar_evidence` inside the `Gathering_Evidence` folder.
 
@@ -894,7 +894,7 @@ In this walkthrough, you'll see one way to gather and package digital evidence u
 1. **Navigate to the activity folder:**
 
     ```sh
-    cd /03-student/day2/Gathering_Evidence/
+    cd ~/activities/Gathering_Evidence/
     ```
 
 2. **Create the evidence directory for Sugar Corp:**

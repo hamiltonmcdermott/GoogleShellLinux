@@ -225,7 +225,9 @@ You're continuing your role as a security analyst at Candy Corp, investigating i
 
 ### Your Task
 
-Using only the command line, complete the following steps **from inside the `/03-student/day1/oh_henry/` directory**:
+Using only the command line, complete the following steps **from inside the `~/activities/oh_henry/` directory**:
+
+Access this directory by running `cd ~/activities/oh_henry/`
 
 1. You will find two subfolders: one named for Henry and one for Ruth.
 2. Use **file preview commands** (`head`, `tail`, `more`, `less`) to examine the files in each folder and determine which files contain readable text data.
@@ -295,7 +297,7 @@ This guide walks through the solution for the "Oh Henry, What Did You Do?" activ
 ## 1. Navigate to the Activity Folder
 
 ```sh
-cd /03-student/day1/oh_henry/
+cd ~/activities/oh_henry/
 ```
 
 * * * * *
@@ -846,7 +848,7 @@ Your steps:
 1.  Navigate to the directory:
 
     ```
-    cd /03-instructor/day2/options/
+    cd ~/activities/options/
     ls
     ```
 
@@ -885,7 +887,7 @@ Your Steps:
 1.  Navigate to the activity directory:
 
     ```
-    cd /03-instructor/day2/manpages/
+    cd ~/activities/manpages/
     ```
 
 2.  Use a man page to learn what `wc` does:
@@ -933,7 +935,7 @@ Continue your journey as a security analyst at Candy Corp! The company has exper
 
 ## Scenario
 
-Your manager has provided **log files for each Candy Corp website** in the `/03-student/day2/learning_new_commands/` directory on your Ubuntu VM.
+Your manager has provided **log files for each Candy Corp website** in the `~/activities/learning_new_commands/` directory on your Ubuntu VM.
 **Each file contains multiple lines:**
 - Each line represents an hour.
 - Each line contains several IP addresses that connected to the website during that hour.
@@ -948,7 +950,7 @@ Count the total number of IP addresses in each file to determine which website w
 1. **Navigate to the Activity Directory**
 
     ```sh
-    cd /03-student/day2/learning_new_commands/
+    cd ~/activities/learning_new_commands/
     ls
     ```
 
@@ -1009,7 +1011,7 @@ Here is how you can solve the "Learn New Commands" activity step by step.
 ## Step 1. Navigate to the Folder
 
 ```sh
-cd /03-student/day2/learning_new_commands/
+cd ~/activities/learning_new_commands/
 ls
 ```
 

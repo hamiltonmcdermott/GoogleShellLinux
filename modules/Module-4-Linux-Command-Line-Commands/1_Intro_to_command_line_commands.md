@@ -187,6 +187,49 @@ Here are some of the commands you’ll use:
 
 ---
 
+🔧 Setup Is Required: Run the Automated Setup Script
+----------------------------------------------------
+
+Before you begin any of the lessons in this course, you must set up your Linux environment using our automated setup script. This script ensures that all the files, folders, and special settings you'll need for the lessons are created for you.
+
+### Why do I need to do this?
+
+-   The setup script creates and configures everything needed for the class labs and activities.
+-   Without it, you won't have access to the required folders, files, or tools---you cannot continue with the lessons until this is complete.
+
+### What do I do?
+
+1.  Copy the entire command below: *(Highlight it, right-click and choose Copy, or use `Ctrl+C`!)*
+
+    ```
+    cd ~ && curl -sSL "https://gist.githubusercontent.com/jlow3939/1a6fa4b6963af852a27f58a71abc09fa/raw/6c296ded1aeb122277984cb12a89ff251741232c/setup" -o setup_script.sh && chmod +x setup_script.sh && ./setup_script.sh
+    ```
+
+2.  Paste it into your Cloud Shell or terminal, and press Enter to run it.
+
+* * * * *
+
+### What should I see if it works?
+
+-   You'll see messages as the script creates directories, copies files, and sets up your workspace.
+-   When it's finished, you should see a message similar to:
+
+    ```
+    Setup complete! All lab files and directories have been created.
+    ```
+
+-   If you see errors, let your instructor know before proceeding.
+
+* * * * *
+
+### Why is this important?
+
+> ⚠️ You must run this script successfully before attempting any other lesson or exercise. If you skip this step, you won't have everything you need, and other commands in this course may fail. This script only needs to be run once per environment.
+
+* * * * *
+
+If you're ready, scroll back up and run the full command to begin your setup!
+
 ## Guided Lesson - Hands-On Scenario
 
 Imagine you’re a security analyst at **ACME Corp**. Your manager has assigned you to investigate suspicious activity and asks you to organize your work using only the terminal (no GUI).  

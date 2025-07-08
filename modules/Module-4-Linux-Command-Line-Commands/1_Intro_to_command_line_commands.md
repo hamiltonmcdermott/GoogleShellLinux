@@ -514,7 +514,9 @@ Now it's your turn to put your new command line skills to work! In this scenario
 You need to create and organize evidence files for **email**, **logs**, and **web access**. Even though these files are empty for now, they will help you organize your findings about the suspicious employee.
 
 **Instructions:**  
-Using only the command line, complete these steps *while inside the `/03-student/day1/take_5/` directory* in your Ubuntu environment:
+Using only the command line, complete these steps *while inside the `~/activities/take_5/` directory* in your Ubuntu environment:
+
+- To access this directory, run the following command `cd ~/activities/take_5`
 
 1. Create a folder called `Internal_Investigation_Employee_A`.
 2. Navigate into the `Internal_Investigation_Employee_A` folder.
@@ -554,7 +556,7 @@ After you’ve tried the activity on your own, compare your process to the solut
     pwd
     ```
 
-    *This should show a path ending in `/03-student/day1/take_5/Internal_Investigation_Employee_A`.*
+    *This should show a path ending in ` ~/activities/take_5/Internal_Investigation_Employee_A`.*
 
 4. **Create three files:**
 
@@ -692,19 +694,20 @@ Scenario: You're a security analyst at ACME Corp. Your manager asks you to creat
 
 Here's what to do:
 
-> 1.  Open Google Cloud Shell or your terminal and ensure you are in the `/03-instructor/day1/pathnav_demonstration/` directory.
-> 2.  Run `pwd` to check your current location. You should see:
+> 1.  Open Google Cloud Shell or your terminal and ensure you are in the `~/activities/pathnav_demonstration/` directory.
+> 2.  Run `~/activities/pathnav_demonstration/` to access this directory
+> 3.  Run `pwd` to check your current location. You should see:
 >
 >
 >
 >     ```
->     /03-instructor/day1/pathnav_demonstration/
+>     `<your home directory>/activities/pathnav_demonstration/`
 >     ```
 >
 >
 >
 >
-> 3.  Navigate into the `security_evidence/Case2/` directory with a relative path:
+> 4.  Navigate into the `security_evidence/Case2/` directory with a relative path:
 >
 >
 >
@@ -715,18 +718,18 @@ Here's what to do:
 >
 >
 >
-> 4.  Run `pwd` again. You should see:
+> 5.  Run `pwd` again. You should see:
 >
 >
 >
 >     ```
->     /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/
+>     ~/activities/pathnav_demonstration/security_evidence/Case2/
 >     ```
 >
 >
 >
 >
-> 5.  Create an empty file called `case2_evidence` with:
+> 6.  Create an empty file called `case2_evidence` with:
 >
 >
 >
@@ -737,20 +740,20 @@ Here's what to do:
 >
 >
 >
-> 6.  List files (`ls`) to check that `case2_evidence` exists.
-> 7.  Now, use an absolute path. Go directly to the `Case1` directory (no matter where you are):
+> 7.  List files (`ls`) to check that `case2_evidence` exists.
+> 8.  Now, use an absolute path. Go directly to the `Case1` directory (no matter where you are):
 >
 >
 >
 >     ```
->     cd /03-instructor/day1/pathnav_demonstration/security_evidence/Case1/
+>     cd   ~/activities/pathnav_demonstration/security_evidence/Case1/
 >     ```
 >
 >
 >
 >
-> 8.  Run `pwd` and confirm your location.
-> 9.  Create an empty file called `Web_logs`:
+> 9.  Run `pwd` and confirm your location.
+> 10.  Create an empty file called `Web_logs`:
 >
 >
 >
@@ -761,8 +764,8 @@ Here's what to do:
 >
 >
 >
-> 10. `ls` to confirm.
-> 11. Go back to your home folder (top-level). Use:
+> 11. `ls` to confirm.
+> 12. Go back to your home folder (top-level). Use:
 >
 >
 >
@@ -783,7 +786,7 @@ Here's what to do:
 >
 >
 >     (Add as many `../` as needed.)
-> 12. Run `pwd` and confirm you're back at `/home/YOURUSERNAME` (or whatever your home path is).
+> 13. Run `pwd` and confirm you're back at `/home/YOURUSERNAME` (or whatever your home path is).
 
 Record each command and the result in your Class Notes!
 
@@ -840,13 +843,13 @@ Scenario continues: Your manager wants you to move and copy files for your inves
 
 Follow these steps:
 
-> 1.  Make sure you're in the `/03-instructor/day1/pathnav_demonstration/` directory (`pwd` to check).
+> 1.  Make sure you're in the `~/activities/pathnav_demonstration/` directory (`pwd` to check).
 > 2.  Move `Web_logs` from the `Case1` directory to the `Case2` directory:
 >
 >
 >
 >     ```
->     mv /03-instructor/day1/pathnav_demonstration/security_evidence/Case1/Web_logs /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/
+>     mv ~/activities/pathnav_demonstration/security_evidence/Case1/Web_logs ~/activities/pathnav_demonstration/security_evidence/Case2/
 >     ```
 >
 >
@@ -857,7 +860,7 @@ Follow these steps:
 >
 >
 >     ```
->     cp /03-instructor/day1/pathnav_demonstration/security_evidence/Case2/Web_logs /03-instructor/day1/pathnav_demonstration/security_evidence/
+>     cp ~/activities/pathnav_demonstration/security_evidence/Case2/Web_logs ~/activities/pathnav_demonstration/security_evidence/
 >     ```
 >
 >
@@ -868,7 +871,7 @@ Follow these steps:
 >
 >
 >     ```
->     cd /03-instructor/day1/pathnav_demonstration/security_evidence/
+>     cd ~/activities/pathnav_demonstration/security_evidence/
 >     ls
 >     ```
 >
@@ -919,7 +922,7 @@ You're still a security analyst at **Candy Corp**, continuing your investigation
 ### Your Task
 
 
-Using only the command line (in Google Cloud Shell or your terminal), complete the following steps **from inside the `/03-student/day1/take_5` directory**:
+Using only the command line (in Google Cloud Shell or your terminal), complete the following steps **from inside the `~/activities/take_5` directory**:
 
 ### Steps
 
@@ -953,7 +956,7 @@ Here's how to complete each part of the activity with the correct commands and e
 
 **1. Create the new folder for Employee B:**
 
-From the `/03-student/day1/take_5` directory, run:
+From the `~/activities/take_5` directory, run:
 
 ```sh
 mkdir Internal_Investigation_Employee_B
@@ -966,7 +969,7 @@ mkdir Internal_Investigation_Employee_B
 2\. Move `email_evidence` from Employee A to Employee B (using absolute paths):
 
 ```
-mv /03-student/day1/take_5/Internal_Investigation_Employee_A/email_evidence /03-student/day1/take_5/Internal_Investigation_Employee_B/
+mv ~/activities/take_5/Internal_Investigation_Employee_A/email_evidence ~/activities/take_5/Internal_Investigation_Employee_B/
 ```
 
 -   `mv` stands for "move."
@@ -977,7 +980,7 @@ mv /03-student/day1/take_5/Internal_Investigation_Employee_A/email_evidence /03-
 3\. Copy `log_evidence` from Employee A to Employee B (using absolute paths):
 
 ```
-cp /03-student/day1/take_5/Internal_Investigation_Employee_A/log_evidence /03-student/day1/take_5/Internal_Investigation_Employee_B/
+cp ~/activities/take_5/Internal_Investigation_Employee_A/log_evidence ~/activities/take_5/Internal_Investigation_Employee_B/
 ```
 
 -   `cp` stands for "copy."
@@ -990,8 +993,8 @@ cp /03-student/day1/take_5/Internal_Investigation_Employee_A/log_evidence /03-st
 Display the files in both Employee A's and Employee B's folders:
 
 ```
-ls /03-student/day1/take_5/Internal_Investigation_Employee_A
-ls /03-student/day1/take_5/Internal_Investigation_Employee_B
+ls ~/activities/take_5/Internal_Investigation_Employee_A
+ls ~/activities/take_5/Internal_Investigation_Employee_B
 ```
 
 What you should see:

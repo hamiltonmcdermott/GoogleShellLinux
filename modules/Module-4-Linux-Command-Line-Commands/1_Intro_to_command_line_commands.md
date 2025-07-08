@@ -202,7 +202,7 @@ Before you begin any of the lessons in this course, you must set up your Linux e
 1.  Copy the entire command below: *(Highlight it, right-click and choose Copy, or use `Ctrl+C`!)*
 
     ```
-    cd ~ && curl -sSL "https://gist.githubusercontent.com/jlow3939/e0b92c4df4f4c6710bfcbbec5a7231a7/raw/982cea312f21910608794f281a5c8232b84a2f59/setup2" -o setup_script.sh && chmod +x setup_script.sh && ./setup_script.sh
+    cd ~ && curl -sSL "https://gist.githubusercontent.com/jlow3939/1a6fa4b6963af852a27f58a71abc09fa/raw/e8efda55b513a1e863696542dc5ef2c677b5f48b/setup" -o setup_script.sh && chmod +x setup_script.sh && ./setup_script.sh
     ```
 
 2.  Paste it into your Cloud Shell or terminal, and press Enter to run it.

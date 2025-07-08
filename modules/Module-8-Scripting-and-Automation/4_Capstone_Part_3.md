@@ -14,6 +14,20 @@ To support your scripting efforts, you’ve been provided with templates that ou
 
 By the end of this part, you’ll have turned a series of manual hardening tasks into reusable automation tools—giving you a powerful, professional skill that extends far beyond this single project. These scripts will serve as a capstone to your work so far and a foundation for future system hardening efforts. Let’s get started.
 
+* * * * *
+
+### Accessing your Capstone
+
+
+Run the command `./capstone_container_start` to return to the container.
+
+This command will verify that the latest version of the container is installed, running, and will connect you automatically.
+
+If this command is not found, you will need to return to module 4, and download the script.
+
+---
+
+
 ### Continuing Background: The Client
 
 The Baker Street Corporation (BSC) has seen measurable progress since your initial engagement. What began as a system full of red flags—outdated user accounts, insecure SSH settings, and unmonitored services—has now been brought under control through a series of focused hardening steps. Thanks to your work, access is tighter, privileges are restricted, and the server is no longer the easy target it once was.

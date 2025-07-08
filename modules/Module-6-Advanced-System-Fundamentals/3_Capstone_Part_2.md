@@ -14,6 +14,16 @@ The second part of this module moves outward to **network-facing** and **service
 Each task in this module builds directly on your earlier discovery work. Now that you know who the users are, what services are running, and where vulnerabilities might exist, you can begin enforcing security best practices. Pay close attention to the specific requirements—whether you’re locking accounts, editing configuration files, or auditing permissions, every command contributes to the overall integrity of the system.
 
 By the end of this module, you’ll have addressed both the internal and external vectors of compromise. You’ll have taken control of user access, restricted privilege escalation, locked down remote entry points, and put systems in place to monitor future events. This is where system hardening moves from theory to practice—and where your role as a security professional truly begins.
+---
+
+### Accessing your Capstone
+
+Run the command `./capstone_container_start` to return to the container.
+
+This command will verify that the latest version of the container is installed, running, and will connect you automatically.
+
+If this command is not found, you will need to return to module 4, and download the script.
+
 
 ⸻
 ### Continuing Background: The Client

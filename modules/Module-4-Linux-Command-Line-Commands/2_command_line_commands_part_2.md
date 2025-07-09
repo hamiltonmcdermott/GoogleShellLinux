@@ -990,7 +990,7 @@ Count the total number of IP addresses in each file to determine which website w
 
 Once you've finished, check your results against the solution below.
 Well done on using man pages and command-line techniques like a true security analyst!
-```
+
 
 # Solution: Learn New Commands
 

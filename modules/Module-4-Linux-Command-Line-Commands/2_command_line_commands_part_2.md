@@ -375,7 +375,7 @@ The files with readable text data in Ruth's folder:
 Remove the others:
 
 ```
-rm dj.txt bb.txt b7.txt sd.txt ta.txt
+rm 77.txt aa.txt as.txt dc.txt  sd.txt ta.txt
 ```
 
 Check your result:

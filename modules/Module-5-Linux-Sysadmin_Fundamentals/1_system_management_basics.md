@@ -332,19 +332,18 @@ Now you see just relevant processes, making it much easier to find PIDs you migh
 
 ### Hands-On Practice
 
-> Try it yourself: Imagine you found `malicious.sh` in `/tmp`.
+> Try it yourself: 
 >
-> 1.  Run it: `bash /tmp/malicious.sh`
-> 2.  In another terminal, run `top` to see the system's process activity.
+> 1.  Open up your terminal if you haven't already
+> 2.  In your terminal, run `top` to see the system's process activity.
 > 3.  Use `ps` to list currently running processes: `ps aux`
-> 4.  Locate the suspicious process and note how much memory/CPU it uses.
-> 5.  Stop the process using `kill` with its process ID (PID): `kill PID` *(You might need `kill -9 PID` to force-kill.)*
+> 4.  Choose a process and note how much memory/CPU it uses.
 
 Reflection:
 
 -   Which processes use the most memory or CPU?
--   How did the system respond when you killed the process?
--   What commands were most useful?
+-   What command could you use to stop a process?
+
 
 Record your steps and findings in your notes.
 

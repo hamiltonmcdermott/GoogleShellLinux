@@ -1003,7 +1003,7 @@ cd ~/activities/learning_new_commands/
 ls
 ```
 
-You should see the website log files (e.g., `candy1.log`, `candy2.log`, ...).
+You should see the website log files (e.g., Chocolateyfun.com, GummyGummy.com, PeanutButtery.net ...).
 
 * * * * *
 
@@ -1011,7 +1011,7 @@ Step 2. Preview the Log Files
 -----------------------------
 
 ```
-head candy1.log
+head Chocolateyfun.com
 ```
 
 This shows examples of multiple IP addresses per line.
@@ -1034,21 +1034,19 @@ Step 4. Count IP Addresses in Each File
 ---------------------------------------
 
 ```
-wc -w candy1.log
-wc -w candy2.log
-wc -w candy3.log
+wc -w Chocolateyfun.com
+wc -w GummyGummy.com
 # ...repeat for each file
 ```
 
 -   The result will look like:
 
     ```
-    45 candy1.log
-    103 candy2.log
-    76 candy3.log
+    157 Chocolateyfun.com
+    111 GummyGummy.com...
     ```
 
--   The website with the largest number is likely the attack target (e.g., `candy2.log` if it has the largest count).
+-   The website with the largest number is likely the attack target (e.g., `PeanutButtery.net` if it has the largest count).
 
 * * * * *
 
@@ -1064,9 +1062,12 @@ wc -w * > Connections_by_website
 -   This saves output like:
 
     ```
-    45 candy1.log
-    103 candy2.log
-    76 candy3.log
+  157 Chocolateyfun.com
+  111 GummyGummy.com
+  535 PeanutButtery.net
+  131 Stickytoffee.com
+  115 SugaryGoodness.com
+1049 total
     ...
     ```
 

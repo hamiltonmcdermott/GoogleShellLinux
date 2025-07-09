@@ -739,7 +739,7 @@ Scenario: You're a security analyst at ACME Corp. Your manager asks you to creat
 Here's what to do:
 
 > 1.  Open Google Cloud Shell or your terminal and ensure you are in the `~/activities/pathnav_demonstration/` directory.
-> 2.  Run `~/activities/pathnav_demonstration/` to access this directory
+> 2.  Run `cd ~/activities/pathnav_demonstration/` to access this directory
 > 3.  Run `pwd` to check your current location. You should see:
 >
 >

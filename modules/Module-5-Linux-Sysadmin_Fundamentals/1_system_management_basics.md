@@ -932,7 +932,7 @@ Terminator Features Recap:
     ```
 
 -   Reinstall it if you'd like.
--   Search for another terminal (e.g., `tilix` or `gnome-terminal`) and install it. Compare features.
+
 
 * * * * *
 

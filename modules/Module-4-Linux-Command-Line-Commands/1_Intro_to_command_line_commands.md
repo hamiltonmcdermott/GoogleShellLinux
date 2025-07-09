@@ -708,6 +708,9 @@ Here, the `./` (dotslash) means "start from right here."
 
 ---
 
+> Note:
+> Absolute paths are like asking for exact driving directions from New York to Miami, specifying every turn and street along the entire way, no matter where you start. Relative paths, on the other hand, are like giving directions to Miami starting from your current location, focusing only on the next steps you need to take. With absolute paths, the destination is always fixed and complete; with relative paths, the route depends on where you begin. In Linux, absolute paths show the full location of a file, while relative paths show how to get to a file starting from your present location in the system.
+
 ### Why Use Paths in the Command Line?
 
 Using paths (both absolute and relative) helps you move around quickly and efficiently.

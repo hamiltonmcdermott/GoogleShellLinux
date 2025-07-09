@@ -992,12 +992,6 @@ Once you've finished, check your results against the solution below.
 Well done on using man pages and command-line techniques like a true security analyst!
 ```
 
-* * * * *
-
-Solution Guide: Learn New Commands
-==================================
-
-```
 # Solution: Learn New Commands
 
 Here is how you can solve the "Learn New Commands" activity step by step.

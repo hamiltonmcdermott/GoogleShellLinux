@@ -630,7 +630,7 @@ You're still in your role as security analyst at Candy Corp, racing the clock to
 
 Ready? Go stop that recipe leak!
 
-# Solution Guide: Internal Investigation---Find the Kit Kat Burglar
+# Solution Guide: Internal Investigation - Find the Kit Kat Burglar
 
 Here's a step-by-step solution for the activity:
 

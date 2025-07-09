@@ -606,7 +606,8 @@ You're still in your role as security analyst at Candy Corp, racing the clock to
     - Preview the files; if they look like gibberish in preview but you suspect they might be images, double check their file type.
     - Use the `file` command (`file filename.txt`) to determine the real file type.
     - If it's an image (e.g., JPEG, PNG), use the `mv` command to rename it with the correct image extension (e.g., `.jpg` or `.png`).
-    - (Optional) Try opening the images using `gimp <filename>` if GIMP is installed, and make a note of what's in the picture.
+    - As an additional challenge, see if you can download the image and view it on your computer
+
 
 ---
 
@@ -685,11 +686,6 @@ ls
     mv suspect1.txt suspect1.jpg   # or .png depending on type
     ```
 
--   (Optional) View images with:
-
-    ```
-    gimp suspect1.jpg
-    ```
 
 -   Return to main directory:
 
@@ -740,7 +736,7 @@ cat * > Candy-evidence.txt
 ---------------------------
 
 -   In Ruth's directory, after identifying files as images (`file` command), rename as appropriate (`.jpg`, `.png`).
--   Optionally, open in GIMP and describe the content in your notes.
+  
 
 * * * * *
 

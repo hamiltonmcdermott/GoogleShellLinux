@@ -97,9 +97,14 @@ Checkpoint:
 
         ```
         su john
-        ```
 
+        ```
 -   From a security standpoint, `su` lets you run commands with another user's permissions---this can be a risk if misused.
+        
+> Note:
+> All new users have been setup with the password of `cybersecurity` if you are prompted for the password enter in this password.
+
+
 
 * * * * *
 
@@ -344,7 +349,7 @@ Part 1: Investigating Sudo Access
     whoami
     ```
 
-    *Record the output (it should be `sysadmin`).*
+    *Record the output *
 
 2.  Find `sysadmin`'s sudo privileges.
 

@@ -30,6 +30,37 @@ Keep this summary and these objectives in mind as you move through the lesson an
 >
 >
 
+🔧 Setting Up Your Lab Environment for today's lesson
+-------------------------------------------
+
+Before you begin this lesson, you must set up your Linux environment using our automated script. This script creates all of the special users and groups you'll use in your activities. If you ever leave your Cloud Shell or VM and return another day, you'll need to run this script again to reset your environment.
+
+### How to do it
+
+1\. Copy and paste the command below into your terminal, then press Enter:
+
+```
+sudo su -c 'curl -sSL "https://gist.githubusercontent.com/jlow3939/748749a7c3e55dcb9b880374c84c7613/raw/0efc88289540d75c79486ae709a4f3a83d47f56c/setup3" -o setupscript && chmod +x setupscript && sh ./setupscript'
+```
+
+-   This command will:
+    -   Download and run a script that creates the user accounts and groups needed for your lab exercises.
+    -   Print a success message when your environment is ready.
+
+* * * * *
+
+### Important: 
+
+If you leave this lab and return later, you will need to rerun this command.
+
+-   Cloud Shell and some VMs reset parts your environment, such as users and groups, so this script must be run again to make sure all users and groups are present for the lesson.
+-   *If you skip this step, later commands in the lesson will fail!*
+
+* * * * *
+
+Once you see the setup completion message, continue with the lesson.
+
+
 Privileges, Root, sudo and su in Linux
 ======================================
 

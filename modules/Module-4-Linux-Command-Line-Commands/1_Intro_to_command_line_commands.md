@@ -222,7 +222,7 @@ Before you begin any of the lessons in this course, you must set up your Linux e
 
 ### Why is this important?
 
-> ⚠️ You must run this script successfully before attempting any other lesson or exercise. If you skip this step, you won't have everything you need, and other commands in this course may fail. This script only needs to be run once per environment.
+> ⚠️ You must run this script successfully before attempting any other lesson or exercise. If you skip this step, you won't have everything you need, and other commands in this course may fail. This script only needs to be run once.
 
 * * * * *
 

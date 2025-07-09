@@ -218,8 +218,6 @@ Before you begin any of the lessons in this course, you must set up your Linux e
     Setup complete! All lab files and directories have been created.
     ```
 
--   If you see errors, let your instructor know before proceeding.
-
 * * * * *
 
 ### Why is this important?

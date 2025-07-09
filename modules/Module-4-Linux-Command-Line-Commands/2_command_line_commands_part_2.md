@@ -1058,9 +1058,10 @@ Use a wildcard and redirect all counts into a summary file.
 ```
 wc -w * > Connections_by_website
 ```
+-   This saves output like:
 ```
 
--   This saves output like:
+
 
     ```
   157 Chocolateyfun.com

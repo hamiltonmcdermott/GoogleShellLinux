@@ -1068,8 +1068,7 @@ wc -w * > Connections_by_website
   131 Stickytoffee.com
   115 SugaryGoodness.com
 1049 total
-    ...
-    ```
+```
 
 You can then view the summary:
 

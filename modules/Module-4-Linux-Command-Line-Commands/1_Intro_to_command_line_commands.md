@@ -374,9 +374,9 @@ ls
 
 Now change into this practice directory with the following command:
 
-```
-cd practice
----
+
+`cd practice`
+
 
 Now lets make a few more directories for our practice, type them one at a time and press enter after each command
 

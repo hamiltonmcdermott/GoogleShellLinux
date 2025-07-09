@@ -215,7 +215,7 @@ Before you begin any of the lessons in this course, you must set up your Linux e
 -   When it's finished, you should see a message similar to:
 
     ```
-    Setup complete! All lab files and directories have been created.
+    Restoration complete!
     ```
 
 * * * * *
@@ -315,10 +315,10 @@ What this does:
 You might see output like:
 
 ```
-security_evidence  other_folder  notes.txt
+a9xk.sh  activities  epscript  setup_script.sh
 ```
 
-Look for a folder named security_evidence---you'll need it in the next step.
+Look for a folder named activities---you'll be using this folder to run many of our upcoming lessons
 
 * * * * *
 

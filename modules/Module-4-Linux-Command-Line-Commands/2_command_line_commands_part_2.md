@@ -576,7 +576,7 @@ You're now ready for the final challenge of this lesson: use all your terminal a
 As always, add any new commands, observations, and screenshots to your Class Notes and reach out on the help forum if you hit a snag.
 
 
-# Activity: Internal Investigation---Find the Kit Kat Burglar
+# Activity: Internal Investigation - Find the Kit Kat Burglar
 
 You're still in your role as security analyst at Candy Corp, racing the clock to stop secret recipes from leaking to Sugar Corp. Your manager has retrieved more files from Henry and Ruth's computers and needs you to build a combined evidence file for law enforcement.
 

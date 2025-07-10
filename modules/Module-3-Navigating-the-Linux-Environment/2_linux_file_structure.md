@@ -81,6 +81,9 @@ Section 3: Guided Exploration of Major Directories
 
 Linux organizes its files into a set of major directories, each with a specific, consistent purpose. Understanding these locations---and their security implications---is foundational for any IT, DevOps, or cybersecurity professional. Let's walk step-by-step through some of the most critical directories you'll encounter, what they contain, and why they matter.
 
+> Important Note:
+> Before we dive into our tour of the Linux file system, it’s important to note that we’ll be exploring many of the main directories and highlighting some common files found within them. Don’t be concerned if you don’t see every single file we reference—different versions of Linux (including the ones used in our test lab) can have variations, with certain files present or absent in each directory. The fundamentals are the same, so focus on understanding the general structure and purpose of each area, rather than memorizing every specific file.
+
 * * * * *
 
 ### /bin -- Essential User Commands

@@ -57,7 +57,7 @@ This will pull a local copy of Ubuntu to your shell environment.
 This will drop you into a Docker Container so you can practice in a safe environment.
 
 **NOTE:** Inside the Docker Container, you are already `root` so you do *not* need to run `sudo`
-As you work through the activities, take note of the commands using `sudo` as you would need root access on machines outside this sandbox.
+
 
 ### The Anatomy of Passwords
 
@@ -82,46 +82,41 @@ Together, these two files form the backbone of user identity and access control 
 From your Cloud Shell Editor, run the command `cat /etc/passwd`
 
 ```
-usernamet@cloudshell:~$ cat /etc/passwd
-root:x:0:0:root:/root:/bin/bash
-daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
-bin:x:2:2:bin:/bin:/usr/sbin/nologin
-sys:x:3:3:sys:/dev:/usr/sbin/nologin
+babbage:x:1002:1002::/home/babbage:/bin/bash
+lovelace:x:1003:1003::/home/lovelace:/bin/bash
+stallman:x:1004:1004::/home/stallman:/bin/bash
+sysadmin:x:1005:1005::/home/sysadmin:/bin/bash
+turing:x:1006:1006::/home/turing:/bin/bash
+vagrant:x:1007:1007::/home/vagrant:/bin/bash
 ```
 
-Note that towards the bottom of the screen, you will see your username followed by additional information
-
-```
-username:x:1000:1000::/home/username:/bin/bash
-```
 Let's break it down:
 
 - **username** — Username - The name of the user account.
 - **x** — Password Placeholder - This indicates the actual password hash is stored in /etc/shadow. If a password were stored here (bad practice), it would be visible.
-- **1000** — User ID (UID) - The unique numeric ID assigned to this user. UID 1000 is usually the first non-root user created on a Linux system.
-- **1000** — Group ID (GID) - Primary group ID. This usually corresponds to a group with the same name as the user
+- **1007** — User ID (UID) - The unique numeric ID assigned to this user. UID 1000 is usually the first non-root user created on a Linux system.
+- **1007** — Group ID (GID) - Primary group ID. This usually corresponds to a group with the same name as the user
 - **/home/username** — Home Directory - The path to the user’s home directory.
 - **/bin/bash** — Login Shell - The default shell the user gets when logging in—bash in this case.
 
 
-Because of the way the cloud shell creates the initial user, there are limitations on the default logon, so let's create a test user:
+Now let's create a test user:
 
-`sudo adduser testuser`
+`adduser testuser`
 - enter a password
-- all other fields can be left blank
+- all other fields can be left blank (just press enter to proceed)
 
 Now, run `cat /etc/passwd` again and note the last line
 
 ```bash
-testuser:x:1001:1001:,,,:/home/testuser:/bin/bash
+testuser:x:1008:1008:,,,:/home/testuser:/bin/bash
 ```
 
 Note that the UID and GID have increased by one and a new testuser home directory has been created
 
 
-Now we can look at the `/etc/shadow` file by running `sudo cat /etc/shadow`
+Now we can look at the `/etc/shadow` file by running `cat /etc/shadow`
 
-**Note:** `/etc/shadow` is a protected file so `sudo` is needed to view.
 
 ```bash
 testuser:$y$j9T$.OOFRvE9qkExfg0bh5jD91$C9LzBQ6XsPwIhEiD6OVnWtcZLjgWSckFoVD.BCGp2S6:20240:0:99999:7:::
@@ -210,24 +205,24 @@ This hands-on exercise will also give you insight into how different password le
 1. First, we need to create two user with weak passwords:
 
 ```bash
-sudo useradd testweak
-echo "testweak:password123" | sudo chpasswd
+useradd testweak
+echo "testweak:password123" | chpasswd
 
-sudo useradd testpattern
-echo "testpattern:qwerty2024" | sudo chpasswd
+useradd testpattern
+echo "testpattern:qwerty2024" | chpasswd
 ```
 
 2. Extract the password hashes:
 
 ```bash
-sudo unshadow /etc/passwd /etc/shadow > mypasswd.txt
+unshadow /etc/passwd /etc/shadow > mypasswd.txt
 ```
 
 3. Install `john` (If not installed)
 
 ```bash
-sudo apt update
-sudo apt install john
+apt update
+apt install john
 ```
 
 4. Run `John` with default wordlist
@@ -324,10 +319,10 @@ done < /etc/passwd
 chmod +x audit_password_policies.sh
 ```
 
-4. Run it with `sudo` to ensure full access:
+4. Run the following:
 
 ```bash
-sudo ./audit_password_policies.sh
+./audit_password_policies.sh
 ```
 
 This script audits each real user account on a Linux system to reveal their password aging policies, using the `chage` command to extract details like the minimum and maximum password age and warning intervals. It loops through each user with a UID of 1000 or higher, typically human users rather than system accounts, and clearly outputs their policy information. If an account has no password expiration set or allows users to change their password too frequently, the script flags it with a warning. This makes it easy for a network administrator to quickly assess which accounts are following security best practices and which pose a risk due to lax configurations.
@@ -405,7 +400,7 @@ Creating a user on a Linux system isn’t just about adding a name. It’s about
 1. Create a Secure User with Expiration Policy
 
 ```bash
-sudo adduser secureuser
+adduser secureuser
 ```
 
 This creates a new user named secureuser, generates a home directory, sets the default shell (usually /bin/bash), and prompts for a password and user info. This is the baseline account creation step.
@@ -413,7 +408,7 @@ This creates a new user named secureuser, generates a home directory, sets the d
 2. Configure the password agin policy
 
 ```bash
-sudo chage -M 90 -m 7 -W 14 secureuser
+chage -M 90 -m 7 -W 14 secureuser
 ```
 
 - -M 90 = max age: password must be changed every 90 days
@@ -423,7 +418,7 @@ sudo chage -M 90 -m 7 -W 14 secureuser
 3. Set the account to expire after 180 days.  
 
 ```bash
-sudo usermod -e $(date -d "+180 days" +%Y-%m-%d) secureuser
+usermod -e $(date -d "+180 days" +%Y-%m-%d) secureuser
 ```
 
 After 180 days, the account will be disabled unless reactivated. Useful for temp employees, contractors, or project-specific access.
@@ -437,13 +432,13 @@ Service accounts are special-purpose user accounts created by the system or appl
 1. First, we change the login shell of the nobody account to /usr/sbin/nologin, preventing any interactive login. This is essential for system or daemon users that should never access a shell session.
 
 ```bash
-sudo usermod -s /usr/sbin/nologin nobody
+usermod -s /usr/sbin/nologin nobody
 ```
 
 2. Lock the password of the nobody account, making it impossible to log in via password authentication. Combined with the nologin shell, this hardens service accounts against misuse.
 
 ```bash
-sudo passwd -l nobody
+passwd -l nobody
 ```
 
 3. Optional: List system accounts (UID < 1000). You can review these and decide which ones need to be locked down with the above methods.

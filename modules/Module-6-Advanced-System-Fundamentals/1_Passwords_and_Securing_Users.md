@@ -202,9 +202,9 @@ Now that you understand how passwords are stored, reused, and eventually targete
 
 This hands-on exercise will also give you insight into how different password lengths, complexities, and hashing algorithms affect cracking speed and success rates. As you work through the activity, pay attention to which passwords crack almost instantly and which take longer or resist entirely. Each result tells a story about human habits, system vulnerabilities, and what “secure” really means in practical terms. Remember: this lab is your controlled environment. Out in the real world, the same weaknesses you exploit here are what adversaries are counting on.
 
-1. First, we need to create two user with weak passwords:
+### 1\. Create Two Users With Weak Passwords
 
-```bash
+```
 useradd testweak
 echo "testweak:password123" | chpasswd
 
@@ -212,37 +212,77 @@ useradd testpattern
 echo "testpattern:qwerty2024" | chpasswd
 ```
 
-2. Extract the password hashes:
+Explanation:
 
-```bash
+-   `useradd testweak`: This command creates a new user named `testweak` on the system without setting a password yet.
+-   `echo "testweak:password123" | chpasswd`: This sets the password for the `testweak` user to `password123`. The `chpasswd` command reads the username and password pair from input and updates the user's password accordingly.
+-   `useradd testpattern`: Similarly, this creates another user named `testpattern`.
+-   `echo "testpattern:qwerty2024" | chpasswd`: Sets the `testpattern` user's password to `qwerty2024`.
+
+* * * * *
+
+### 2\. Extract the Password Hashes
+
+```
 unshadow /etc/passwd /etc/shadow > mypasswd.txt
 ```
 
-3. Install `john` (If not installed)
+Explanation:
 
-```bash
+-   `unshadow` is a tool for combining `/etc/passwd` (which contains usernames and other info) and `/etc/shadow` (which contains the encrypted password hashes) into a single text file.
+-   `> mypasswd.txt` saves the combined information to a file called `mypasswd.txt`. This format is required by password cracking tools like John the Ripper.
+
+* * * * *
+
+### 3\. Install John the Ripper (If Not Installed)
+
+```
 apt update
 apt install john
 ```
 
-4. Run `John` with default wordlist
+Explanation:
 
-```bash
+-   `apt update`: Updates the package lists to ensure the latest versions and dependencies.
+-   `apt install john`: Installs John the Ripper, a well-known password cracking tool.
+
+* * * * *
+
+### 4\. Run John the Ripper With Default Wordlist
+
+```
 john mypasswd.txt
 ```
 
-5. Check the results
+Explanation:
 
-```bash
+-   This runs `john` and tells it to attempt to crack the password hashes found in `mypasswd.txt` using default settings and its built-in wordlist.
+
+* * * * *
+
+### 5\. Check the Cracked Password Results
+
+```
 john --show mypasswd.txt
 ```
 
-**Optional:** Try with a custom or larger wordlist
+Explanation:
 
-```bash
+-   `john --show mypasswd.txt`: This command tells `john` to display any usernames and corresponding plaintext passwords it has successfully cracked from the `mypasswd.txt` file.
+
+* * * * *
+
+### Optional: Try With a Larger/Custom Wordlist
+
+```
 gunzip /usr/share/wordlists/rockyou.txt.gz
 john --wordlist=/usr/share/wordlists/rockyou.txt mypasswd.txt
 ```
+
+Explanation:
+
+-   `gunzip /usr/share/wordlists/rockyou.txt.gz`: The popular "rockyou" wordlist is often compressed by default; this decompresses it for use.
+-   `john --wordlist=/usr/share/wordlists/rockyou.txt mypasswd.txt`: This tells `john` to use the larger, custom wordlist (rockyou) when attempting to crack passwords in `mypasswd.txt`, potentially increasing the chances of success, especially on weak or commonly used passwords.
 
 #### Reflection
 

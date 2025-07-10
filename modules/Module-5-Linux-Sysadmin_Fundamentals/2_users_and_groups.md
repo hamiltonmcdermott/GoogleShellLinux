@@ -354,13 +354,13 @@ Part 1: Investigating Sudo Access
 
     *Record the output *
 
-2.  Find `sysadmin`'s sudo privileges.
+2.  Find your sudo privileges.
 
     ```
     sudo -l
     ```
 
-    *Record what commands sysadmin is allowed to run with sudo.*
+    *Record what commands your user is allowed to run with sudo.*
 
 3.  Check sudo access for all users. For each user on the system (`sysadmin`, `administrator`, `john`, etc.), run:
 
@@ -376,6 +376,7 @@ Part 1: Investigating Sudo Access
     ```
 
     -   Tip: You can list user accounts with `cut -d: -f1 /etc/passwd`.
+    -   If prompted, the password is `cybersecurity`
 4.  Document your findings.
 
     -   In your `~/research` folder, create a text file called `sudo_access_report.txt`.
@@ -391,7 +392,7 @@ Part 2: Testing for the less Vulnerability
     -   Review your `sudo_access_report.txt` for any user lines listing `/usr/bin/less`.
 2.  Switch to that user.
 
-    -   Use the password you discovered in the previous activity:
+    -   Use the password `cybersecurity`
 
     ```
     su <vulnerable_username>

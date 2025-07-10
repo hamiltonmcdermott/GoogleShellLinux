@@ -55,7 +55,7 @@ Complete all steps **using only the command line**, working in the `~/activities
 
 - Use `ls` to explore folders and find `physical_access_logs`.
 - Use `less <filename>`, `head`, or `cat` to look inside files for references to "October 13, 2019."
-- Use `grep "October 13, 2019" <filename>` to quickly find files containing the date.
+- Use `grep "10/13/19" <filename>` to quickly find files containing the date.
 - Use `cat` to concatenate the correct files:
 
     ```sh
@@ -117,7 +117,7 @@ ls
 Preview the available files and look for those relevant to October 13, 2019:
 
 ```
-grep "October 13, 2019" *
+grep "10/13/19" *
 ```
 
 -   This command will list all files and the matching lines containing the date.

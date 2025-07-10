@@ -27,8 +27,9 @@ Keep this summary and these objectives in mind as you move through the lesson an
 * * * * *
 
 > Instructions: Work through each major topic at your own pace. Each section includes explanations, command examples, and activities for you to try on your own Linux system or virtual machine. Don't hesitate to pause and experiment---practice is the best way to learn Linux security!
->
->
+
+> **Important Note**:
+> All new users have been setup with the password of `cybersecurity` if you are prompted for the password enter in `cybersecurity`.
 
 🔧 Setting Up Your Lab Environment for today's lesson
 -------------------------------------------
@@ -93,17 +94,19 @@ Checkpoint:
 
 -   `su` (switch user): Lets you open a shell as another user (if you know their password), including root.
     -   Useful for troubleshooting and impersonating/account auditing.
+      
+> Note: -   No need to try this yet, you will practice this command in the next guided activity!   
+      
     -   Example:
 
         ```
         su john
 
         ```
+
+     
 -   From a security standpoint, `su` lets you run commands with another user's permissions---this can be a risk if misused.
         
-> Note:
-> All new users have been setup with the password of `cybersecurity` if you are prompted for the password enter in this password.
-
 
 
 * * * * *
@@ -118,10 +121,10 @@ Checkpoint:
 
 * * * * *
 
-4\. Practice: Using su and sudo
+4\. Guided Practice: Using su and sudo
 -------------------------------
 
-Try these steps in your Linux terminal (replace 'instructor' and 'john' if needed):
+Try these steps in your Linux terminal:
 
 ### a. Check your current user:
 

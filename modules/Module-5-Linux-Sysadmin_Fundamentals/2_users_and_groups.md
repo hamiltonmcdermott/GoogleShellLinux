@@ -271,7 +271,7 @@ This is a sudoers file entry that controls what privileges the `root` user has t
 
 ---
 
-    -   You may also notice a line that looks like this,     %sudo ALL=(ALL:ALL) ALL
+You may also notice a line that looks like this,     %sudo ALL=(ALL:ALL) ALL
       -   `%group` applies to all users in "group."
     -   You can add specific users with restricted sudo commands:
 

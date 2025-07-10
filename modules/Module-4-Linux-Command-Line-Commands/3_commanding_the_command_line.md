@@ -125,11 +125,16 @@ grep "10/13/19" *
 Let's say the result is:
 
 ```
-doorlog1.txt:October 13, 2019 09:00AM Ruth
-doorlog2.txt:October 13, 2019 10:00AM Henry
+
+physical4:henry 10/13/19 11:13 AM       front
+physical4:henry 10/13/19 11:17 AM       rear
+physical4:april 10/13/19 12:10 PM       front
+physical4:peter 10/13/19 12:18 PM       front
+physical5:bob   10/13/19 01:10 PM       front
+
 ```
 
-You now know which files to include (e.g., `doorlog1.txt`, `doorlog2.txt`).
+You now know which files to include (e.g., `physical4`, `physical5`).
 
 * * * * *
 
@@ -139,7 +144,7 @@ You now know which files to include (e.g., `doorlog1.txt`, `doorlog2.txt`).
 Concatenate with `cat`:
 
 ```
-cat doorlog1.txt doorlog2.txt > Physical_Access_evidence
+cat physical4 physical5 > Physical_Access_evidence
 ```
 
 * * * * *

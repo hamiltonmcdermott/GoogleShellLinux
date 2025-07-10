@@ -197,7 +197,7 @@ The `/etc` directory is a *crucial* area of the filesystem. It contains all syst
 
 ### (Optional) /boot and /proc -- Special System Directories
 
--   /boot: Critical system files used at startup (Linux kernel, bootloader). Should be left untouched for normal operations; changes here can render a system unbootable.
+-   /boot: Critical system files used at startup (Linux kernel, bootloader). Should be left untouched for normal operations; changes here can render a system unbootable. (**Note** This lab environment doesn't contain any files, but most linux distributions will)
 -   /proc: Information about currently running processes and hardware configuration. Valuable for diagnostics and forensics.
 
 > Hands-on: Try: `ls /boot` Try: `ls /proc`
@@ -361,7 +361,7 @@ Use what you have explored so far to build a simple visual map of the file syste
 -   Go to `/boot`:
     -   `cd /boot`
     -   `ls`
--   Pick one file (like `vmlinuz` or `initrd.img`).
+-   While this test lab environment doesn't contain any files, look up files that would appear, like `vmlinuz` or `initrd.img`.
 -   Research: What is its purpose in the system?
 
 Record your findings!

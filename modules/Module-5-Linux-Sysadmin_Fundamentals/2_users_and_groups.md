@@ -523,7 +523,7 @@ Final Reflection
 -   Did you successfully exploit less and then fix the vulnerability?
 -   How did you lock down sudo to only the proper user?
 
-*Summarize your actions in your research folder, or submit your `sudo_access_report.txt` and a brief summary if your instructor requires it.*
+*Summarize your actions in a "research" folder in your home directory, you can make a file there!
 
 * * * * *
 

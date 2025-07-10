@@ -105,7 +105,7 @@ Linux organizes its files into a set of major directories, each with a specific,
 
 ### /etc -- System Configuration Files
 
-The `/etc` directory is a *crucial* area of the filesystem. It contains all system-wide configuration files and directories that tell your system how to behave, how services should run, and who is allowed to use what.
+The /etc directory is not just a crucial area of the filesystem—it is the nerve center for all system-wide configuration. Because it stores files that define how your system behaves, which services run, and user permissions, it is often the first place a hacker would target. Gaining access to /etc can allow an attacker to control critical system settings or compromise security, making this directory the most vital from a security standpoint. Protecting /etc is essential because a breach here can open the door to full system compromise.
 
 > Tip:
 > etc is often pronounced “Etsy” like the online retailer

@@ -983,6 +983,59 @@ In this walkthrough, you'll see one way to gather and package digital evidence u
 
 ---
 
+### Text Editors: Creating Your First File
+
+While we have so learned ways to create empty files, there are also times we need to edit custom data within files. Text editors can assist with that!  
+
+Text editors are simple, efficient programs used to create and edit files containing data or information. On Linux, you can use a text editor directly from the terminal. Some popular terminal-based editors are nano, vi, and emacs. If you've used Notepad on Windows, you already have experience with a basic text editor.
+
+In this mini lesson, you'll use nano, one of the easiest text editors available, to make your very first text file.
+
+#### Guided Activity: Create a File With Nano
+
+1.  Navigate to a working directory:
+
+    ```
+    cd ~/activities
+    ```
+
+2.  Make a new directory to work in:
+
+    ```
+    mkdir nano_demo
+    cd nano_demo
+    ```
+
+3.  Open nano to create a new text file called `hello.txt`:
+
+    ```
+    nano hello.txt
+    ```
+
+4.  Inside nano, type a simple message on the first line, such as:
+
+    ```
+    Hello, world! This is my first file using nano.
+    ```
+
+5.  Save and exit:
+
+    -   Press Ctrl + X to exit.
+    -   Press Y to confirm saving.
+    -   Press Enter to confirm the file name.
+6.  Check that your file was created:
+
+    ```
+    cat hello.txt
+    ```
+
+#### Summary
+
+-   Text editors let you easily create or edit text files from the terminal.
+-   Nano is an easy-to-use option available by default in many Linux environments.
+-   You've just created your first file with a custom message using nano!
+
+
 ## Conclusion
 
 You’ve successfully created and combined forensic evidence files using the command line—an essential skill for preparing digital evidence in real-world IT and cybersecurity. Your results can now be handed off to the authorities for further legal action, and in the next lesson, you’ll learn how to edit and further organize your case files for clarity and professionalism.

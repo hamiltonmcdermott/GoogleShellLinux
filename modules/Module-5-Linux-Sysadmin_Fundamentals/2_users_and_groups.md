@@ -231,11 +231,16 @@ Self-Check:
 
 * * * * *
 
-6\. Fine-Tuning sudo with the sudoers File
+6\. The sudoers file and the visudo command
 ------------------------------------------
 
--   Sudo access is centrally managed in `/etc/sudoers`, typically edited with `visudo` for safety.
--   Use:
+-   The **/etc/sudoers** file is a critical configuration file in Linux systems that controls which users and groups are granted elevated privileges to run commands as the root user or other users, using the sudo command. This file specifies exactly who can use sudo, what commands they can run, and under what circumstances. Because of its direct impact on system security, incorrect entries or syntax errors in sudoers can lead to users unintentionally gaining too much privilege, or can even lock users out of administrative functions entirely.
+
+-   Editing the sudoers file directly is risky—one small syntax mistake can break the sudo command for all users and lock you out of administrative tasks. To avoid such problems, the command **visudo** should always be used to edit /etc/sudoers. visudo locks the sudoers file to prevent simultaneous edits and automatically checks for syntax errors before saving, minimizing the risk of misconfiguration.
+
+-   From a security perspective, the sudoers file is extremely important because it defines the boundary between ordinary and privileged users. Attackers often target sudoers to try to escalate privileges, so strict control and regular auditing of this file are recommended. Only the system's root user (or users with appropriate prior sudo access) can modify the sudoers file, typically through the visudo command. Proper management of /etc/sudoers is crucial to maintaining the principle of least privilege and protecting the system from unauthorized administrative access.
+
+-   ULets try it out, use:
 
     ```
     sudo visudo
@@ -245,10 +250,29 @@ Self-Check:
 
     ```
     root  ALL=(ALL:ALL) ALL
-    %sudo ALL=(ALL:ALL) ALL
     ```
 
-    -   `%group` applies to all users in "group."
+### Breakdown of `root ALL=(ALL:ALL) ALL`
+
+This is a sudoers file entry that controls what privileges the `root` user has through the `sudo` system:
+
+-   `root` This is the user the rule applies to---in this case, the `root` (superuser) account.
+
+-   `ALL` (first position) This specifies the hosts on which the rule applies. `ALL` means *any host*, so it works regardless of which machine root is logged into (useful primarily in shared or multi-machine environments).
+
+-   `(ALL:ALL)` The part in parentheses contains two important privileges:
+
+    -   The first `ALL` refers to runas users---the set of users the `root` account is allowed to impersonate using `sudo`. For root, this means it can act as *any user*.
+    -   The second `ALL` (after the colon) refers to runas groups---the set of groups the root user can act as. Again, this means any group.
+
+    So `(ALL:ALL)` means `root` can run commands as any user and as any group.
+
+-   `ALL` (final position) This tells us *which commands* `root` is allowed to execute with sudo. In this case, it means *any command*.
+
+---
+
+    -   You may also notice a line that looks like this,     %sudo ALL=(ALL:ALL) ALL
+      -   `%group` applies to all users in "group."
     -   You can add specific users with restricted sudo commands:
 
         ```

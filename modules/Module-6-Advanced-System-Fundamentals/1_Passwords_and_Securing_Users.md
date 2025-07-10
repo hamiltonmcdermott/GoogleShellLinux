@@ -449,6 +449,8 @@ getent passwd | awk -F: '$3 < 1000 {print $1 " (UID: "$3")"}'
 
 In this activity, you created a secure user account with enforced password aging and an expiration date to ensure regular credential rotation and time-limited access. You also locked down system-level service accounts like nobody by removing their ability to log in or use a shell, effectively hardening your system against misuse or privilege escalation. By combining account creation with thoughtful policy enforcement and minimal privilege for non-human users, you’ve taken a proactive step toward system hygiene and defense-in-depth.
 
+> Note: When you are finished with your guided lesson, simply type `exit` and press enter to leave the container and return to your regular terminal.
+
 ⸻
 
 **Reflection Questions:**

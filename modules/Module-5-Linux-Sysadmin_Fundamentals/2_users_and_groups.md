@@ -406,6 +406,7 @@ Part 1: Investigating Sudo Access
 4.  Document your findings.
 
     -   In your `~/research` folder, create a text file called `sudo_access_report.txt`.
+    -   Make this directory if it doesn't exist in your home directory
     -   Inside, record what sudo privileges each user has as shown above.
 
 * * * * *

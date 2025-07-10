@@ -95,7 +95,7 @@ Checkpoint:
 -   `su` (switch user): Lets you open a shell as another user (if you know their password), including root.
     -   Useful for troubleshooting and impersonating/account auditing.
       
-> Note: -   No need to try this yet, you will practice this command in the next guided activity!   
+> Note: No need to try this yet, you will practice this command in the next guided activity!   
       
     -   Example:
 

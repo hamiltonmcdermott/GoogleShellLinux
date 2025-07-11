@@ -542,44 +542,53 @@ ls /tmp
 
 Congrats on Building your archive script!
 
-### Scheduling Backups, Cleanups, and Security Checks
+Putting It All Together: Automating with Cron
+---------------------------------------------
 
-Now that you've completed the “Introduction to Scripts” lesson and gained hands-on experience creating basic shell scripts, it's time to take your skills to the next level!
+Now that you've completed the "Introduction to Scripts" lesson and have hands-on experience creating shell scripts, it's time to advance your skills! In this lesson, you'll schedule your script with cron and learn how to automate system maintenance on Linux using system-wide cron directories.
 
-In this lesson, you’ll learn how to automate system maintenance on Linux using system-wide cron directories. You’ll discover how powerful scheduled tasks can be for keeping your systems running smoothly, handling everything from automated backups and disk cleanups to regular security scans.
+You'll discover how scheduled tasks are used for automated backups, disk cleanups, security scans, and more. We'll distinguish between user-level scheduling and critical system tasks, and explain how to properly place your scripts for both reliability and security.
 
-We’ll focus on distinguishing user-level scheduling from critical, root-level system tasks, understand how these are managed by the operating system, and see where to place your own scripts for maximum reliability and security. 
+* * * * *
 
+### Lesson Outline
 
-#### 1. Understanding Cron Job Scheduling
+This lesson has three main parts:
 
-- User vs. System-Wide Cron Jobs
+1.  Understanding Cron Job Scheduling
+2.  Exploring System-wide Cron Directories
+3.  Reviewing the System Crontab and /etc/cron.d
 
-1. User crontabs allow users to schedule personal tasks, running with their own permissions.
-2. System-wide cron directories are designed for administrative tasks that require root privileges.
+* * * * *
 
-Key Directories to Know:
+### 1\. Understanding Cron Job Scheduling
 
-/etc/cron.d
-/etc/cron.daily
-/etc/cron.weekly
-/etc/cron.monthly
+User vs. System-Wide Cron Jobs
 
-**Knowledge Check:**
+-   User crontabs: Allow users to schedule personal tasks, running with *their own* permissions.
+    -   (*So far, we've only worked with user crontabs!*)
+-   System-wide cron directories: Used for administrative tasks that require root privileges.
 
-What privileges do scripts in system-wide cron directories run with?
+Key System Cron Directories and Files:
 
-- User Privileges
--  Root Privileges
+-   `/etc/cron.d`
+-   `/etc/cron.daily`
+-   `/etc/cron.weekly`
+-   `/etc/cron.monthly`
+-   `/etc/crontab`
 
-**Explanation:**
+Knowledge Check: *What privileges do scripts in system-wide cron directories run with?*
 
-Crontabs set by users can’t modify the overall system. For system maintenance, scripts must run as root and are placed in the directories above.
+-   ☐ User Privileges
+-   ☑ Root Privileges
 
+Explanation: User crontabs can't modify the whole system. For maintenance or administrative tasks, scripts must run as root and are placed in these special system directories.
 
- #### 2. Exploring System-wide Cron Directories
+* * * * *
 
- **Step 1:** View the Daily Jobs Directory
+### 2\. Exploring System-wide Cron Directories
+
+#### Step 1: View the Daily Jobs Directory
 
 In your terminal, run:
 
@@ -587,48 +596,98 @@ In your terminal, run:
 cd /etc
 ls cron.daily
 ```
-You should see scripts such as:
 
-- 00logwatch
-- 0anacron
-- apt-compat
-- logrotate
-- man-db
-- update-notifier-common
+You might see scripts like:
 
-**Explanation of Some Files:**
+-   `apt-compat` (APT compatibility wrapper)
+-   `dpkg` (Debian package manager core)
+-   `man-db` (manual page database updater)
 
-0anacron: Handles overdue jobs (details outside this scope)
-apt-compat & dpkg: Keep package lists up to date
-update-notifier-common: Notifies of system updates
-man-db: Updates manual pages
-logrotate: Manages log files (covered in detail in a later lesson)
+Reflect: Why are system-wide jobs typically managed as single-line scripts in their own files rather than as crontab lines? *Hint: Separation improves organization, reliability, and granular control by the system.*
 
-**Reflect:**
-Why do you think system-wide scripts are often managed as single-line scripts in their own files, instead of as crontab lines?
+* * * * *
 
-**Step 2:** Explore Weekly and Monthly Directories
-Check these directories:
+#### Step 2: Explore Weekly and Monthly Directories
+
+Check other system-wide scheduled scripts:
 
 ```
 ls /etc/cron.weekly
 ls /etc/cron.monthly
 ```
-- You’ll notice fewer scripts than in cron.daily. Some, like man-db and update-notifier-common, appear in both daily and weekly for redundancy.
 
-**Step 3:** Examine the System Crontab File
+You'll likely see fewer scripts here---these directories are for less-frequent maintenance tasks.
 
-Run:
+* * * * *
+
+#### Step 3: Examine the System Crontab File
+
+Read the master system crontab:
 
 ```
 less /etc/crontab
 ```
-**Key points:**
 
-- This file schedules when the contents of cron.hourly, cron.daily, etc. run.
-- Do not edit /etc/crontab or /etc/cron.d unless you have a specific, advanced reason.
-- By default, scripts here run as root, making them powerful but a high-security risk if misused.
+-   `/etc/crontab` is the master cron schedule for the system.
+-   It contains the timing and command schedule for all system tasks, including when scripts in the daily, weekly, and monthly cron directories are run.
+-   Editing `/etc/crontab` requires root access.
 
+Key points in `/etc/crontab`:
+
+-   `SHELL=/bin/sh` : The shell used to run scripts.
+
+Job Definition Format:
+
+```
+# .---------------- minute (0 - 59)
+# |  .------------- hour (0 - 23)
+# |  |  .---------- day of month (1 - 31)
+# |  |  |  .------- month (1 - 12)
+# |  |  |  |  .---- day of week (0 - 6)
+# |  |  |  |  |
+# *  *  *  *  * user-name command
+```
+
+Order: minute, hour, day of month, month, day of week, username, command.
+
+Examples:
+
+```
+17 *    * * *   root    cd / && run-parts --report /etc/cron.hourly
+25 6    * * *   root    test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+47 6    * * 7   root    test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
+52 6    1 * *   root    test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
+```
+
+-   run-parts runs all scripts in the directory.
+-   The `test -x /usr/sbin/anacron ...` logic ensures tasks aren't duplicated if anacron is present.
+
+Summary Table:
+
+| Minute | Hour | Day | Month | DOW | User | Command | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | * | * | * | * | root | run-parts /etc/cron.hourly | Every hour at :17, run hourly scripts |
+| 25 | 6 | * | * | * | root | run-parts /etc/cron.daily | Daily at 06:25, run daily scripts |
+| 47 | 6 | * | * | 7 | root | run-parts /etc/cron.weekly | Sundays at 06:47, run weekly scripts |
+| 52 | 6 | 1 | * | * | root | run-parts /etc/cron.monthly | 1st of month at 06:52, run monthly scripts |
+
+* * * * *
+
+### 3\. Reviewing the /etc/cron.d Directory
+
+Step 4: List custom cron job files:
+
+```
+ls /etc/cron.d
+```
+
+-   The `/etc/cron.d` directory lets admins define additional system-wide cron jobs without editing the main crontab.
+-   Each file must include a username specifying who should run the command.
+-   This approach allows flexible, organized scheduling for different applications or services.
+
+* * * * *
+
+In Summary: System-wide cron directories and files help automate routine and administrative tasks with root privileges, keep your system healthy, and ensure scripts run at the right time, with the right permissions, in a structured and manageable way.
 
 ####
 

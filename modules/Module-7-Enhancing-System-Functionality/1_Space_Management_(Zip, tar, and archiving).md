@@ -275,7 +275,7 @@ sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
 
 The tar command can also extract, decompressing with the z flag.  
 
-**dJust preview this command as well, no need to run**
+> Note: Just preview this command as well, no need to run
 
 ```
 sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log

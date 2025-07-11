@@ -294,7 +294,7 @@ sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 
 ---
 
-### Restoring Data From Archived Backups
+##  Activity: Backing Up and Restoring Critical Hospital Data
 
 **Required Reading:**
 
@@ -306,86 +306,68 @@ Healthcare organizations face high risk from cyberattacks. For example, in 2019,
 
 - The attackers offered to decrypt the data in exchange for payment, effectively ransoming the government's data. Unfortunately, in the case of Hackensack, the hospital had to pay.
 
-#### Instructions
+You are going to do what the hospital should have done in preparation for potential cyberattacks.
 
-- You are going to do what the hospital should have done in preparation for potential cyberattacks.
-- You'll  respond to a ransomware attack that hit a hospital on the morning of May 11, 2019. Among the affected systems were:
-  - Doctors
-  - Patients
-  - Treatments
+You'll respond to a ransomware attack that hit a hospital on the morning of May 11, 2019. Among the affected systems were the directories for:
 
-- After taking the infected systems offline, you will:
-  - Restore the operating system and applications using the full backup.
-  - Restore email data using the full backup.
+-   Doctors
+-   Patients
+-   Treatments
 
-- Restoring the email data will require using the `tar` command in order to:
-  - List the contents of the latest full backup to locate the email data.
-  - Extract the email data from the archive to a directory on the new system.
+These directories are available in your `~/epscript` folder.
 
-  ### Document Your Steps
+* * * * *
 
-- As always, record every command you use and your reasoning in your Class Notes.
+### Your Tasks
 
-- When you're finished, compare your answers with the the steps below
+1.  Archive the Data: Practice using the `tar` command to archive all the files in the three directories (`Doctors`, `Patients`, `Treatments`) located in your `~/epscript` folder. Create a single archive file named `hospital_backup.tar` containing all these directories and their files.
 
-### Solution Guide
+2.  Compress the Archive: After archiving, use a compression tool to zip up your archive file and save storage space.
 
-- Open your terminal.
-- Navigate to the backup directory:
-```
-cd ~/epscript/treatments/backup/
-```
-- List the backup archive:
-```
-ls -l 10May2019-235536-0700.tar
-```
-**Explanation:**
-The archive filename (10May2019-235536-0700.tar) encodes the date and time—the backup was created the night before the attack.
+3.  Organize Your Backup:
 
-- Use the following tar command as it will list the contents in the archive file:
-```
-tar tvvf 10May2019-235536-0700.tar | less
-```
-- **Sample Output:**
-```
-drwxr-xr-x root/root         0 2019-05-09 17:29 16:29 backups/
-drwxr-xr-x root/root         0 2019-05-09 17:29 backups/neurology/
--rwxr-xr-x root/root      9465 2019-05-09 17:29 backups/neurology/treatments.18.csv
--rwxr-xr-x root/root      9761 2019-05-09 17:29 backups/neurology/treatments.16.csv        
-...
-```
-**Explanation of Syntax:**
+    -   In your `~/activities` directory, create a subfolder called `backup`.
+    -   Move your compressed archive file into this `backup` folder.
+4.  Simulate a Ransomware Attack: Imagine all your original directories and files have been encrypted or destroyed.
 
-- `t`- list the archive’s contents
-- `vv`- show extra detailed (verbose) output
--  `f`- specify filename of the archive
-- `| less`-page through the output for easy reading
+5.  Restore from Backup:
 
-- If the archive cannot be found, you will see:
-```
-tar: <archive>: Not found
-tar: Exiting with failure due to previous errors
-```
-- Extract the Email Files
-- Create a Directory for Restored Files
-```
-mkdir restored_emails
-```
-- Extract .csv Files From the Archive
-```
-tar xvvf 10May2019-235536-0700.tar -C restored_emails --wildcards "*.csv"
-```
-Explanation of Syntax:
+    -   Retrieve your backup file from the `~/activities/backup` folder.
+    -   Decompress (unzip) the file and then extract the archived directories and files.
+    -   Make sure the `Doctors`, `Patients`, and `Treatments` directories and their files are fully recovered in your original or another directory.
+      
+6.  Validate Recovery: Verify that all three directories and their contents have been correctly restored.
 
-- `x`— extract files from the archive
-- `vv`— extra verbose output
-- `f`— specifies the archive filename
-- `-C` restored_emails — extracts into the restored_emails directory
-- `--wildcards "*.csv"`— only extract files ending in .csv
+> Note: Try not to look up the specific commands---use your knowledge of tar, gzip, directory creation, moving files, and file restoration to complete this activity!
 
-- Verify the Extracted Files
+* * * * *
+
+Solution Key (Commands)
+-----------------------
+
+
 ```
-ls -l restored_emails/backups/neurology/
+# 1. Archive all directories inside ~/epscript
+cd ~/epscript
+tar -cvf hospital_backup.tar Doctors Patients Treatments
+
+# 2. Compress the archive with gzip
+gzip hospital_backup.tar   # creates hospital_backup.tar.gz
+
+# 3. Create a backup directory and move the file
+mkdir -p ~/activities/backup
+mv hospital_backup.tar.gz ~/activities/backup/
+
+# [Here you would simulate files being lost or deleted]
+
+# 4. Restore from backup
+cd ~/activities/backup
+gunzip hospital_backup.tar.gz   # restores hospital_backup.tar
+tar -xvf hospital_backup.tar    # extracts Doctors, Patients, Treatments
+
+# 5. Validate
+ls Doctors Patients Treatments
+# (Check the directories and their files are present and correct)
 ```
 
 ---
@@ -410,17 +392,3 @@ In the real world, managing growing storage demands and still meeting compliance
 
 
 ---
-
-
-
-
-
-
-
-
-
-
-
-
-
-

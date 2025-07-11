@@ -136,7 +136,7 @@ Expected Output:
 /usr/sbin/cron
 ```
 
-If the output is a file path (like above), cron is installed. If it's blank, cron may not be installed or not in your PATH.
+If the output is a file path (like above), cron is installed. If it's blank, cron may not be installed.
 
 * * * * *
 
@@ -172,7 +172,6 @@ Expected Output:
 * Starting periodic command scheduler cron     [ OK ]
 ```
 
-or simply no message, depending on the distribution (success is assumed if there's no error).
 
 * * * * *
 
@@ -215,18 +214,20 @@ Expected Output (when cron is running):
 
 There are two key commands:
 
+> Note: Hold off on running any commands until the upcoming guided lesson.
+
 List the current crontab.
 
 ```
 crontab -l
 ```
+
 Edit your crontab file. (It checks for syntax errors when you save.)
 
 ```
 crontab -e
 ```
 
-**When editing, if using Nano on Windows, be sure to save in UNIX (not DOS) format!**
 
 ---
 
@@ -256,6 +257,10 @@ Example:
 Deletes everything in your Downloads every Saturday at 11 PM.
 
 **Tip:** Use * for "every."
+
+---
+
+While it’s helpful to understand the basics of how crontab schedules tasks, it’s not necessary to memorize the exact syntax for each crontab line. Fortunately, many IT and cybersecurity professionals rely on online generators and built-in tools to create and manage cron schedules. These resources can help you quickly and accurately set up your own cron jobs without worrying about getting the syntax perfect every time.
 
 
 **Useful Crontab Tools**
@@ -290,53 +295,115 @@ Deletes everything in your Downloads every Saturday at 11 PM.
 
 Done! Your automated task is now scheduled.
 
-
 ---
 
-### Guided Lesson - Schedule Simple Cronjobs
+Guided Activity: Scheduling a Cron Job to Output the Date Every Even Minute
+---------------------------------------------------------------------------
 
-Scenario:
+Follow these steps to schedule and verify a cron job using cron, the crontab editor, and an online crontab generator.
 
-You’re a junior admin at Rezifp Pharma Inc. Automate regular backups of the E-Prescription Treatment database using cron.
+* * * * *
 
- #### Instructions:
+### 1\. Open the Crontab Editor
 
-1. Check cron is running:
-2. Inspect user crontab
-3. Edit user crontab files
+The crontab editor is used for adding, editing, or removing scheduled tasks (cron jobs) for your user account.
+
+-   Open your terminal and run:
+
+    ```
+    crontab -e
+    ```
+
+-   The first time you run this, you might be prompted to select an editor.  Choose `nano`.
+
+* * * * *
+
+### 2\. Use Crontab Generator to Build the Cron Schedule
+
+-   Go to [https://crontab-generator.org](https://crontab-generator.org/) in your web browser.
+-   Set the time options to schedule the task for every even minute (that's every 2 minutes).
+    -   Under "Minutes," select "Every n minute(s)" and enter `2`.
+    -   Leave the rest (hours, days, months, weekdays) on "Every".
+-   The site will generate the cron timing syntax for you, which should look like:
+
+    ```
+    */2 * * * *
+    ```
+
+Explanation of the Syntax:
+
+-   `*/2` --- Every 2 minutes (even minutes: 0, 2, 4, ..., 58)
+-   The other asterisks mean "every hour," "every day," etc.
+-   `*/2 * * * *` tells cron to run your task every even minute of every hour.
+
+* * * * *
+
+### 3\. Prepare the Cron Job Command
+
+-   Your command should write the current date and time into `/tmp/date_output`:
+
+    ```
+    date >> /tmp/date_output
+    ```
+
+    -   `date` prints the current date and time.
+    -   `>>` appends the output to the file `/tmp/date_output` (creates it if it doesn't exist).
+
+* * * * *
+
+### 4\. Add the Cron Job to Your Crontab
+
+-   In your open crontab editor, add this line at the end:
+
+    ```
+    */2 * * * * date >> /tmp/date_output
+    ```
+
+-   Save and close the editor.
+    -   In nano, press `Ctrl+X`, then `Y`, then `Enter` to confirm.
+
+* * * * *
+
+### 5\. Verify Your Cron Job is Scheduled
+
+-   To list your scheduled cron jobs and confirm your entry, run:
+
+    ```
+    crontab -l
+    ```
+
+-   You should see:
+
+    ```
+    */2 * * * * date >> /tmp/date_output
+    ```
+
+* * * * *
+
+### 6\. Check That the Cron Job is Working
+
+-   Wait a few minutes (2--4 minutes) for cron to execute your new job at least once.
+-   Then check the output:
+
+    ```
+    cat /tmp/date_output
+    ```
+
+-   You should see a list of dates and times, with a new timestamp added for every even minute.
+
+* * * * *
+
+### Summary Table
+
+| Step | Command/Action | Purpose |
+| --- | --- | --- |
+| Open crontab editor | `crontab -e` | Edit your user's scheduled jobs |
+| Use crontab generator | [https://crontab-generator.org](https://crontab-generator.org/) | Build correct time syntax easily |
+| Add cron job | `*/2 * * * * date >> /tmp/date_output` | Schedule your job for every even minute |
+| Check cron jobs | `crontab -l` | Confirm your cron job is listed |
+| Check output file | `cat /tmp/date_output` | Verify your cron job runs as expected|
 
 
-#### Document Your Steps
-
-As always, record every command you use and your reasoning in your Class Notes.
-
-**Great work! When you finish, review your process and check your results with the solution file!**
-
----
-
-### Solution Guide: Schedule Simple Cronjobs
-
-Completing this activity required the following steps:
-
-- Using `systemctl` to verify that the cron daemon is installed and running.
-- Using `crontab -l` to inspect user crontab and verify its validity.
-- Using `crontab -e` to edit user crontab files
-
-1. Check cron is running:
-
-```
-systemctl status cron
-```
-2. Inspect user crontab and verify its validity
-
-```
-crontab –l
-```
-3. Edit user crontab files.
-
-```
-crontab -e
-```
 
 **Great Job on completing this activity!**
 
@@ -348,7 +415,7 @@ Cron is best for scheduling jobs that are simple and single-purpose, such as bac
 
 Scripting allows us to gather all related commands into a single file, run-tested together, and then schedule just one job in cron. This makes both scheduling and maintenance much easier.
 
-#### Writing a script demonstration
+#### Guided Activity: Writing a simple script 
 
 1. Creating Your Script Workspace
 
@@ -358,10 +425,10 @@ a. You start by switching to the correct user and organizing your files in a nea
 - Good habits matter: Keeping scripts organized in dedicated folders prevents clutter and errors.
 - Permissions: System scripts often need specific users and locations for security and separation.
 
- b. Ensure you’re working out of the Documents directory:
+ b. Ensure you’re working out of the activities directory:
 
 ```
-cd ~/Documents
+cd ~/activities
 ```
 
 c. Make a new folder for your scripts and enter it:
@@ -383,7 +450,7 @@ cd custom_scripts
 b. Open a new script with nano:
 
 ```
-nano cleanup_downloads.sh
+nano cleanup.sh
 ```
 c. Add this as the first line:
 
@@ -395,12 +462,14 @@ c. Add this as the first line:
 - `#!`(shebang) tells your system this is a script.
 - `/bin/bash` is the interpreter to run it.
 
-d.  Add the crontab commands from earlier:
+d.  Add a command that archives the doctors, patients, and treatments directories, and then moved that file over to your /tmp direcoty.  (Feel free to copy and paste)
 
 ```
-mv ~/Downloads/doctors*.docx /usr/share/doctors
-mv ~/Downloads/patients*.txt /usr/share/patients
-mv ~/Downloads/treatments*.pdf /usr/share/treatments
+# Archive the directories
+tar -cvf hospital_backup.tar ~/epscript/doctors ~/epscript/patients ~/epscript/treatments
+
+# Move the archive to /tmp
+mv hospital_backup.tar /tmp/
 ```
 e. Save:
 
@@ -416,7 +485,7 @@ ls -l
 You should see:
 
 ```
--rw-rw-r-- 1 instructor instructor ... cleanup_downloads.sh
+-rw-rw-r-- 1 instructor instructor ... cleanup.sh
 ```
 
 Meaning:
@@ -431,15 +500,15 @@ Key Point: If there’s no x in these permissions, the file cannot be executed a
 b. Make it executable:
 
 ```
-chmod +x cleanup_downloads.sh
+chmod +x cleanup.sh
 ls -l
 ```
-- `chmod +x cleanup_downloads.sh`: Adds execute permission.
+- `chmod +x cleanup.sh`: Adds execute permission.
 
 Entry changes to show x:
 
 ```
--rwxrwxr-x 1 instructor instructor ... cleanup_downloads.sh
+-rwxrwxr-x 1 instructor instructor ... cleanup.sh
 ```
 
  - Now you see x in the permissions:
@@ -447,205 +516,31 @@ Entry changes to show x:
  `rwx`: read, write, execute for group
  `r-x`: read, execute for others
 
-4. Creating Dummy Files to Test
 
-a. Move to Downloads:
-
-```
-cd ~/Downloads
-```
-
-b. Make dummy files:
-
-```
-touch treatments1.pdf treatments2.pdf
-touch doctors10.docx doctors11.docx
-touch patients20.txt patients44.txt
-```
-
-- `touch <filename>`-creates empty files.
-You now have:
-2 PDFs
-2 DOCX files
-2 TXT files
-
-5. Testing Your Script
+4. Testing Your Script
 
 a. Move back to your scripts:
 
 ```
-cd ~/Documents/custom_scripts
+cd ~/activities/custom_scripts
 ```
 b. Run your script (needs sudo, because target dirs are protected):
 
 ```
-sudo ./cleanup_downloads.sh
+sudo ./cleanup.sh
 ```
 - `sudo`  is needed because script is moving files into protected system directories.
 
-**Note:**
-
-If you get an error like  `mv: target '/usr/share/doctors'` is not a directory, create the directories:
-
-```
-sudo mkdir -p /usr/share/{doctors,patients,treatments}
-```
 
 Then, run your script again.
 
-c. Check the result:
+c. Check to see if your file was created and moved
 
 ```
-ls ~/Downloads          # Should be empty
-ls /usr/share/doctors   # Should show .docx files
-ls /usr/share/patients  # Should show .txt files
-ls /usr/share/treatments # Should show .pdf files
-```
-- This verifies the script worked and sorted the files into the proper directories.
-
-6. Schedule Your Script with Cron
-
-a. Open your crontab:
-
-```
-crontab -e
+ls /tmp
 ```
 
-b. Add this line to run your script every day at 6 pm:
-
-```
-0 18 * * *     ~/Documents/custom_scripts/cleanup_downloads.sh
-```
-
-Explaination:
-
-- `0 18 * * *`= At 6:00 PM every day
-- `~/Documents/custom_scripts/cleanup_downloads.sh`= Run the script
-
-Benefit: Your entire organization/move process is scheduled automatically and kept clean daily—no need to repeat move commands in cron!
-
-7. Cleaner Scripts, Cleaner Crontabs
-
-a. Remove the .sh extension (optional but common):
-
-```
-mv ~/Documents/custom_scripts/cleanup_downloads.sh ~/Documents/custom_scripts/cleanup_downloads
-```
-
-b. If you removed the extension, update your crontab (using crontab -e):
-
-```
-0 18 * * *     ~/Documents/custom_scripts/cleanup_downloads
-```
-
-- Make sure the name in the crontab matches the script filename!
-
----
-
-
-### Guided Lesson - Introductions to scripts
-
-Welcome to your first hands-on scripting activity! In this exercise, you'll step into the role of a junior administrator at Rezifp Pharma Inc., a company dedicated to keeping patient data secure and its networks protected.
-
-#### Instructions 
-
-1. Create a directory  to hold your scripts in ~/Security_scripts. 
-2. Create backup.sh Script 
-  Your script must:
-
-- Create a tar archive of /home and save it to /var/backup/home.tar.
-- Rename the backup file with the current date: /var/backup/home.MMDDYYYY.tar.
-- List all files in /var/backup with their sizes and save this list to /var/backup/file_report.txt.
-- Print how much memory your machine has free and write this to /var/backup/disk_report.txt.
-
-3. Create update.sh Script
-
-- Update the package list.
-- Upgrade all packages.
-- Install new packages and perform an overall system upgrade.
-- Remove unnecessary packages.
-
-4.  Make Scripts Executable
-5.  Test the Scripts
-
----
-
-### Solution - Introductions to scripts
-
-1. Create a directory to hold your scripts in ~/Security_scripts. Then, move into this directory.
- Run the following command
-
- ```
- mkdir ~/Security_scripts
-cd ~/Security_scripts
-```
-2.  Create backup.sh Script
-
-Use you favourite editor
-
-```
-nano backup.sh
-```
-
-```
-#!/bin/bash
-
-# Create tar archive
-tar -cvf /var/backup/home.tar /home
-
-# Rename with current date
-mv /var/backup/home.tar /var/backup/home.$(date +%m%d%Y).tar
-
-# List files in /var/backup with sizes
-ls -lh /var/backup > /var/backup/file_report.txt
-
-# Print free memory
-free -h > /var/backup/disk_report.txt
-```
-- Save and exit your editor.
-
-3. Create update.sh Script
-- Create update.sh:
-
-```
-nano update.sh
-```
--Include the following
-
-```
-#!/bin/bash
-
-apt update
-apt upgrade -y
-apt dist-upgrade -y
-apt autoremove -y
-```
-- Save and exit your editor.
-
-4. Make scripts executable
-    Run the following commands
-
-```
-chmod +x backup.sh
-chmod +x update.sh
-```
-5.  Test the Scripts
-    Run the following commands
-
-```
-sudo ./backup.sh
-sudo ./update.sh
-sudo ./cleanup.sh
-```
----
-### Check Your Understanding
-
-- Did all scripts run without errors?
-- Did you see new files in /var/backup/?
-- Did you observe package updates or removal of files?
-- If not, review your code and commands, then try again!
-
----
+Congrats on Building your archive script!
 
 ### Scheduling Backups, Cleanups, and Security Checks
 

@@ -104,30 +104,101 @@ You should never edit crontab files directly in `/var/spool/cron`—use only the
 **Check-in:**
 Why do you think it's important for cron to stay running all the time?
 
----
+Lesson: Checking, Starting, and Verifying the Cron Service in Linux
+-------------------------------------------------------------------
 
-### Checking if cron is running
+Cron is a background service that runs scheduled commands or scripts on your system. In this lesson, you'll check if the cron utility is installed, view its status, and learn how to start and verify the cron service.
 
-In your terminal, you can check cron's status with:
+* * * * *
+
+### Step 1: Check if Cron is Installed
+
+Use the `which` command to verify whether `cron` is installed and available in your system's PATH.
 
 ```
-systemctl status cron
+which cron
 ```
 
-Look for a line like:
+Expected Output:
 
 ```
-Active: active (running)
+/usr/sbin/cron
 ```
 
-This means cron is up and running.
+If the output is a file path (like above), cron is installed. If it's blank, cron may not be installed or not in your PATH.
 
-**Tip:**
+* * * * *
 
-- Running: running right now.
-- Active: will launch automatically next time the system starts.
+### Step 2: Check the Status of the Cron Service
 
----
+Now, check to see if the cron service is running:
+
+```
+sudo service cron status
+```
+
+Expected Output (when cron is stopped):
+
+```
+* cron is not running
+```
+
+```
+
+* * * * *
+
+### Step 3: Start the Cron Service
+
+If cron is not running, start the service:
+
+```
+sudo service cron start
+```
+
+Expected Output:
+
+```
+* Starting periodic command scheduler cron     [ OK ]
+```
+
+or simply no message, depending on the distribution (success is assumed if there's no error).
+
+* * * * *
+
+### Step 4: Check the Status Again
+
+Re-run your status check to confirm that cron is now running:
+
+```
+sudo service cron status
+```
+
+Expected Output (when cron is running):
+
+```
+* cron is running
+```
+
+```
+
+* * * * *
+
+### Summary Table
+
+| Step | Command | Example Output |
+| --- | --- | --- |
+| Check installed | `which cron` | `/usr/sbin/cron` |
+| Check status | `sudo service cron status` | `cron is not running` or `Active: inactive` |
+| Start cron | `sudo service cron start` | `Starting periodic command scheduler cron [OK]` |
+| Re-check status | `sudo service cron status` | `cron is running` or `Active: active (running)` |
+
+* * * * *
+
+### Discussion
+
+-   Why might you need cron running on your system as a sysadmin or security professional?
+-   What risks exist if cron is unexpectedly stopped?
+
 
 ### Managing crontabs
 

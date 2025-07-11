@@ -46,6 +46,10 @@ Makes long-term retention and regulatory compliance feasible.
 
 - Regularly backing up data ensures you can recover important files if they are lost due to hardware failure, accidental deletion, theft, viruses, or disasters. Backups protect your work, reduce downtime, and give peace of mind.
 
+## Why Archiving and Accessing Archived Data Matters in Cybersecurity
+
+As cybersecurity professionals, investigating incidents often requires reviewing historical files and system logs. Frequently, much of this information is not stored in its original location but has been archived—compressed or packaged into backup files to save storage space and improve organization. Understanding the archiving process—how data is stored, compressed, or moved—and gaining the ability to access and extract relevant information from these archives is essential. Properly navigating, searching, and retrieving data from archived logs or files is a vital skillset, enabling effective forensic investigations, incident response, and compliance audits.
+
 ### Types of Backups Explained
 
 - Full Backup: Copies all data to a backup location. Simple recovery, but slower and uses more storage.
@@ -99,15 +103,21 @@ Case Study: [Hurricane Michael & Tyndall Air Force Base](<https://www.washington
 
 ## Guided Scenario
 
-When Hurricane Michael approached, the Systems Operations Center at [Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>) likely made a backup of all system data. Here is an example of how they might have made a full backup of all log files in the /var/log directory using the tar command in Linux.
+For this next scenario, go ahead and read through this scenario which many companies could expeience, and then follow along running all provided commands.
 
+**Scenario**
+Back in October of 2018, when Hurricane Michael approached, the Systems Operations Center at [Tyndall Air Force Base](<https://www.washingtonpost.com/national/hurricane-michael-tyndall-air-force-base-was-in-the-eye-of-the-storm-and-almost-every-structure-was-damaged/2018/10/23/26eca0b0-d6cb-11e8-aeb7-ddcad4a0a54e_story.html?utm_term=.9182d43bfb6f>) likely made a backup of all system data. Here is an example of how they might have made a full backup of all log files in the /var/log directory using the tar command in Linux.
+
+Make and access a directory called `archive` in your activity folder
+
+Lets review the command first, we will run it in a moment:
 ```
 sudo tar cvf 2018-10-11-hurricane-backup.tar /var/log
 ```
 
 ### Command Breakdown
 
-#### Let’s see what each part of that command means.
+#### Let’s see what each part of that command means which you just ran:
 
 ```
 tar [option(s)] [archive_name] [objects_to_archive]
@@ -134,7 +144,7 @@ tar [option(s)] [archive_name] [objects_to_archive]
 
 4. **2018-10-11-hurricane-backup.tar**
 
-**What?**  This is the name of your archive file.
+**What?**  This is the name of your archive file. An organization can choose any name, but the date can be helpful as an identifier.
 
 **Why?**  The .tar extension tells you it's a tar archive.
 
@@ -155,18 +165,18 @@ tar [option(s)] [archive_name] [objects_to_archive]
 ```
 sudo tar cf 2018-10-12-hurricane-backup.tar /var/log
 ``
-This creates the archive, but you won’t see which files were added.
+Not required to run this, but this command creates the archive, but you won’t see which files were added.
 ```
 
 ### Printing Archive Information
 
 #### Sometimes you need to see which files were archived.
 
-**Option 1: Verbose (v)**
+**Go ahead and run the following with Verbose (v)**
 ```
 sudo tar cvf 2018-10-12-hurricane-backup.tar /var/log
 ```
-#### Example Output
+#### Output will look similar to the following
 
 ```
 /var/log/editor.log
@@ -184,7 +194,7 @@ sudo tar cvf 2018-10-12-hurricane-backup.tar /var/log
 ```
 You see the names of files as they are added.
 
-**Option 2: Very Verbose (vv)**
+****Go ahead and run the following with Very Verbose (vv) to see the difference**
 
 ```
 sudo tar cvvf 2018-10-12-hurricane-backup.tar /var/log
@@ -209,23 +219,22 @@ You see file permissions, owners, sizes, dates, and file names.
 
 #### Managing Archive Storage
 
- - Compression Algorithms:
+ - There are a couple of different Compression Algorithms available:
 
 `gzip`: Fast, decent compression (.tar.gz)
 `bzip2`:Higher compression, slower (.tar.bz2)
 `x`: Highest compression, slowest (.tar.xz)
 `zip`: Widely supported, suitable for file exchange.
 
-**Note** This module will focus on gzip
+**Note** This module will just focus on gzip
 
 **Why use gzip?**
 
 - Disk space savings: gzip compresses files, which is useful if you’re running low on disk space.
 Efficient transfers: Smaller files use less bandwidth and transfer faster across networks.
 
-**Explanation:**
+**Go ahead and run the following in the same archive directory to gzip the file you just created**
 
-Running 
 ```
 gzip 2018-10-12-hurricane-backup.tar
 ```
@@ -239,7 +248,7 @@ compresses the .tar file, creating a new file named 2018-10-12-hurricane-backup.
 
 gunzip will decompress the .gz file and remove the .gz extension, restoring the original archive.
 
-**Run the following command:**
+**Now Run the following command to remove the gzip**
 
 ```
 gunzip 2018-10-12-hurricane-backup.tar
@@ -251,7 +260,7 @@ gunzip 2018-10-12-hurricane-backup.tar
 
 -  For convenience, the tar command can both archive and compress files in one step by adding the z option:
 
-
+> Note: No need to run:
 ```
 sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
 ```
@@ -266,7 +275,7 @@ sudo tar czvvf 2018-10-12-hurricane-backup.tar.gz /var/log
 
 The tar command can also extract, decompressing with the z flag.  
 
-**Run the following command:**
+**dJust preview this command as well, no need to run**
 
 ```
 sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
@@ -288,7 +297,6 @@ sudo tar xzvvf 2018-10-12-hurricane-backup.tar.gz -C /var/log
 ### Restoring Data From Archived Backups
 
 **Required Reading:**
-Before continuing, please read GNU.org: 10.2 Tar Security for important background on archive file security.
 
 Before continuing, please read [GNU.org: 10.2 Tar Security](<https://www.gnu.org/software/tar/manual/html_section/Security.html>)  for important background on archive file security.
 
@@ -325,7 +333,7 @@ Healthcare organizations face high risk from cyberattacks. For example, in 2019,
 - Open your terminal.
 - Navigate to the backup directory:
 ```
-cd ~/Documents/epscript/treatments/backup/
+cd ~/epscript/treatments/backup/
 ```
 - List the backup archive:
 ```
@@ -334,7 +342,7 @@ ls -l 10May2019-235536-0700.tar
 **Explanation:**
 The archive filename (10May2019-235536-0700.tar) encodes the date and time—the backup was created the night before the attack.
 
-- Use the tar command to examine the archive’s contents.
+- Use the following tar command as it will list the contents in the archive file:
 ```
 tar tvvf 10May2019-235536-0700.tar | less
 ```

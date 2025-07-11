@@ -691,56 +691,135 @@ In Summary: System-wide cron directories and files help automate routine and adm
 
 ####
 
-**What is Lynis?**
-Lynis is a tool to scan a Linux system for potential vulnerabilities and misconfigurations. It can generate reports for further review and auditing.
+Activity: Automating with System-Wide Cron
+------------------------------------------
 
-View Lynis Help
+### Context
 
-In your terminal, run:
+You have completed lessons on scripting and system-wide cron automation. In these activities, you'll practice running your scripts with system privileges and automating routine tasks using root-managed cron directories.
+
+* * * * *
+
+### Part 1: Schedule Your Cleanup Script for Daily System-Wide Execution
+
+Scenario: You need your `cleanup.sh` script to run every day automatically with system (root) privileges.
+
+Steps:
+
+1.  Move your `cleanup.sh` script to the `/etc/cron.daily/` folder. This folder is reserved for system-wide jobs scheduled to run daily.
+
+2.  Give the script the correct permissions so it is executable.
+
+3.  Manually test your script to verify it runs as expected. *(Hint: You can run it like any other executable script from the terminal.)*
+
+* * * * *
+
+### Part 2: Bonus --- Create and Schedule a Backup Script
+
+Scenario: Write a new script called `archive_activities.sh` that archives (e.g., using `tar`) all the work you've done in your `~/activities` directory, saving the archive to your home directory.
+
+Steps:
+
+1.  Write your script `archive_activities.sh` that creates a tar archive of `~/activities` and saves it as something like `~/activities_backup.tar.gz`.
+2.  Give the script executable permissions.
+3.  Move your script to the `/etc/cron.d/` directory as a cron job file, so it runs every day at noon with system privileges. *Remember that files in `/etc/cron.d/` must use standard cron timing and contain the "root" username before the command.*
+
+* * * * *
+
+### Part 3: Extra --- Testing and Verifying
+
+-   For both scripts, verify the archive and cleanup tasks are completed as expected.
+-   Check your home directory for the backup archive and ensure your cleanup script is running daily.
+
+* * * * *
+
+* * * * *
+
+Solution Files
+--------------
+
+* * * * *
+
+### Solution for Part 1: Schedule cleanup.sh
+
+Assuming `cleanup.sh` is in your home directory or another location:
 
 ```
-sudo lynis show help
+# 1. Move the script into the system's daily cron folder:
+sudo mv ~/cleanup.sh /etc/cron.daily/
+
+# 2. Make the script executable by root:
+sudo chmod 755 /etc/cron.daily/cleanup.sh
+
+# 3. Test the script manually to confirm it works:
+sudo /etc/cron.daily/cleanup.sh
 ```
 
-Command list includes:
+-   Explanation: `/etc/cron.daily` is automatically run by the system every day as root. Scripts placed here must be executable.
+-   Running `sudo /etc/cron.daily/cleanup.sh` manually tests if the script executes properly with system privileges.
 
-- audit
-- configure
-- show
-- update
-- upload-only
+* * * * *
 
-The audit command runs a complete system security audit.
+### Solution for Part 2: Bonus - Archive Activities Script
 
-View Available Security Scan Groups
-
-Lynis can scan specific parts of the system. To see what’s available:
+1\. Write the script: Create `archive_activities.sh` in your home directory:
 
 ```
-sudo lynis show groups
-```
-Some groups you'll see:
-
-- accounting
-- authentication
-- banners
-- boot_services
-- containers
-- crypto
-
-You can scan specific groups with:
-
-```
-sudo lynis audit system --test-from-group <test group>
+#!/bin/bash
+tar -czvf ~/activities_backup.tar.gz ~/activities
 ```
 
-To scan multiple groups at once:
+2\. Make the script executable:
 
 ```
-sudo lynis audit system --test-from-group <group1> --test-from-group <group2>
+chmod +x ~/archive_activities.sh
 ```
 
----
+3\. Create a cron job file for system-wide scheduling:
+
+Open a new file called `/etc/cron.d/activities_backup` with sudo:
+
+```
+sudo nano /etc/cron.d/activities_backup
+```
+
+Add the following line:
+
+```
+0 12 * * * root /home/<your-username>/archive_activities.sh
+```
+
+-   Replace `<your-username>` with your actual username.
+
+Save and exit. (Note: `/etc/cron.d/` expects cron lines with timing, a username, and a command---see above.)
+
+4\. Set permissions for the script so root can execute:
+
+```
+sudo chmod 755 /home/<your-username>/archive_activities.sh
+```
+
+5\. Test the backup script manually:
+
+```
+sudo /home/<your-username>/archive_activities.sh
+```
+
+Check that your home directory now contains `activities_backup.tar.gz`.
+
+* * * * *
+
+### Summary Table
+
+| Action | Command/Step |
+| --- | --- |
+| Move cleanup.sh | `sudo mv ~/cleanup.sh /etc/cron.daily/` |
+| Make executable | `sudo chmod 755 /etc/cron.daily/cleanup.sh` |
+| Test cleanup.sh | `sudo /etc/cron.daily/cleanup.sh` |
+| Create backup script | `nano ~/archive_activities.sh` (write tar command) |
+| Make executable | `chmod +x ~/archive_activities.sh` |
+| Create cron job | `sudo nano /etc/cron.d/activities_backup` (add cron line with root/user) |
+| Test archive script | `sudo ~/archive_activities.sh` |
 
 ### Wrap-Up
 

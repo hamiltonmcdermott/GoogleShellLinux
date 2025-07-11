@@ -104,7 +104,7 @@ You should never edit crontab files directly in `/var/spool/cron`—use only the
 **Check-in:**
 Why do you think it's important for cron to stay running all the time?
 
-Lesson: Checking, Starting, and Verifying the Cron Service in Linux
+Checking, Starting, and Verifying the Cron Service in Linux
 -------------------------------------------------------------------
 
 Cron is a background service that runs scheduled commands or scripts on your system. In this lesson, you'll check if the cron utility is installed, view its status, and learn how to start and verify the cron service.

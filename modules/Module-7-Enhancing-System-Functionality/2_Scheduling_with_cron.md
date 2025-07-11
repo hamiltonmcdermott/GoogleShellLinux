@@ -60,6 +60,17 @@ How much time could you save each week if you automated these repetitive tasks?
 
 ---
 
+### How This Lesson Will Work
+
+-   The lesson is divided into three connected parts that build on each other.
+-   **First**, you'll learn about cron and how it is used to schedule tasks in Linux.
+-   **Next**, you'll learn how to write a basic script to automate a simple task.
+-   **Finally**, you'll combine what you've learned by setting up a cron job that automatically runs your script on a set schedule.
+
+By the end of the lesson, you'll have hands-on experience with both creating scripts and using cron to automate their execution.
+
+---
+
 ### Introducing cronjobs
 
 Rather than repeating these tasks by hand, you can automate them using a tool called a cronjob.

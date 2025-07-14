@@ -886,6 +886,14 @@ Your Steps:
 
 2.  Use a man page to learn what `wc` does:
 
+    Important, in our lab environment you will need to add in the manpages by running the following command, this will likely not need to be ran on other linux servers and only needs to be ran once, give it a few minutes to complete.
+
+    ```
+    yes | sudo unminimize
+    ```
+
+Now run the man command:
+
     ```
     man wc
     ```
@@ -893,7 +901,7 @@ Your Steps:
     -   Scroll with up/down arrows or space bar.
     -   Look for the section that describes the `-l` (line count) option.
     -   Press `q` to exit the man page.
-3.  Count the number of lines in the given file:
+4.  Count the number of lines in the given file:
 
     ```
     wc -l 10_13_logs.txt

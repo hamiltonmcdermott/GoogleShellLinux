@@ -80,7 +80,7 @@ Suppose you create your own script and want to run it by just typing its name (l
 - Go to home directory:
 
 ```
-cd
+cd ~
 ```
 - Create a new folder called my_scripts:
 
@@ -88,14 +88,14 @@ cd
 mkdir my_scripts
 ```
 
-- Put a script into it:
+- Put a fake script into it:
 Suppose your script is named sys_info.sh.
 
 ```
-mv sys_info.sh my_scripts/
+touch sys_info.sh && mv sys_info.sh ~/my_scripts/.
 ```
 
-- Check that it’s there:
+- Check that it’s there in this new directory:
 
 ```
 ls my_scripts
@@ -115,7 +115,7 @@ echo $PATH
 # You should see /home/<your-username>/my_scripts at the very end.
 ```
 
-- Now run your script from anywhere by just typing:
+- Now run your script from anywhere by just typing (Note the script is empty, but you are welcome to add in commands to see how it runs):
 
 ```
 sys_info.sh
@@ -194,6 +194,7 @@ Comments are lines in your code that explain what the code is doing but are NOT 
 
 - **How to write one?**
 
+(Just review this for now)
 Place a `#` at the start of the line.
 
 Example:
@@ -224,7 +225,7 @@ fi
 ```
 -`fi ` marks the end of the if block (it's just if spelled backward).
 
-Example:
+In your `my_scripts` directory, create a script called `script1`.sh` and enter in the following:
 
 ```
 if [ 5 -gt 8 ]
@@ -235,6 +236,8 @@ fi
 - `[ 5 -gt 8 ]` tests if 5 is greater than 8.
 - `-gt`means "greater than". Similar tests are:
 - `-lt`(less than), -eq (equal), -ne (not equal)
+
+Make the script executable and run it!
 
   **What does this script output?**
 
@@ -260,7 +263,7 @@ else
     <do that>
 fi
 ```
-Example:
+In your `my_scripts` directory, create a script called `script2`.sh` and enter in the following:
 
 ```
 if [ 5 -gt 4 ]
@@ -270,12 +273,14 @@ else
     echo "That doesn't make sense!"
 fi
 ```
-- Here,`5`is greater than`4`, so it will print:
+- Run the script and notice that ,`5`is greater than`4`, so it will print:
 
 ```
 That is correct!
 ```
 - **Knowledge Check: What if you replace`-gt` with`-lt` ?**
+
+In your `my_scripts` directory, create a script called `script3`.sh` and enter in the following:
 
 ```
 if [ 5 -lt 4 ]
@@ -287,7 +292,7 @@ fi
 ```
 - `-lt` means less than.`5`is NOT less than`4`,so the else block will run.
 
-Output:
+Run the script and check the output:
 
 ```
 That doesn't make sense!
@@ -304,7 +309,7 @@ That doesn't make sense!
 - Use `&&` for AND (all conditions must be true),
 - Use `||` for OR (at least one must be true).
 
-Example:
+In your `my_scripts` directory, create a script called `script4`.sh` and enter in the following:
 
 ```
 if [ 5 -gt 4 ] && [ 4 -gt 3 ]
@@ -316,12 +321,13 @@ fi
 ```
 - Both conditions are true (5 > 4 AND 4 > 3).
 
-Output:
+Run the script and check the output:
 
 ```
 That makes sense.
 ```
 Modify with OR (||):
+In your `my_scripts` directory, create a script called `script5`.sh` and enter in the following:
 
 ```
 if [ 5 -gt 4 ] || [ 4 -gt 5 ]
@@ -366,8 +372,7 @@ fi
 - `[ $x = $y ]`checks if the value of variable `x` is equal to the value of variable `y` .
 
 
-Example:
-
+In your `my_scripts` directory, create a script called `script6`.sh` and enter in the following:
 ```
 x=5
 y=10
@@ -383,6 +388,8 @@ Explanation:
 - The condition [ $x != $y ] checks if `5` is not equal to`10`.
   - This is true, so the code inside the then ...`fi`block is executed: 
   - It will print:`5`  does not equal `10`
+
+Run the script and check the output!  
 
 **Notes**
 - When comparing strings, use   `=` or  `!=`  (e.g., if [ "$str1" = "$str2" ]). For numbers, it’s common to use`-eq`(equal), `-ne` (not equal) ,`if [ $x -eq $y ]` . But  `=` and  `!=` can still be used for simple values.
@@ -408,7 +415,7 @@ then
     # Commands if directory exists
 fi
 ```
-Example:
+In your `my_scripts` directory, create a script called `script7`.sh` and enter in the following:
 
 ```
 if [ -d /etc ]
@@ -422,19 +429,19 @@ Explanation:
  - If `/etc`exists and is a directory, the condition is true, and the command inside the block is executed.
   - So it prints:`/etc exists`
 
-Other Examples
+
 
 - Check if a file exists:
+
+In your `my_scripts` directory, create a script called `script8`.sh` and enter in the following:
 
 ```
 if [ -f /etc/passwd ]
 then
     echo "/etc/passwd exists and is a regular file"
 fi
-```
-- Check if a directory exists at a custom path:
 
-```
+
 dir="/home/user/docs"
 if [ -d "$dir" ]
 then
@@ -479,19 +486,22 @@ Examples include:
 
 ### Using Built-In Variables in Conditions
 
-Sample 1:
+In your `my_scripts` directory, create a script called `script9`.sh` and enter in the following:
+
+>> VERY IMPORTANT!  Replace in your script the all instances `XXXXX` with your username, you can run `whoami` to verify your username
+
 
 ```
-if [ $USER != "sysadmin" ]
+if [ $USER != "XXXXX" ]
 then
-    echo "You are not sysadmin!"
+    echo "You are not XXXXX!"
     exit
 fi
 ```
 Detailed Explanation:
 
-- `if [ $USER != "sysadmin" ]`
- - Checks whether the value of the`$USER` environment  variable is not (!=) equal to "sysadmin".
+- `if [ $USER != "XXXXX" ]`
+ - Checks whether the value of the`$USER` environment  variable is not (!=) equal to "XXXXX".
  -  `[ ... ]` is the classic Bash syntax for a test expression.
 
 **How it works:**
@@ -502,7 +512,7 @@ Detailed Explanation:
 
 - If the above test is true, do the next commands.
 
-- `echo "You are not sysadmin!"`
+- `echo "You are not XXXXX!"`
 - Prints out a warning message.
 
 `**exit**`
@@ -512,14 +522,16 @@ Detailed Explanation:
 - Ends the if block.
 
 In short:
--  If you’re not the sysadmin, you’re told so and the script immediately exits.
+-  If you’re not the XXXXX, you’re told so and the script immediately exits.
 
 Sample 2:
 
+In your `my_scripts` directory, create a script called `script10`.sh` and enter in the following:
+
 ```
-if [ $(whoami) = "sysadmin" ]
+if [ $(whoami) = "XXXXX" ]
 then
-    echo "Welcome sysadmin!"
+    echo "Welcome XXXXX!"
 fi
 ```
 Detailed Explanation:
@@ -531,13 +543,13 @@ Detailed Explanation:
 
  `**[ ... = ... ]**`
 
-- Checks if the output of   `whoami` is equal to (=) "sysadmin".
+- Checks if the output of   `whoami` is equal to (=) "XXXXX".
 
 **How it works:**
 - 
-If the person running the script is the sysadmin, the condition is true.
+If the person running the script is XXXXX, the condition is true.
 
- `echo "Welcome sysadmin!"`
+ `echo "Welcome XXXXX!"`
 
 - Only prints this message if the condition above is true.
 
@@ -554,7 +566,7 @@ If the person running the script is the sysadmin, the condition is true.
 - Always quote your variables if the value might be empty or contain spaces (for robustness):
 
 ```
-if [ "$USER" != "sysadmin" ]; then ...
+if [ "$USER" != "XXXXX" ]; then ...
 ```
 
 ---
@@ -564,6 +576,8 @@ if [ "$USER" != "sysadmin" ]; then ...
 ### Looping Over Packages
 
 Suppose you want to check if some packages are installed:
+
+In your `my_scripts` directory, create a script called `script11`.sh` and enter in the following:
 
 ```
 packages=("nano" "wget" "net-tools")
@@ -577,6 +591,8 @@ do
     fi
 done
 ```
+Run the script and check out the output
+
 Explanation:
 
 - `packages=("nano" "wget" "net-tools")` :
@@ -594,6 +610,7 @@ which $package looks for the executable of the package in your system’s PATH. 
 
  ### Nested Loops for Users and Files
 
+In your `my_scripts` directory, create a script called `script12`.sh` and enter in the following:
  ```
  for user in $(ls /home);
 do
@@ -603,7 +620,7 @@ do
     done
 done
 ```
-Explanation:
+Run the script and review the explanation:
 - `for user in $(ls /home);`:
 Lists all directories in /home (typically, these are user home directories) and iterates over each as user.
 
@@ -621,6 +638,8 @@ It allows you to perform actions for each combination of outer and inner variabl
 
 ###  Looping for Permissions
 
+In your `my_scripts` directory, create a script called `script13`.sh` and enter in the following:
+
 ```
 for script in $(ls ~/my_scripts);
 do
@@ -630,7 +649,7 @@ do
     fi
 done
 ```
-Explanation:
+Run the script and review the explanation:
 
 - `for script in $(ls ~/my_scripts);`:
 Lists all files in the ~/my_scripts directory and iterates over each as script.
@@ -645,6 +664,8 @@ If the file isn’t executable, this command makes it executable.
 This loop ensures all your scripts are executable, but only changes permissions for those that aren’t already executable.
 
 ### Loop for Hashing Files
+
+In your `my_scripts` directory, create a script called `script14`.sh` and enter in the following:
 
 ```
 for file in $(ls ~/Documents/files_for_hashing);
@@ -685,7 +706,7 @@ Usefulness here: In the example, the outer loop iterates over users, and the inn
 
 1. Create a for loop that scans a list of IP addresses and a list of ports to check. Use `8.8.8.8`,`8.8.4.4`, and `1.1.1.1` for the IP addresses. Use ports `80` and `443` for port check.
 
-### Solutions
+### Guided Walkthrough
 
 **Create your script file**
 1. Create a new file named for_loops.sh and open it in your text editor.
@@ -701,6 +722,8 @@ nano for_loops.sh
 **Create a for loop**
 
 Create a for loop that scans a list of IP addresses and a list of ports to check. Use   `8.8.8.8` ,`8.8.4.4`, and`1.1.1.1`  for the IP addresses. Use ports `80`and`443`for port check.
+
+> NOTE: Don’t worry if you’re not familiar with every command or term in this script—like IP or PORT. This is a normal part of learning, and it’s a good idea to take a few minutes to look up anything new and jot down a quick note for yourself. The important thing is to see how scripts like this can help a cybersecurity professional automate routine checks and testing. Even with just a few lines, you can save time and gain helpful information about your network using basic scripting skills.
 
 ```
 #!/bin/bash
@@ -745,13 +768,40 @@ for host in "${hosts[@]}"; do
 
   # Add a blank line for readability
   echo
+done
   ```
 
 ---
 
+**Run the script and check your output!**
+
+If you get an error message, do a little troubleshooint until you can get the command to work!
 
 
-## Guided Lesson - Script Along
+## Guided Final Activity - Script Along
+
+
+Setting up a new server can be a time-consuming process, and mistakes or forgotten steps can lead to security risks or missing tools. Automating this process with a setup script makes deployments faster, more consistent, and much safer. With just one script, you can ensure every server starts off with the right users, critical tools, hardened security, and a customized environment---every single time.
+
+Quick Server Setup Script: What Are We Building?
+------------------------------------------------
+
+-   Automated Setup: Create a script that quickly prepares a fresh Linux server for secure and productive use.
+
+-   User Access and Security: Set up a new administrative user named ryan, customize their environment, and harden key system settings for better security.
+
+-   Smart Package Management: Automatically check for and install useful tools only if they're not already present.
+
+-   System Logging: Record every important setup action to a log file for auditing and troubleshooting.
+
+-   Custom Shortcuts: Build out a directory for your scripts and add helpful aliases to make command line work faster and easier.
+
+* * * * *
+
+By the end of this activity, you'll see how a single script can automate multiple important steps in server setup, saving time and reducing errors. Let's get started!
+
+
+* * * * *
 
 Create the Script File
 
@@ -933,6 +983,11 @@ sudo ./Final_Script.sh
 
 ---
 
+### BONUS: Make It Your Own!
+
+Now that you’ve seen how this script works, try customizing or extending it as an extra challenge! See if you can modify the script—maybe add more hosts, check different ports, or create new output messages to personalize it for your needs. As you make changes, remember to add clear comments explaining what each new part does. This is a great way to practice and help future you (and others) understand your work!
+
+
 ### Practical Tips
 
 - If `/home/ryan` doesn’t exist, `useradd` may need flags like `-m` to make the home directory:`useradd -m ryan`
@@ -956,10 +1011,4 @@ Congratulations! You’ve made it through a comprehensive exploration of advance
 Use test environments where possible before running scripts in production.
 
 ---
-
-
-
-
-
-
 

@@ -289,6 +289,110 @@ Your Output should be similar to :
 ```
 -bash: cd: dorC: No such file or directory
 ```
+
+Activity: Practice Chaining Commands
+------------------------------------
+
+### Set Up
+
+1.  Create a Workspace Folder
+    -   In your home directory, create a new folder named `chaining_activity`.
+    -   Change into this new directory before proceeding.
+
+* * * * *
+
+### 2\. Create and Run Two Chained Commands
+
+-   Chained Command 1 (Two Parts):
+
+    -   In one command line, *first* create a file called `first.txt` inside your `chaining_activity` directory.
+    -   *Immediately after*, display a list of all files in the directory.
+-   Chained Command 2 (Three Parts):
+
+    -   In one command line, *first* create another new file called `second.txt` in the same directory.
+    -   *Next*, write the text `Hello, Linux scripting!` into `second.txt` (overwriting any existing content).
+    -   *Finally*, display the contents of `second.txt`.
+
+* * * * *
+
+Instructions:
+
+-   Chain each of your steps together so they run as a single command line (not multiple separate commands).
+-   You may use any chaining operator(s): `;`, `&&`, or others as you see fit.
+
+* * * * *
+
+### 3\. Testing
+
+-   Run each command and check the results.
+-   Note what happens with each chained command in your notes.
+
+* * * * *
+
+* * * * *
+
+Solution
+--------
+
+### Step 1: Create the Workspace Directory
+
+```
+mkdir ~/chaining_activity
+cd ~/chaining_activity
+```
+
+* * * * *
+
+### Step 2: Solutions for Chained Commands
+
+#### Chained Command 1 (Two Parts):
+
+```
+touch first.txt; ls -l
+```
+
+-   `touch first.txt` creates the new file.
+-   `ls -l` lists all files (including `first.txt`) in long format.
+
+* * * * *
+
+#### Chained Command 2 (Three Parts):
+
+```
+touch second.txt && echo "Hello, Linux scripting!" > second.txt && cat second.txt
+```
+
+-   `touch second.txt` creates a second new file.
+-   `echo "Hello, Linux scripting!" > second.txt` writes the text into the file (overwriting any previous contents).
+-   `cat second.txt` displays the contents of the file to the terminal.
+
+* * * * *
+
+Note: You could also use `;` to chain all three parts, but with `&&` each part only proceeds if the previous one succeeds.
+
+For example, using `;`:
+
+```
+touch second.txt; echo "Hello, Linux scripting!" > second.txt; cat second.txt
+```
+
+* * * * *
+
+### Step 3: Check Results
+
+-   `ls -l` output should show `first.txt` and `second.txt` exist in your folder.
+-   Output of `cat second.txt` should be:
+
+    ```
+    Hello, Linux scripting!
+    ```
+
+* * * * *
+
+You've successfully practiced chaining commands---an essential Linux skill for efficient automation and scripting!
+
+
+
 ## What You Practiced
 
 - Chaining commands to search files and examine their types in one go.

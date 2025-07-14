@@ -56,7 +56,7 @@ All with ONE command
 file $(find / -iname '*.txt' 2>/dev/null) > ~/Desktop/text_files ; tail ~/Desktop/text_files
 ```
 
-**Breakdown:**
+**Lets breakdown the parts of this script**
 
 1. `find / -iname '*.txt' 2>/dev/null`
 
@@ -101,6 +101,7 @@ Display the last 10 lines of the saved results.
 -  `~/Desktop/text_files` The file where output from step 3 was saved.
 
 ---
+Now you’ve seen how different command-line tools can work together seamlessly in a single command to accomplish multiple tasks at once. We just went through how to break down each part of a command chain—now it’s time to dive deeper and learn how each of these tools actually works. We’ll explore what’s happening behind the scenes so you can understand their functionality and start building your own powerful commands and scripts with confidence.
 
 ### Understanding Command Syntax & Chaining
 
@@ -119,11 +120,11 @@ program -options arguments
 **Example**
 
 ```
-ls -l /home/sysadmin
+ls -l ~/
 ```
 - `ls`: lists directory contents
 - `-l`: shows the "long" listing format
-- `/home/sysadmin` : the directory to list
+- `~/` : the directory to list, your home directory
 
 2. #### Chaining Commands with Pipes (|)
 
@@ -140,20 +141,21 @@ program1 -options arguments | program2 -options | program3 -options
 - This is called a pipeline.
 
 **Chain Example 1**
+(Go ahead and try it out!)
 
 ```
-ls -l /home/sysadmin | grep '.txt'
+ls -l ~/ | grep '.txt'
 ```
 Breakdown
 
-`ls -l /home/sysadmin`
+ls -l ~/ | grep '.txt'
 
 - `ls` : Stands for list. It lists files and directories.
 - `l` : Long listing format. Outputs detailed info for each file, such as permissions, owner, size, and modification date.  
-- `home/sysadmin` : Target directory. This specifies the path whose contents you want to list—in this case, the directory /home/sysadmin.
+- `~/` : Target directory. This specifies the path whose contents you want to list—in this case, the directory is your home directory.
 
 `|`(Pipe)
-- Takes the output of the command on the left `(ls -l /home/sysadmin)` and uses it as input for the command on the right   `(grep '.txt')`.
+- Takes the output of the command on the left `(ls -l /~)` and uses it as input for the command on the right   `(grep '.txt')`.
 
  `grep '.txt'`
 - `grep` : Searches for lines that contain a specified string or pattern.
@@ -166,26 +168,23 @@ Here are some commands often used with pipes:
 | head     | Show only the first 10 lines |
 | tail     | Show only the last 10 lines  |
 | sort     | Sort lines alphabetically    |
-| sed      | Search/replace text          |
-| awk      | Print chosen parts of a line |
 
 **Chain Example 2**
 
 ```
-cat /etc/passwd | grep sysadmin | awk -F ':' '{print $6}'
+cat /etc/passwd | grep root 
 ```
 Breakdown:
 
 - `cat /etc/passwd`– Show the contents of the file.
 - `|`– Pipe output to the next command.
-- `grep sysadmin`– Only lines containing "sysadmin".
--  `|`– Pipe output again.
-- `awk -F ':' '{print $6}'`– Print only the 6th field, using ':' as the separator (because /etc/passwd uses colons).
+- `grep root`– Only lines containing "root".
+
 
 Output :
 
 ```
-/home/sysadmin
+root:x:0:0:root:/root:/bin/bash
 ```
 
 3. #### Running Commands in Sequence with ;
@@ -199,7 +198,7 @@ This is useful when you want to do a series of actions automatically, instead of
 Example in Detail:
 
 Let’s break down this command:
-
+(Make a directory and cd into it, called `chained_commands` to practice these commands)
 ```
 mkdir dir; cd dir; touch file; ls -l
 ```
@@ -232,29 +231,33 @@ You output should be similar to :
 - The next fields show the date and time of last modification.
 - `file`  is the filename.
 
-Test this (intentional error):
+Next, go back one directory by running `cd ..` 
+- then try this one out, note that this contains an intentional error:
 
 ```
-mkdir dir; cd dor; touch file; ls -l
+mkdir dirA; cd dorA; touch file; ls -l
 ```
-Output will show an error for cd dor, but touch file and ls still run.
+Output will show an error for cd dorA, but touch file and ls still run, this is because when you use a semicolon it will still continue with all commands even if an error occurs.
 
 ```
--Bash: cd: dor: No such file or directory
-drwxr-xr-x 2 user user  4096 Sep  4 15:52 dir
--rw-r--r-- 1 user user     0 Sep  4 15:52 file
+-bash: cd: dorA: No such file or directory
+total 8
+drwxrwxr-x 2 jlow jlow 4096 Jul 14 13:26 dir
+drwxrwxr-x 2 jlow jlow 4096 Jul 14 13:32 dirA
+-rw-rw-r-- 1 jlow jlow    0 Jul 14 13:32 file
 ```
 4. #### Safer Chaining with &&
 
-In the command line, you often want to run several commands in a specific order. Sometimes, you need each command to run only if the previous one succeeded. That's where && comes in!
+In the command line, you often want to run several commands in a specific order. Sometimes, you need each command to run **ONLY** if the previous one succeeded. That's where && comes in!
 
 - `;` – runs all commands, no matter what
 - `&&`– only runs the next command if the previous one was successful
 
 Example: Using `&&`
 
+(try it out!)
 ```
-mkdir dir && cd dir && touch file && ls -l
+mkdir dirB && cd dirB && touch file && ls -l
 ```
 
 What happens:
@@ -267,24 +270,24 @@ What happens:
 
 - `ls -l` runs. **Each command waits for the last to succeed!**
 
-Try it Yourself! (with a typo)
+Go back a directroy `cd ..` And try it Yourself! (with a typo)
 
 Let's see what happens if one of the commands fails:
 
 ```
-mkdir dir && cd dor && touch file && ls -l
+mkdir dirC && cd dorC && touch file && ls -l
 ```
 
-- Here,`cd dor`is supposed to fail (the directory "dor" doesn't exist).
-- `mkdir dir`runs (creates "dir").
-- `cd dor` fails (there is no "dor" directory).
+- Here,`cd dorC`is supposed to fail (the directory "dorC" doesn't exist).
+- `mkdir dirC`runs (creates "dirC").
+- `cd dorC` fails (there is no "dorC" directory).
 - The rest are skipped!
 - Neither`touch file` nor `ls -l` will run.
 
 Your Output should be similar to :
 
 ```
--Bash: cd: dor: No such file or directory
+-bash: cd: dorC: No such file or directory
 ```
 ## What You Practiced
 

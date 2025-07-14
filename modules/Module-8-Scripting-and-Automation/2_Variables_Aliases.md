@@ -35,7 +35,13 @@ By the end of this module, you should be able to:
 
 ### Why Use Aliases?
 
-Aliases let you use short, memorable commands in place of complex, repetitive commands.
+Aliases are a great way to create your own custom commands---think of them as personal shortcuts for the terminal. If you often find yourself running a long or complicated command, you can set up an alias to make it much easier and faster to use. For example, instead of typing out:
+
+```
+file $(find / -iname '*.txt' 2>/dev/null) > ~/Desktop/text_files ; tail ~/Desktop/text_files
+```
+
+every time, you could just type `AB` if you set up `AB` as an alias for that command. This saves you time, helps reduce typos, and makes working in the terminal much more efficient. Many Linux distributions even come with helpful pre-set aliases like `ll` for `ls -l` or `la` for `ls -a`---and you can add your own to fit your workflow.
 
 Key Points:
 
@@ -46,7 +52,7 @@ Key Points:
 ### Creating, Overwriting, and Removing Aliases
 
 1. Create a New Alias
-
+(Try this out and note that alias is a global command so you can run it anywhere!)
 ```
 alias lh='ls -lah'
 lh       # Runs "ls -lah"
@@ -67,6 +73,7 @@ Output should resemble the following:
 ```
 $ alias lh='ls -lah'
 $ lh
+(This is just a sample of files that would display)
 total 52K
 drwxr-xr-x  6 user user 4.0K Sep  4 16:00 .
 drwxr-xr-x 28 user user 4.0K Aug 27 14:46 ..
@@ -127,22 +134,26 @@ alias         # 'ls' alias should be missing now
 Aliases are NOT persistent by default.
 
 - Any aliases you set (or remove) are only available for your current terminal session (the window/tab you are using).
-- If you close your terminal and open it again, the aliases you defined will be gone.
+- If you close your terminal and open it again, the aliases you defined will be gone, this is where the `.bashrc` file comes in!
+
+### What is the `.bashrc` File?
+
+The `.bashrc` file is a special hidden configuration file found in your home directory on most Linux systems. Whenever you start a new terminal session, Bash (the default shell for many systems) reads and applies the settings and customizations in this file. You can use `.bashrc` to set up aliases, environment variables, custom prompts, and other preferences---helping tailor your command-line environment to your liking every time you log in or open a new terminal window.
 
 **To make an alias persistent (so it’s always available when you open a terminal):**
 
 - Add it to your shell’s configuration file, such as:
--  ~/.bashrc or ~/.bash_profile`for Bash
--  ~/.zshrc for Zsh
 
-Example: Put this line at the end of your  ~/.bashrc:
+You would need to put this line at the end of your  ~/.bashrc:
 
 ```
 alias lh='ls -lah'
 ```
-Then, reload with source ~/.bashrc, or just start a new terminal session.
+To make the updates work across your terminal, you must run the following `source ~/.bashrc`.
 
-### Making Aliases Permanent
+Lets practice this!
+
+### Guided Walkthrough Making Aliases Permanent
 
 1. Find your config file
 
@@ -159,11 +170,8 @@ cd
 ```
 ls -la
 ```
-In the output, look for a file named .bashrc. Other shells might use different files:
+In the output, look for a file named .bashrc. 
 
-- Zsh: .zshrc
-- Fish: .config/fish/config.fish
-- etc.
 
 2. Backup before editing
 
@@ -279,10 +287,10 @@ rr   # Now runs source ~/.bashrc via your alias
 3. Add Another Alias and Source Using Your New `rr` Alias
 
 ```
-echo "alias rm='rm -i'" >> ~/.bashrc && rr
+echo "alias lx='ls -x'" >> ~/.bashrc && rr
 ```
 
-- This command appends  `alias rm='rm -i'` to your bash configuration file.
+- This command appends  `alias lx='ls -x'` to your bash configuration file.
 - Again,`&& rr` says: if the append is successful, run  `rr`(which sources your updated .bashrc).
 
 4. View the Last Few Lines of .bashrc
@@ -301,9 +309,9 @@ Summary Table
 
 ## Bash Scripts & Variables
 
-### What is a Bash Script?
+### Review of a bash script
 
-A Bash script is a set of shell commands stored in a file that are run sequentially.
+As a reminder, a bash script is a set of shell commands stored in a file that are run sequentially.
 
 - Used for automation (backups, setup, reports)
 - Usually named with .sh extension
@@ -313,6 +321,7 @@ A Bash script is a set of shell commands stored in a file that are run sequentia
 1. How to Create & Use Variables in Bash
 
 Creating a Variable:
+(Try these global commands out, you can run them from anywhere)
 
 ```
 my_variable='/etc/passwd'
@@ -332,7 +341,14 @@ echo $my_variable
 ```
 - Use the $ sign before the variable name to get (dereference) the value.
 
-Example: Run 
+Now see what happens when you run:
+```
+cat $my_variable
+```
+- Note how the variable helps make your command work
+
+
+Next Example: Run 
 
 ```
 num=5
@@ -342,8 +358,6 @@ echo $num
 Your Output should be:
 
 ```
-$ num=5
-echo $num
 5
 ```
 
@@ -390,37 +404,38 @@ echo $HOSTNAME
 echo $MACHTYPE
 echo $UID
 ```
-Output for "echo $PWD" should be:
+Output for "echo $HOME" should be:
 
 ```
-$ echo $PWD
-/home/sysadmin
+$ echo $HOME
+/home/<Your Username>
 ```
 
 4. Local vs. Environment Variables
 
 Local Variable:
 
-- Created like: myvar=5
-- Scope: Only visible inside the current shell session or script.
-- Not accessible by programs or scripts started from this shell.
+-   You create it by typing something like: `myvar=5`
+-   It only works in the current terminal window or script you're using.
+-   If you open a new terminal or start a new program, it won't know about your local variable.
 
 Environment Variable:
 
-- Exported so it's available to child processes (like other programs/scripts started from this shell).
-- Created by exporting a variable:
+-   You share it with other programs by typing: `export myvar=5`
+-   Now, any program or script you start from this terminal will also know about `myvar`.
+-   It's a way to pass information from one place to another while you work.
 
 ```
 export MYVAR=5
 ```
-- Scope: Available to all subprocesses started from this shell.
+
 
 Summary Table:
 
 |Type    |Scope    |Creation                                          |
 |----------------|--------------------------------|-------------------|
 | Local          |Current shell only              |myvar=5            |
-| Environment    |Current shell + child processes |export MYVAR=5     |
+| Environment    |Current shell + other programs|export MYVAR=5     |
 
 ### Command Expansion with  `$()`
 
@@ -490,7 +505,7 @@ Explained:
 
 ## Using Variables in Scripts
 
-1. Create a Script
+1. Create a Script in your home directory
 
 Command:
 
@@ -573,7 +588,7 @@ Open the script:
 ```
 nano my_script.sh
 ```
-- Enter this script:
+- Enter this script(you can replace Jake with your name):
 
 ```
 #!/bin/bash

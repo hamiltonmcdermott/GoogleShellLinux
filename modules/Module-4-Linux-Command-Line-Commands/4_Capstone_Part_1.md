@@ -118,24 +118,36 @@ You’ll be working from the command line—just like a real security pro. This 
 
 ---
 
-### 2. **Environment Setup**
+### 2. **Add the capstone and login**
 
 Before you can use your capstone environment, you’ll need to configure your lab for this course.  
 This setup step prepares everything behind the scenes so your capstone project will run smoothly.
 
-Run the following command to set up your environment:  
-*(Command placeholder—will be provided by your instructor when ready)*
+copy and paste and run the following command to start up your capstone: 
+
 
 ```sh
-# Placeholder: Replace with the actual wget command when available
-cd ~/ &&wget <URL-to-setup-script> && chmod +x capstone_container_start.sh && ./capstone_container_start.sh
+curl -sSL "https://gist.githubusercontent.com/jlow3939/3a9221d30c5bd03a8649fe754b8b16bc/raw/aab13275102ce787ec37be284523fab53446befd/capstone_container_start" -o ~/capstone_start.sh && chmod +x ~/capstone_start.sh && ~/capstone_start.sh
 ```
 
-After this runs, you'll be using the vulnerable Linux system *inside* the Docker container.
+After this runs, you'll be using the vulnerable Linux system *inside* the Docker container, you know you are in the capstone container as the terminal will start with
+
+`root@Baker_Street_Linux_Server`
+
 
 * * * * *
 
-### 3. Working in the Capstone Environment
+### 3. Important!!!! Setting up your Capstone Environment
+
+
+- You will need to run the following setup command to prepare the environment
+```sh
+curl -sSL "https://gist.githubusercontent.com/jlow3939/082bba38b3780997e93a1f934313246a/raw/d48770b83207d5d35c06431cea53dc0239295c1a/capstone_setup" -o ~/capstone_setup.sh && chmod +x ~/capstone_setup.sh && ~/capstone_setup.sh
+```
+
+
+
+### 4. Working inside your container
 
 You are now "inside" your capstone Linux server.
 
@@ -145,21 +157,14 @@ You are now "inside" your capstone Linux server.
 
 * * * * *
 
-### 4. Saving Your Work
+  
+### 5. Saving your work
 
 -   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal 
 -   Always double-check your instructions to make sure you're saving files in the correct locations.
 
 * * * * * 
-  
-### 5. Creating the environment
 
-From inside your container you should see `root@Baker_Street_Linux_Server:/# ` in your terminal
-
-- You will need to run the following setup command to prepare the environment
-```sh
-cd ~/ &&wget <URL-to-setup-script> && chmod +x container_setup.sh && ./container_setup.sh
-```
 
 * * * * *
 

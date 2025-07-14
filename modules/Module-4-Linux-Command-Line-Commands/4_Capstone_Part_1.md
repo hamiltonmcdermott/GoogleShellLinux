@@ -140,7 +140,7 @@ After this runs, you'll be using the vulnerable Linux system *inside* the Docker
 ### 3. Important!!!! Setting up your Capstone Environment
 
 
-- You will need to run the following setup command to prepare the environment
+- You will need to run the following setup command to prepare the environment, from where you are now, INSIDE THE CONTAINER
 ```sh
 curl -sSL "https://gist.githubusercontent.com/jlow3939/082bba38b3780997e93a1f934313246a/raw/d48770b83207d5d35c06431cea53dc0239295c1a/capstone_setup" -o ~/capstone_setup.sh && chmod +x ~/capstone_setup.sh && ~/capstone_setup.sh
 ```

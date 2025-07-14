@@ -1040,7 +1040,7 @@ sudo adduser joseph
 groups joseph
 ```
 
--   Output should be: `joseph : joseph`
+-   Output should be: `joseph : joseph users`
 -   Why? Every user is in a private group with the same name by default (this is Linux best practice for file ownership).
 
 ### 3.3: Create a Developers Group
@@ -1073,7 +1073,7 @@ Verify:
 groups joseph
 ```
 
--   Output: `joseph : joseph developers`
+-   Output: `joseph : joseph users developers`
 
 * * * * *
 

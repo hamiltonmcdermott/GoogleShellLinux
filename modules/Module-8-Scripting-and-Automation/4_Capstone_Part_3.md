@@ -63,12 +63,14 @@ To help you get started, script templates have been provided to guide the struct
 **Script 1:**
 
 * View and copy the following [script 1 template](../Module-8-Scripting-and-Automation/Script1.md) , update the script everywhere you see placeholders in **red**.   Be sure to remove all the placeholders!  
-* Copy the script into a file called **hardening_script1.sh**     
+* Copy the script into a file called **hardening_script1.sh**
+* Place the script in the `/home` directory
 * Update the permissions and run it to validate there are no errors.  
     
   **Script 2**  
 * View and copy the following [script 2 template](../Module-8-Scripting-and-Automation/Script2.md/) , update the script everywhere you see placeholders.   Be sure to remove all the placeholders!  
-* Copy the script into a file called **hardening_script2.sh**     
+* Copy the script into a file called **hardening_script2.sh**
+* Place the script in the `/home` directory
 * Update the permissions and run it to validate there are no errors.  
     
   Be sure to note on your checklist what you have completed

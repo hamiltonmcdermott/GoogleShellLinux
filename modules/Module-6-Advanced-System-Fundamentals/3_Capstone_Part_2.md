@@ -14,7 +14,7 @@ The second part of this module moves outward to **network-facing** and **service
 Each task in this module builds directly on your earlier discovery work. Now that you know who the users are, what services are running, and where vulnerabilities might exist, you can begin enforcing security best practices. Pay close attention to the specific requirements—whether you’re locking accounts, editing configuration files, or auditing permissions, every command contributes to the overall integrity of the system.
 
 By the end of this module, you’ll have addressed both the internal and external vectors of compromise. You’ll have taken control of user access, restricted privilege escalation, locked down remote entry points, and put systems in place to monitor future events. This is where system hardening moves from theory to practice—and where your role as a security professional truly begins.
----
+
 
 ### Accessing your Capstone
 
@@ -30,9 +30,7 @@ If this command is not found, you will need to return to module 4, and download 
 
 The Baker Street Corporation (BSC) remains under close scrutiny following its recent internal audit. As a mid-sized consulting firm managing sensitive contracts in both the financial and government sectors, BSC cannot afford to let security gaps persist. Their primary Linux server—responsible for housing confidential files, internal tools, and personnel data—was flagged for multiple issues that, if left unresolved, could jeopardize their operations and reputation.
 
-Your initial assessment confirmed the audit’s findings: outdated user accounts, weak password enforcement, insecure file permissions, and a lack of clear access control policies. You’ve documented the current state of the system, secured a full-system backup, and laid the foundation for targeted hardening.
-
-Now, BSC leadership expects action. In this next phase, your responsibility is twofold: first, to clean up and lock down internal user access—ensuring only the right people have the right level of access—and second, to address external threats by securing remote access, eliminating risky services, and implementing proper system logging. The stakes are rising, and expectations are clear: transform this system from a liability into a defensible asset.
+In this next phase, your responsibility is twofold: first, to clean up and lock down internal user access—ensuring only the right people have the right level of access—and second, to address external threats by securing remote access, eliminating risky services, and implementing proper system logging. The stakes are rising, and expectations are clear: transform this system from a liability into a defensible asset.
 
 You’ve been given the authority and access to carry out necessary changes. The focus now shifts from observation to execution. Every decision you make from this point forward must be both deliberate and defensible—because BSC isn’t just counting on you to fix the system; they’re relying on you to future-proof it.
 
@@ -40,19 +38,10 @@ Let’s continue.
 
 ---
 
-### Introduction to Linux Hardening
-
-Linux hardening is the process of strengthening a system’s configuration to reduce its vulnerability to attacks, misconfigurations, or misuse. While Linux is known for its stability and flexibility, its default settings often prioritize usability over security—making it essential for system administrators and security professionals to apply additional safeguards. Hardening involves identifying and eliminating unnecessary components, enforcing stricter access controls, and ensuring that only essential services and features remain active.
-
-The goal of hardening isn’t to make a system invincible, but to reduce its attack surface—the number of ways an attacker can gain unauthorized access or cause harm. This includes tasks like disabling unused user accounts, applying strict password policies, limiting administrative privileges, and configuring secure file permissions. At the system level, it also means controlling remote access points (such as SSH), updating and maintaining packages, and setting up logging to detect anomalies. Each of these actions plays a critical role in defending against both external threats and internal mistakes.
-
-Hardening is not a one-time task, but an ongoing process that evolves with the system and its users. As new vulnerabilities are discovered and organizational needs change, the hardening process must adapt accordingly. In professional environments, this work is often supported by compliance standards, automated scripts, and regular audits. For this capstone project, you’ll perform these steps manually—mirroring the investigative and hands-on approach used by real-world security analysts.
-
 ### **Project 1 Scenario:**
 
-Today, you will play the role of a security professional tasked with hardening a Linux server owned by The Baker Street Corporation (BSC). The BSC has confidential data on their server and they need you to confirm that their system is properly configured to protect them from security breaches. If you determine any security issues, they also want you to make the necessary updates.  
+Today, you will continue to play the role of a security professional tasked with hardening a Linux server owned by The Baker Street Corporation (BSC). The BSC has confidential data on their server and they need you to confirm that their system is properly configured to protect them from security breaches. If you determine any security issues, they also want you to make the necessary updates.  
  
-
 Today’s focus is on the **BSC’s** Linux server’s users, groups, files, and directories. You will be completing 4 steps:
  
 * **(1)** Auditing users and groups  
@@ -60,7 +49,7 @@ Today’s focus is on the **BSC’s** Linux server’s users, groups, files, and
 * **(3)** Updating and enforcing sudo permissions  
 * **(3)** Validating and updating permissions on files and directories.
 
-As you progress through the project, use the following [Checklist and Summary Report](../Module-9-Capstone-Final/CapstoneSummaryandChecklist.md) to update your progress, document your commands, and add screenshots.. Note that on the third part of the project, you will reuse your commands to design a script.
+As you progress through the project, use the following [Checklist and Summary Report](https://docs.google.com/document/d/1GXsJ9CR3q8svIOzyt_0mQV6J69QUQQ_SECVSJV0Uy9Q/edit?tab=t.0) to update your progress, document your commands, and add screenshots.. Note that on the third part of the project, you will reuse your commands to design a script. So be sure to save your commands!
 
 
 
@@ -90,14 +79,13 @@ In Part 1, you are tasked with auditing BSC’s employees to make sure all of th
 | 10 | toby | Employed |
 | 11 | adler | Employed |
 
-**Complete the following:**
+**Complete the following: (Research any commands you aren't sure of)**
 
 * Remove all staff who have been terminated.  
-  * Be sure to remove all home directories and files.  
+* Be sure to remove all home directories and files.  
 * Lock all user accounts of staff on temporary leave.  
 * Unlock any users who are employed.  
-* M  
-* ove all the employees who were in the marketing department to a new group called **research**. Create this group if it doesn't exist.  
+* Move all the employees who were in the marketing department to a new group called **research**. Create this group if it doesn't exist.  
 * Remove the marketing group as the marketing department was closed this year.  
 * Be sure to note on your checklist what you have completed.  
   * Don’t forget to add in your screenshots.

@@ -207,6 +207,14 @@ As we progress, we’ll show you the **various pathways and next courses you can
 
  --- 
 
+### Live Sessions
+
+This course offers an optional live session once a week, led by a cybersecurity instructor. In each live session, the instructor will walk through one key activity from the current week's module in real time. This is a great opportunity not only to see how the activity is done step-by-step, but also to ask any clarifying questions you may have about the concepts or commands involved.
+
+Each module will include a note specifying which activity will be featured in the upcoming live session, so you can plan ahead. While attendance is optional, we highly recommend joining these sessions---they are an invaluable way to reinforce your learning, get direct answers to your questions, and build confidence with challenging material.
+
+ --- 
+
 **Introducing Your Capstone Project: Securing a Real-World Linux Server**
 
 As you progress through this course, you'll be preparing for a major hands-on challenge: the Capstone Project. In this capstone, you'll step into the role of a cybersecurity specialist tasked with hardening a vulnerable Linux server---just like a real-world IT pro.

@@ -342,7 +342,7 @@ These directories are available in your `~/epscript` folder.
 
 * * * * *
 
-### Solution Key (Commands)
+## Solution Backing Up and Restoring Critical Hospital Data
 
 1. Archive all directories inside ~/epscript
 cd ~/epscript
@@ -355,7 +355,7 @@ gzip hospital_backup.tar   # creates hospital_backup.tar.gz
 mkdir -p ~/activities/backup
 mv hospital_backup.tar.gz ~/activities/backup/
 
-# [Here you would simulate files being lost or deleted]
+ [Here you would simulate files being lost or deleted]
 
 4. Restore from backup
 cd ~/activities/backup
@@ -364,7 +364,7 @@ tar -xvf hospital_backup.tar    # extracts doctors, patients, treatments
 
 5. Validate
 ls doctors patients treatments
-# (Check the directories and their files are present and correct)
+(Check the directories and their files are present and correct)
 
 
 ---

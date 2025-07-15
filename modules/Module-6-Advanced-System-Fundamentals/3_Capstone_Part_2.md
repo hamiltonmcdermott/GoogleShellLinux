@@ -204,9 +204,7 @@ Securing SSH is a foundational step in locking down any Linux system that suppor
    2. SSH with the root user  
    3. SSH with any other ports besides 22  
 2. Enable SSH protocol 2.  
-3. Restart the SSH service to set your updates  
-   1. Use the following command: `*service ssh restart*`  
-4. Be sure to note on your checklist what you have completed.  
+3. Be sure to note on your checklist what you have completed.  
    1. Don’t forget to add in your screenshots!
 
 

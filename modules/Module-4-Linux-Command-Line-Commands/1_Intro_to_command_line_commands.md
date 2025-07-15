@@ -228,6 +228,39 @@ Before you begin any of the lessons in this course, you must set up your Linux e
 
 If you're ready, scroll back up and run the full command to begin your setup!
 
+### Resetting and Wiping Your Lab Environment
+
+There may be times when you want to start your lab completely fresh---removing all files, settings, and work you've completed so far. Please be aware: this process is permanent and cannot be undone. Only proceed if you are absolutely sure you are ready to lose all of your work, including any progress on your capstone project.
+
+Warning: Running the following steps will permanently erase all your files and work in the lab environment.
+
+#### Wipe and Reset Steps
+
+1.  Delete Everything In Your Home Directory:
+
+    -   Open your terminal and run:
+
+        ```
+        sudo rm -rf ~/*
+        ```
+
+    -   This command will remove all files and directories in your home directory.
+2.  Reset the Virtual Machine:
+
+    -   In the top-right corner of your Cloud Shell or lab environment, click on the three dots (⋮) / ellipses.
+    -   Select Restart.
+    -   When prompted, choose the option:
+
+        ```
+        Want clean VM state
+        ```
+
+    -   This will reset your lab environment back to its original condition, as if you are starting from scratch.
+
+* * * * *
+
+Reminder: Once these actions are performed, your data is permanently deleted and cannot be recovered. Be sure you have backed up or saved anything important before proceeding. Only use these steps when you are certain you want a completely clean start.
+
 ## Guided Lesson - Hands-On Scenario
 
 Imagine you’re a security analyst at **ACME Corp**. Your manager has assigned you to investigate suspicious activity and asks you to organize your work using only the terminal (no GUI).  

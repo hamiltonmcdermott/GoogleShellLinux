@@ -310,9 +310,9 @@ You are going to do what the hospital should have done in preparation for potent
 
 You'll respond to a ransomware attack that hit a hospital on the morning of May 11, 2019. Among the affected systems were the directories for:
 
--   Doctors
--   Patients
--   Treatments
+-   doctors
+-   patients
+-   treatments
 
 These directories are available in your `~/epscript` folder.
 
@@ -320,7 +320,7 @@ These directories are available in your `~/epscript` folder.
 
 ### Your Tasks
 
-1.  Archive the Data: Practice using the `tar` command to archive all the files in the three directories (`Doctors`, `Patients`, `Treatments`) located in your `~/epscript` folder. Create a single archive file named `hospital_backup.tar` containing all these directories and their files.
+1.  Archive the Data: Practice using the `tar` command to archive all the files in the three directories (`doctors`, `patients`, `treatments`) located in your `~/epscript` folder. Create a single archive file named `hospital_backup.tar` containing all these directories and their files.
 
 2.  Compress the Archive: After archiving, use a compression tool to zip up your archive file and save storage space.
 
@@ -342,33 +342,30 @@ These directories are available in your `~/epscript` folder.
 
 * * * * *
 
-Solution Key (Commands)
------------------------
+### Solution Key (Commands)
 
-
-```
-# 1. Archive all directories inside ~/epscript
+1. Archive all directories inside ~/epscript
 cd ~/epscript
-tar -cvf hospital_backup.tar Doctors Patients Treatments
+tar -cvf hospital_backup.tar doctors patients treatments
 
-# 2. Compress the archive with gzip
+2. Compress the archive with gzip
 gzip hospital_backup.tar   # creates hospital_backup.tar.gz
 
-# 3. Create a backup directory and move the file
+3. Create a backup directory and move the file
 mkdir -p ~/activities/backup
 mv hospital_backup.tar.gz ~/activities/backup/
 
 # [Here you would simulate files being lost or deleted]
 
-# 4. Restore from backup
+4. Restore from backup
 cd ~/activities/backup
 gunzip hospital_backup.tar.gz   # restores hospital_backup.tar
-tar -xvf hospital_backup.tar    # extracts Doctors, Patients, Treatments
+tar -xvf hospital_backup.tar    # extracts doctors, patients, treatments
 
-# 5. Validate
-ls Doctors Patients Treatments
+5. Validate
+ls doctors patients treatments
 # (Check the directories and their files are present and correct)
-```
+
 
 ---
 

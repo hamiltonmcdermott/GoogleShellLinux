@@ -186,21 +186,23 @@ This challenge draws directly from the lessons and hands-on experience you’ve 
 - Log monitoring and analysis
 - Shell scripting and automation
 
-The capstone is divided into three progressive parts, each targeting a critical area of system security and management.
+The capstone is divided into three progressive parts, which you will complete in modules: 4, 6, and 8. With each targeting a critical area of system security and management.
 
-Part 1: Harden Users, Groups, Files, and Directories
+**Part 1 (Module 4): Assessing and documenting the current state of your Linux server**
 
-You’ll start with the basics—securing the internal structure of the system. Using the tools and concepts from your Linux Environment and Linux Fundamentals lessons, you will:
-- Audit all user accounts to identify unused, duplicate, or suspicious entries.
-- Lock down group memberships to ensure users only have access to what they need.
-- Review and repair file and directory permissions using chmod, chown, and ls -l.
-- Eliminate insecure default files and restrict sensitive data to only authorized users.
+Before making any security changes, you’ll start by assessing and documenting the current state of your Linux server and backing it up. This ensures you have a safe baseline to recover from and helps reinforce your command-line skills.
 
-In this phase, your focus is on reducing internal threats and creating a secure, organized environment—one where access is controlled and accountability is enforced.
+In this activity, you will:
+- Gather essential system information (hostname, OS version, memory, uptime).
+- Practice using basic Linux commands for system discovery and documentation.
+- Record your findings (along with explanations and screenshots) in your Summary Report.
+- Create a full system backup using the provided tar command, excluding temporary and system-specific directories.
+- Update your Summary Report to include all outputs and screenshots for reference and troubleshooting.
+
 
 ⸻
 
-Part 2: Secure SSH, Services, Packages, and Logging
+**Part 2 (Module 6): Secure SSH, Services, Packages, and Logging**
 
 Once your file system and user base are secure, you’ll shift your focus outward—toward the network-facing and service-level configuration. You’ll continue the hardening process by:
 - Securing SSH with key settings (e.g., disabling root login, enforcing key-based authentication).
@@ -212,7 +214,7 @@ This part integrates knowledge from your lessons on networking and Enhancing Sys
 
 ⸻
 
-Part 3: Automate and Schedule Your Work
+**Part 3 (Module 8): Automate and Schedule Your Work**
 
 With your system now hardened, your final task is to make your work repeatable, scalable, and persistent. You’ll automate the tasks completed in Parts 1 and 2 using shell scripts, and set up scheduled jobs so your changes are maintained over time. Specifically, you will:
 - Write clear, reusable scripts that perform key hardening and audit tasks.

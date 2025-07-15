@@ -179,22 +179,22 @@ Run the command `~/capstone_start.sh` to return to the container.
 In this capstone, you will step into the role of a cybersecurity specialist charged with protecting a fictional organization. You’ll be handed control of a poorly configured Linux server riddled with common security oversights. Your job? Audit the system, uncover vulnerabilities, and apply best-practice security measures to transform it into a hardened, reliable asset.
 
 This challenge draws directly from the lessons and hands-on experience you’ve built up throughout the course. You’ll need to apply your knowledge of:
-	•	Terminal command
-	•	Linux operating system fundamentals
-	•	User and permission management
-	•	Network configuration and security
-	•	Log monitoring and analysis
-	•	Shell scripting and automation
+- Terminal command
+- Linux operating system fundamentals
+- User and permission management
+- Network configuration and security
+- Log monitoring and analysis
+- Shell scripting and automation
 
 The capstone is divided into three progressive parts, each targeting a critical area of system security and management.
 
 Part 1: Harden Users, Groups, Files, and Directories
 
 You’ll start with the basics—securing the internal structure of the system. Using the tools and concepts from your Linux Environment and Linux Fundamentals lessons, you will:
-	•	Audit all user accounts to identify unused, duplicate, or suspicious entries.
-	•	Lock down group memberships to ensure users only have access to what they need.
-	•	Review and repair file and directory permissions using chmod, chown, and ls -l.
-	•	Eliminate insecure default files and restrict sensitive data to only authorized users.
+- Audit all user accounts to identify unused, duplicate, or suspicious entries.
+- Lock down group memberships to ensure users only have access to what they need.
+- Review and repair file and directory permissions using chmod, chown, and ls -l.
+- Eliminate insecure default files and restrict sensitive data to only authorized users.
 
 In this phase, your focus is on reducing internal threats and creating a secure, organized environment—one where access is controlled and accountability is enforced.
 
@@ -203,10 +203,10 @@ In this phase, your focus is on reducing internal threats and creating a secure,
 Part 2: Secure SSH, Services, Packages, and Logging
 
 Once your file system and user base are secure, you’ll shift your focus outward—toward the network-facing and service-level configuration. You’ll continue the hardening process by:
-	•	Securing SSH with key settings (e.g., disabling root login, enforcing key-based authentication).
-	•	Managing system packages—removing outdated or unnecessary software and applying updates.
-	•	Disabling unneeded services that present risk or consume unnecessary resources.
-	•	Configuring system logging so that events are tracked, suspicious behavior is recorded, and logs are properly rotated and protected.
+- Securing SSH with key settings (e.g., disabling root login, enforcing key-based authentication).
+- Managing system packages—removing outdated or unnecessary software and applying updates.
+- Disabling unneeded services that present risk or consume unnecessary resources.
+- Configuring system logging so that events are tracked, suspicious behavior is recorded, and logs are properly rotated and protected.
 
 This part integrates knowledge from your lessons on networking and Enhancing System Functionality, building on what you’ve learned to create a more secure and observable system.
 
@@ -215,9 +215,9 @@ This part integrates knowledge from your lessons on networking and Enhancing Sys
 Part 3: Automate and Schedule Your Work
 
 With your system now hardened, your final task is to make your work repeatable, scalable, and persistent. You’ll automate the tasks completed in Parts 1 and 2 using shell scripts, and set up scheduled jobs so your changes are maintained over time. Specifically, you will:
-	•	Write clear, reusable scripts that perform key hardening and audit tasks.
-	•	Use tools like cron to schedule system checks, user audits, and package updates.
-	•	Document your code and logic so that your automation can be reviewed, maintained, or expanded by another admin.
+- Write clear, reusable scripts that perform key hardening and audit tasks.
+- Use tools like cron to schedule system checks, user audits, and package updates.
+- Document your code and logic so that your automation can be reviewed, maintained, or expanded by another admin.
 
 This phase pulls from your scripting and system enhancement training, reinforcing the idea that security isn’t a one-time task—it’s an ongoing process.
 

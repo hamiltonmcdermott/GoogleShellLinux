@@ -250,9 +250,9 @@ But like any good specialist, you don’t charge in blind.
 **Capstone Steps Overview**
 
 Before making a single change, you need to understand exactly what you’re working with. Think of this step as a digital reconnaissance mission. You’ll begin by:
-	•	Gathering key details about the Linux operating system.
-	•	Documenting system health and configuration information.
-	•	Creating a full-system backup—so if anything breaks during the hardening process, you can roll back safely.
+- Gathering key details about the Linux operating system.
+- Documenting system health and configuration information.
+- Creating a full-system backup—so if anything breaks during the hardening process, you can roll back safely.
 
 ⸻
 
@@ -313,13 +313,13 @@ This command will:
 ✅ Final Checklist for This Section
 
 As you complete each step, update your summary report:
-	•	Hostname collected and documented
-	•	OS version identified and documented
-	•	Memory info documented
-	•	Uptime recorded
-	•	tar backup created and saved to root
-	•	Screenshots added to report if available
-	•	Summary Report updated
+- Hostname collected and documented
+- OS version identified and documented
+- Memory info documented
+- Uptime recorded
+- tar backup created and saved to root
+- Screenshots added to report if available
+- Summary Report updated
 
 📸 Don’t forget your screenshots! These serve as proof and help you if you need to backtrack, just make them small and add them in the appropriate row.
 

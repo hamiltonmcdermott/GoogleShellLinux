@@ -202,15 +202,21 @@ In this activity, you will:
 
 ⸻
 
-**Part 2 (Module 6): Secure SSH, Services, Packages, and Logging**
+**Part 2 (Module 6): Secure users, passwords, packages and logging**
 
-Once your file system and user base are secure, you’ll shift your focus outward—toward the network-facing and service-level configuration. You’ll continue the hardening process by:
-- Securing SSH with key settings (e.g., disabling root login, enforcing key-based authentication).
-- Managing system packages—removing outdated or unnecessary software and applying updates.
-- Disabling unneeded services that present risk or consume unnecessary resources.
-- Configuring system logging so that events are tracked, suspicious behavior is recorded, and logs are properly rotated and protected.
+In this activity, you’ll take on the role of a security professional tasked with strengthening a Linux system for the Baker Street Corporation. Building on your previous system discovery and backup, you’ll lock down user access, enforce security policies, and secure key services—putting real-world defense techniques into practice.
 
-This part integrates knowledge from your lessons on networking and Enhancing System Functionality, building on what you’ve learned to create a more secure and observable system.
+In this module, you will:
+
+- Audit and manage user and group accounts, removing unnecessary or risky access.
+- Enforce strong password policies and update authentication settings.
+- Lock down administrative privileges by tightly controlling sudo access.
+- Review and correct file and directory permissions to limit unauthorized use.
+- Harden remote access by securing SSH settings and protocols.
+- Update installed software, remove insecure packages, and install essential security tools.
+- Identify and disable unnecessary or risky system services.
+- Configure persistent, well-managed system logging to enable future monitoring and forensics.
+- Document all your actions and their outputs, and save screenshots to your summary report for evidence and troubleshooting.
 
 ⸻
 

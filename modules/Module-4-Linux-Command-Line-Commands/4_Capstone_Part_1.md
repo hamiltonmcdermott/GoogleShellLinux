@@ -162,13 +162,19 @@ You are now "inside" your capstone Linux server.
 
 -   Any changes you make in your capstone environment will be saved as long as you type `exit` and press enter. 
 -   This will safely log you out of the vulnerable server and take you back to your regular terminal prompt (outside the Docker container)
--   Now you can close your terminal or computer if needed
+
+Go ahead and enter in the command and run it:
+
+```sh
+exit
+```
 
 * * * * *
 
 ### 6. Returning to the Capstone Project Later
 
-Run the command `~/capstone_start.sh` to return to the container.
+Now practice returning to the Capstone:
+- Run the command `~/capstone_start.sh` to return to the container.
 
 ## Capstone Project
 

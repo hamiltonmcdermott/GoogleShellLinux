@@ -127,7 +127,7 @@ copy and paste and run the following command to start up your capstone:
 
 
 ```sh
-curl -sSL "https://gist.githubusercontent.com/jlow3939/3a9221d30c5bd03a8649fe754b8b16bc/raw/01ebf7f36f4b166ff6dcd51165f4fc405799b241/capstone_container_start" -o ~/capstone_start.sh && chmod +x ~/capstone_start.sh && ~/capstone_start.sh
+curl -sSL "https://gist.githubusercontent.com/jlow3939/3a9221d30c5bd03a8649fe754b8b16bc/raw/d5e0c1d6f709efbdee2db355464f103523cca3af/capstone_container_start" -o ~/capstone_start.sh && chmod +x ~/capstone_start.sh && ~/capstone_start.sh
 ```
 
 After this runs, you'll be using the vulnerable Linux system *inside* the Docker container, you know you are in the capstone container as the terminal will start with
@@ -137,7 +137,7 @@ After this runs, you'll be using the vulnerable Linux system *inside* the Docker
 
 * * * * *
 
-### 3. Important!!!! Setting up your Capstone Environment
+### 3. !!!Important!!!! Setting up your Capstone Environment
 
 
 - You will need to run the following setup command to prepare the environment, from where you are now, INSIDE THE CONTAINER

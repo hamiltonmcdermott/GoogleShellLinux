@@ -224,6 +224,8 @@ You'll revisit these critical areas many times as you progress in Linux, securit
 Activity: Linux File System Exploration
 ======================================
 
+> This activity will be covered in this week's live session
+
 Objective: Practice using `ls` and `cd` to navigate the Linux file system. Discover important directories and files, research unfamiliar items, build a directory map, and explore some advanced system directories.
 
 > Tip:

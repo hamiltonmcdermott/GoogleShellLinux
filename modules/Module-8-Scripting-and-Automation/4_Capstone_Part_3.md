@@ -19,7 +19,7 @@ By the end of this part, you’ll have turned a series of manual hardening tasks
 ### Accessing your Capstone
 
 
-Run the command `./capstone_container_start` to return to the container.
+Run the command `~/capstone_start.sh` to return to the container.
 
 This command will verify that the latest version of the container is installed, running, and will connect you automatically.
 

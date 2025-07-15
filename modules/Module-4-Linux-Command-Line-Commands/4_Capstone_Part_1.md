@@ -107,7 +107,7 @@ You’ll hear the word “container” a lot in tech. Here’s a quick overview:
 Before you can work on your Capstone project, you need to know how to access and start your safe, isolated lab environment. The following steps will walk you through the entire process—setting up your lab, starting your vulnerable Linux server, and getting ready to complete your project tasks. It’s important to learn each step carefully, as you’ll use these commands every time** you want to return to your Capstone environment throughout the course. 
 
 > **Note:**  
-> **The environment setup step (Step #2) is a one-time process—after you complete it now, you will not need to run it again unless told otherwise. From then on, you’ll just follow the steps to enter your Capstone directory and launch your project server whenever you need to work on your Capstone assignments.
+> **The environment setup step (Step #3) is a one-time process—after you complete it now, you will not need to run it again unless told otherwise. From then on, you’ll just follow the steps to enter your Capstone directory and launch your project server whenever you need to work on your Capstone assignments.
 
 
 ---
@@ -266,6 +266,11 @@ So, before making a single change, take time to explore, document, and preserve 
 
 ⸻
 
+**Summary Report**
+
+As you progress through the capstone you will add your notes and any screenshots to the following [summary report](https://docs.google.com/document/d/1GXsJ9CR3q8svIOzyt_0mQV6J69QUQQ_SECVSJV0Uy9Q/edit?tab=t.0)
+
+
 **System Discovery and Documentation**
 
 To begin, collect and record essential system information. You’ll include these findings in your Summary Report, which will serve as proof of your initial system state. This information will also be useful if you need to troubleshoot issues later.
@@ -307,16 +312,16 @@ This command will:
 
 ✅ Final Checklist for This Section
 
-As you complete each step, mark it off on your personal checklist:
+As you complete each step, update your summary report:
 	•	Hostname collected and documented
 	•	OS version identified and documented
 	•	Memory info documented
 	•	Uptime recorded
 	•	tar backup created and saved to root
-	•	Screenshots added to report
+	•	Screenshots added to report if available
 	•	Summary Report updated
 
-📸 Don’t forget your screenshots! These serve as proof and help you if you need to backtrack.
+📸 Don’t forget your screenshots! These serve as proof and help you if you need to backtrack, just make them small and add them in the appropriate row.
 
 ⸻
 

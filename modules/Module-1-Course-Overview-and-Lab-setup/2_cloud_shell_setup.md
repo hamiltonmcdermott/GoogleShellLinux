@@ -472,6 +472,8 @@ To stop it:
 
 # 💾 Self-Guided Terminal Challenge: Pick & Install 3 Fun Programs!
 
+> This activity will be covered in this week's live session
+
 ## Goal
 
 Install **3 out of 5** beginner-friendly terminal programs, test them, and verify their operation — all by yourself.

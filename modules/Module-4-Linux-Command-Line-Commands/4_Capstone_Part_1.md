@@ -186,28 +186,26 @@ This challenge draws directly from the lessons and hands-on experience you’ve 
 - Log monitoring and analysis
 - Shell scripting and automation
 
-The capstone is divided into three progressive parts, which you will complete in modules: 4, 6, and 8. With each targeting a critical area of system security and management.
+The capstone is divided into four progressive parts, which you will complete in modules: 4, 6, 8, and 9 With each targeting a critical area of system security and management.
 
 **Part 1 (Module 4): Assessing and documenting the current state of your Linux server**
 
 Before making any security changes, you’ll start by assessing and documenting the current state of your Linux server and backing it up. This ensures you have a safe baseline to recover from and helps reinforce your command-line skills.
 
-In this activity, you will:
+In this part today, you will:
 - Gather essential system information (hostname, OS version, memory, uptime).
 - Practice using basic Linux commands for system discovery and documentation.
 - Record your findings (along with explanations and screenshots) in your Summary Report.
 - Create a full system backup using the provided tar command, excluding temporary and system-specific directories.
 - Update your Summary Report to include all outputs and screenshots for reference and troubleshooting.
 
-
 ⸻
 
 **Part 2 (Module 6): Secure users, passwords, packages and logging**
 
-In this activity, you’ll take on the role of a security professional tasked with strengthening a Linux system for the Baker Street Corporation. Building on your previous system discovery and backup, you’ll lock down user access, enforce security policies, and secure key services—putting real-world defense techniques into practice.
+In this part, you’ll take on the role of a security professional tasked with strengthening a Linux system for the Baker Street Corporation. Building on your previous system discovery and backup, you’ll lock down user access, enforce security policies, and secure key services—putting real-world defense techniques into practice.
 
-In this module, you will:
-
+In this part, you will:
 - Audit and manage user and group accounts, removing unnecessary or risky access.
 - Enforce strong password policies and update authentication settings.
 - Lock down administrative privileges by tightly controlling sudo access.
@@ -222,7 +220,7 @@ In this module, you will:
 
 **Part 3 (Module 8): Automate and Schedule Your Work**
 
-With your system now hardened, your final task is to make your work repeatable, scalable, and persistent. You’ll automate the tasks completed in Parts 1 and 2 using shell scripts, and set up scheduled jobs so your changes are maintained over time. Specifically, you will:
+With your system now hardened, your task is to make your work repeatable, scalable, and persistent. You’ll automate the tasks completed in Parts 1 and 2 using shell scripts, and set up scheduled jobs so your changes are maintained over time. Specifically, you will:
 - Write clear, reusable scripts that perform key hardening and audit tasks.
 - Use tools like cron to schedule system checks, user audits, and package updates.
 - Document your code and logic so that your automation can be reviewed, maintained, or expanded by another admin.
@@ -230,7 +228,18 @@ With your system now hardened, your final task is to make your work repeatable, 
 This phase pulls from your scripting and system enhancement training, reinforcing the idea that security isn’t a one-time task—it’s an ongoing process.
 
 ⸻
+**Part 4 (Module 9): Prpject conclusion and reporting**
 
+At the end of your capstone project, you’ll compile a professional report that documents and communicates all your Linux hardening work. This final deliverable shows your technical achievements, your ability to follow security best practices, and your skill in translating complex work into clear, client-ready documentation.
+
+In this part, you will:
+- Create a clear, organized summary report covering all hardening steps, with explanations and annotated screenshots.
+- Write an executive summary and non-technical overview highlighting key improvements and business impacts.
+- Include a detailed technical breakdown of your actions and scripts, demonstrating both the “what” and the “why” behind your work.
+- Your final document not only proves the system was securely configured, but also demonstrates your professionalism as a cybersecurity specialist.
+
+
+⸻
 By the end of this capstone, you’ll have taken a broken system and brought it up to professional standards. Along the way, you’ll demonstrate your ability to think critically, implement technical solutions, and prepare for real-world system administration and security tasks.
 
 You’ve got the knowledge. Now it’s time to prove you can apply it. Ready?

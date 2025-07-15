@@ -20,7 +20,7 @@ By completing this final step, you’re doing more than finishing a project—yo
 ### Accessing your Capstone
 
 
-Run the command `./capstone_container_start` to return to the container.
+Run the command `~/capstone_start.sh` to return to the container.
 
 This command will verify that the latest version of the container is installed, running, and will connect you automatically.
 

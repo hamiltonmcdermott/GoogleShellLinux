@@ -154,8 +154,6 @@ Expected Output (when cron is stopped):
 * cron is not running
 ```
 
-```
-
 * * * * *
 
 ### Step 3: Start the Cron Service
@@ -172,7 +170,6 @@ Expected Output:
 * Starting periodic command scheduler cron     [ OK ]
 ```
 
-
 * * * * *
 
 ### Step 4: Check the Status Again
@@ -187,8 +184,6 @@ Expected Output (when cron is running):
 
 ```
 * cron is running
-```
-
 ```
 
 * * * * *

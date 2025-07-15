@@ -326,7 +326,7 @@ Once documentation is complete, it’s time to create a full backup of the curre
 Use the following command exactly as written:
 
 ```bash
-tar -cvpzf /baker_street_backup.tar.gz --exclude=/baker_street_backup.tar.gz --exclude=/proc --exclude=/tmp --exclude=/mnt --exclude=/sys --exclude=/dev --exclude=/run /
+tar -cvpzf /home/baker_street_backup.tar.gz --exclude=/baker_street_backup.tar.gz --exclude=/proc --exclude=/tmp --exclude=/mnt --exclude=/sys --exclude=/dev --exclude=/run /
 ```
 
 This command will:

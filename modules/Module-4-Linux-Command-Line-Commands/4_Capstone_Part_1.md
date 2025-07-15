@@ -158,38 +158,28 @@ You are now "inside" your capstone Linux server.
 * * * * *
 
   
-### 5. Saving your work
+### 5. Saving your work and leaving your terminal
 
--   Any changes you make in your capstone environment will be saved, even if you log out or close your terminal 
--   Always double-check your instructions to make sure you're saving files in the correct locations.
-
-* * * * * 
-
-
-* * * * *
-
-### 6. Leaving the Capstone Environment
-
-When you are finished working:
-
--   Type `exit` and press Enter
+-   Any changes you make in your capstone environment will be saved as long as you type `exit` and press enter. 
 -   This will safely log you out of the vulnerable server and take you back to your regular terminal prompt (outside the Docker container)
 -   Now you can close your terminal or computer if needed
 
 * * * * *
 
-### 7. Returning to the Capstone Project Later
+### 6. Returning to the Capstone Project Later
 
-Run the command `./capstone_container_start` to return to the container.
+Run the command `~/capstone_start.sh` to return to the container.
 
 ## Capstone Project
 
 ### Overview
 
+> Note: Read through the overview, but note the two steps you need to complete at the end of these instructions.
+
 In this capstone, you will step into the role of a cybersecurity specialist charged with protecting a fictional organization. You’ll be handed control of a poorly configured Linux server riddled with common security oversights. Your job? Audit the system, uncover vulnerabilities, and apply best-practice security measures to transform it into a hardened, reliable asset.
 
 This challenge draws directly from the lessons and hands-on experience you’ve built up throughout the course. You’ll need to apply your knowledge of:
-	•	Terminal commands
+	•	Terminal command
 	•	Linux operating system fundamentals
 	•	User and permission management
 	•	Network configuration and security
@@ -257,7 +247,7 @@ But like any good specialist, you don’t charge in blind.
 
 ⸻
 
-**Step Zero: Know the Battlefield**
+**Capstone Steps Overview**
 
 Before making a single change, you need to understand exactly what you’re working with. Think of this step as a digital reconnaissance mission. You’ll begin by:
 	•	Gathering key details about the Linux operating system.
@@ -266,7 +256,7 @@ Before making a single change, you need to understand exactly what you’re work
 
 ⸻
 
-### Capstone Part 1 - Pre-hardening steps
+### Pre-hardening steps
 
 Before diving into the hands-on security hardening process, you need to understand the system you’re working with. Just like a mechanic checks under the hood before making changes, you must begin with a full assessment of the Linux server’s current state. This baseline snapshot is critical—not only for documenting your progress, but for protecting yourself in case something breaks during the hardening process.
 
@@ -280,6 +270,9 @@ So, before making a single change, take time to explore, document, and preserve 
 
 To begin, collect and record essential system information. You’ll include these findings in your Summary Report, which will serve as proof of your initial system state. This information will also be useful if you need to troubleshoot issues later.
 
+**Todays Steps:** 
+
+**Step 1**
 Complete the following tasks:
 - Document the following system information:
   - Hostname (hostname)
@@ -300,6 +293,7 @@ Complete the following tasks:
 
 Once documentation is complete, it’s time to create a full backup of the current system state. You’ll use the tar command to compress everything into a single archive file—but you’ll exclude several directories that don’t need to be backed up (like /proc, /tmp, and /sys).
 
+**Step 2**
 Use the following command exactly as written:
 
 ```bash
@@ -326,10 +320,9 @@ As you complete each step, mark it off on your personal checklist:
 
 ⸻
 
-Once you’ve completed your documentation and secured your backup, you’ve officially crossed the threshold from preparation to execution. The groundwork is in place—now it’s time to roll up your sleeves and begin the hardening process in earnest.
+Once you’ve completed your documentation and secured your backup, you’ve officially crossed the threshold from preparation to execution.
 
 In Module 6, you’ll turn your focus to the core of the system’s internal security: users, groups, and file permissions. These elements form the foundation of access control. Misconfigured accounts or overly permissive files can be exploited in seconds.
 
 Your job is to make sure that doesn’t happen.
 
-Let’s get to work.

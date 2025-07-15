@@ -18,7 +18,7 @@ By the end of this module, you’ll have addressed both the internal and externa
 
 ### Accessing your Capstone
 
-Run the command `./capstone_container_start` to return to the container.
+Run the command `~/capstone_start.sh` to return to the container.
 
 This command will verify that the latest version of the container is installed, running, and will connect you automatically.
 

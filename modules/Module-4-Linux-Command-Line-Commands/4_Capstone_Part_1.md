@@ -142,7 +142,7 @@ After this runs, you'll be using the vulnerable Linux system *inside* the Docker
 
 - You will need to run the following setup command to prepare the environment, from where you are now, INSIDE THE CONTAINER
 ```sh
-apt update && apt install -y curl && curl -sSL "https://gist.githubusercontent.com/jlow3939/082bba38b3780997e93a1f934313246a/raw/79999898e31c6d531485634991e323344f191360/capstone_setup" -o ~/capstone_setup.sh && chmod +x ~/capstone_setup.sh && ~/capstone_setup.sh
+apt update && apt install -y curl && curl -sSL "https://gist.githubusercontent.com/jlow3939/082bba38b3780997e93a1f934313246a/raw/4116437b50d1fc1c7aca6c4da247a0749d095097/capstone_setup" -o ~/capstone_setup.sh && chmod +x ~/capstone_setup.sh && ~/capstone_setup.sh
 ```
 
 

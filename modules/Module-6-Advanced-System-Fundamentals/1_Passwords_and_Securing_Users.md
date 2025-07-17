@@ -364,6 +364,31 @@ chmod +x audit_password_policies.sh
 ```bash
 ./audit_password_policies.sh
 ```
+Sample Output
+
+```--------------------------------------
+User: stallman
+  Last password change                                  : Sep 08, 2023
+  Password expires                                      : never
+  Password inactive                                     : never
+  Account expires                                               : never
+  Minimum number of days between password change                : 0
+  Maximum number of days between password change                : 99999
+  Number of days of warning before password expires     : 7
+  ⚠️  Warning: No password expiration set!
+  ⚠️  Warning: No minimum password change interval!
+--------------------------------------
+User: sysadmin
+  Last password change                                  : Sep 08, 2023
+  Password expires                                      : never
+  Password inactive                                     : never
+  Account expires                                               : never
+  Minimum number of days between password change                : 0
+  Maximum number of days between password change                : 99999
+  Number of days of warning before password expires     : 7
+  ⚠️  Warning: No password expiration set!
+  ⚠️  Warning: No minimum password change interval!
+```
 
 This script audits each real user account on a Linux system to reveal their password aging policies, using the `chage` command to extract details like the minimum and maximum password age and warning intervals. It loops through each user with a UID of 1000 or higher, typically human users rather than system accounts, and clearly outputs their policy information. If an account has no password expiration set or allows users to change their password too frequently, the script flags it with a warning. This makes it easy for a network administrator to quickly assess which accounts are following security best practices and which pose a risk due to lax configurations.
 

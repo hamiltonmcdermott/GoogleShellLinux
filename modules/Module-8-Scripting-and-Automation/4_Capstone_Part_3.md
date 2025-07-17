@@ -62,7 +62,7 @@ To help you get started, script templates have been provided to guide the struct
 
 **Script 1:**
 
-* View and copy the following [script 1 template](../Module-8-Scripting-and-Automation/Script1.md) , update the script everywhere you see placeholders in **red**.   Be sure to remove all the placeholders!  
+* View and copy the following [script 1 template](../Module-8-Scripting-and-Automation/Script1.md) , update the script everywhere you see placeholders in **red** when using nano.   Be sure to remove all the placeholders!  
 * Copy the script into a file called **hardening_script1.sh**
 * Place the script in the `/home` directory
 * Update the permissions and run it to validate there are no errors.  

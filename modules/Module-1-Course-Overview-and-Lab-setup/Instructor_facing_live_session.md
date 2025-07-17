@@ -14,7 +14,7 @@ Professional Context
 
 Explain that the ability to install new commands and tools is a critical skill for any IT or cybersecurity professional. Whether responding to an incident, conducting a vulnerability assessment, or automating everyday tasks, you’ll often need specialized software that isn’t included by default on a system. Knowing how to research, install, and update these tools ensures you can adapt quickly to new challenges and stay effective as threats and technologies evolve. 
 
-*Explain the following example or provide your own personal experience with installing a tool*
+> *Explain the following example or provide your own personal experience with installing a tool*
 
 For example, a cybersecurity analyst might need to install network monitoring utilities like `tcpdump` or forensic tools like `binwalk` in the middle of an investigation, so they can capture evidence or analyze suspicious files as soon as they spot an anomaly—speed and flexibility that could make the difference between a minor incident and a major breach.
 

@@ -503,7 +503,7 @@ Explained:
 - `$(ls)`: As before, gets the directory listing.
 
 
-## Using Variables in Scripts
+## Guided Lesson: Using Variables in Scripts
 
 1. Create a Script in your home directory
 

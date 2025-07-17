@@ -27,26 +27,11 @@ Step 0: Opening Google Cloud Shell
 Step 1: Introducing & Selecting the Terminal Programs
 -----------------------------------------------------
 
-Explain that we have several beginner-friendly terminal programs you might encounter as IT and cybersecurity professionals. Explain what each does:
+Explain that we have several beginner-friendly terminal programs you might encounter as IT and cybersecurity professionals. Explain what each does before you install each command:
 
 ### Program Options & Real-World Uses
 
--   **htop:** *An advanced, interactive process viewer.*
-
-    -   Lets you monitor running processes and system resources in real time 
-    -   Useful for sysadmins to troubleshoot slowdowns, identify runaway processes, or spot performance bottlenecks.
--   neofetch: *A system information tool that displays OS and hardware details in a stylish ASCII art format.*
-
-    -   Great for quickly sharing system info in documentation, screenshots, or when checking system basics during an audit.
--   sl: *A visual joke and memory tool!*
-
-    -   Shows a steam locomotive "train" animation if you mistype a command
-    -   Originally made to humorously remind users to type 'ls' correctly, but is also used for teaching and demonstrations.
--   figlet: *Creates large text banners out of standard text.*
-
-    -   Handy for making attention-grabbing headers in terminal scripts, documentation, monitoring dashboards, or even as fun login messages.
-
-Explain thatToday, we will install and explore htop, neofetch, and figlet, as they combine professional use and some visual interest. 
+Explain that today, we will install and explore htop, neofetch, and figlet, as they combine professional use and some visual interest. 
 
 * * * * *
 
@@ -77,6 +62,12 @@ Step 3: Install and Test Each Program
 -------------------------------------
 
 Explain that now we will go through how to install and test the programs, starting with htop.
+
+Explain that **htop** is an interactive, real-time process monitoring tool for the Linux terminal. Unlike the older top command, htop offers a colorful and user-friendly interface that makes it easy to see what processes are running, how much CPU and memory they’re using, and which users are running them. For IT and cybersecurity professionals, htop is a valuable tool for quickly spotting unusual activity, identifying resource hogs, and managing processes on busy servers. It’s especially helpful when you need a quick health check or when you’re troubleshooting performance issues on a system.
+
+Now that we see how htop provides clear and immediate insight into what’s happening on a Linux machine, point out we are going to go through the steps to install and test htop together. Please follow along as I walk you through launching it in the Cloud Shell.
+
+
 - Run each of the following commands and show the results:
 
 ### A. htop
@@ -102,11 +93,13 @@ Explain that now we will go through how to install and test the programs, starti
 
 3.  Explore:
 
-    -   Scroll through the interface.
+    -   Scroll through the results
     -   Observe CPU, memory use, processes (Explain that these will be covered in more detail in future lessons, but explain them high level now)
     -   Press `F10` or `q` to quit.
     -   
 4.  Explain how Top helps spot heavy processes, system overuse, or possible malware (like a crypto miner eating CPU), and this will be covered in more detail in an upcoming lesson"
+
+Tell the class congrats if they were able to successfully install and test their first program!
 
 * * * * *
 
@@ -143,13 +136,15 @@ Now that you understand what neofetch does and why it’s valuable, we are now g
       
 4.  Recap by explaining that Neofetch makes it easy to capture system info for reports or to quickly check OS basics for forensics or helpdesk tickets
 
+Congratulate students again if they were able to install neofetch
+
 * * * * *
 
 ### C. figlet
 
 Explain to the class that **Figlet** is a command-line tool that lets you create big, eye-catching text banners out of ordinary words right in your terminal. It’s especially helpful for adding headings or divisions in scripts, making log files more readable, or just adding a fun or professional splash to your terminal sessions. IT and cybersecurity professionals use figlet to draw attention to alerts, label output, or organize information so it’s easier to find when reviewing logs or documentation.
 
-Now that you know how figlet can help you create standout text in the terminal, we are going to go through the install and test process together. Request the class to follow along as you demonstrate how to set it up and try it out in our environment.
+Explain that now that you know how figlet can help you create standout text in the terminal, we are going to go through the install and test process together. Request the class to follow along as you demonstrate how to set it up and try it out in our environment.
 
 1.  Install:
 

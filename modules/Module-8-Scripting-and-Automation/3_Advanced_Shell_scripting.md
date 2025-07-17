@@ -225,7 +225,9 @@ fi
 ```
 -`fi ` marks the end of the if block (it's just if spelled backward).
 
-In your `my_scripts` directory, create a script called `script1`.sh` and enter in the following:
+### Now we are ready to build and test out own scripts!!
+
+Begin in your `my_scripts` directory, create a script called `script1`.sh` and enter in the following:
 
 ```
 if [ 5 -gt 8 ]

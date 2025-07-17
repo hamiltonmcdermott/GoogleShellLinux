@@ -5,67 +5,68 @@
 Instructor Introduction
 -----------------------
 
-Welcome! In today's live session, I'll guide you through a hands-on activity where we'll install, test, and explore three terminal programs in a real Linux environment. We'll use the Google Cloud Shell for this---so whether you're new to Linux or sharpening your skills, you can follow along and ask questions at any step. This mirrors a real-world IT/cybersecurity task: figuring out what a program does, researching how to install it, and ensuring it works.
+Welcome students to the live session.
+
+Explain that in today's live session, you will guide them through a hands-on activity where we'll install, test, and explore three terminal programs in a real Linux environment. We'll use the Google Cloud Shell for this---so whether you're new to Linux or sharpening your skills, they can follow along and ask questions at any step. Also explain that this mirrors a real-world IT/cybersecurity task: figuring out what a program does, researching how to install it, and ensuring it works.
 
 * * * * *
 
 Step 0: Opening Google Cloud Shell
 ----------------------------------
 
--   First, let's all access Google Cloud Shell. Open your preferred browser and visit: <https://shell.cloud.google.com/>
+-   First, explain that we will all access Google Cloud Shell. Open your preferred browser and visit: <https://shell.cloud.google.com/>
 
 -   If you're in the Google Cloud Console, click the terminal icon ("Activate Cloud Shell") in the top right.
 
--   Wait a moment for your personal Linux shell to load.
+-   Explain to the class to Wait a moment for your personal Linux shell to load.
 
--   Make sure everyone sees a prompt ending with `$`---that means you're ready!
+-   Point out that they should see a prompt ending with `$`---that means you're ready!
 
 * * * * *
 
 Step 1: Introducing & Selecting the Terminal Programs
 -----------------------------------------------------
 
-We have several beginner-friendly terminal programs you might encounter as IT and cybersecurity professionals. Here's what each does:
+Explain that we have several beginner-friendly terminal programs you might encounter as IT and cybersecurity professionals. Explain what each does:
 
 ### Program Options & Real-World Uses
 
--   htop: *An advanced, interactive process viewer.*
+-   **htop:** *An advanced, interactive process viewer.*
 
-    -   Lets you monitor running processes and system resources in real time (CPU, memory, tasks).
+    -   Lets you monitor running processes and system resources in real time 
     -   Useful for sysadmins to troubleshoot slowdowns, identify runaway processes, or spot performance bottlenecks.
 -   neofetch: *A system information tool that displays OS and hardware details in a stylish ASCII art format.*
 
     -   Great for quickly sharing system info in documentation, screenshots, or when checking system basics during an audit.
 -   sl: *A visual joke and memory tool!*
 
-    -   Shows a steam locomotive "train" animation if you mistype 'ls' as 'sl'.
+    -   Shows a steam locomotive "train" animation if you mistype a command
     -   Originally made to humorously remind users to type 'ls' correctly, but is also used for teaching and demonstrations.
 -   figlet: *Creates large text banners out of standard text.*
 
     -   Handy for making attention-grabbing headers in terminal scripts, documentation, monitoring dashboards, or even as fun login messages.
 
-Instructor: Today, let's install and explore htop, neofetch, and figlet, as they combine professional use and some visual interest. If the class wants to swap one, please say so now!
+Explain thatToday, we will install and explore htop, neofetch, and figlet, as they combine professional use and some visual interest. 
 
 * * * * *
 
 Step 2: Research Installation Commands
 --------------------------------------
 
-As Linux users, you'll often need to find out how to install new tools. Let's practice this by researching together:
+Explain that as Linux users, you'll often need to find out how to install new tools. Let's practice this by researching together:
 
 -   Approach:
 
     -   Type in Google: `install htop on Debian Linux` or `install neofetch on Ubuntu`
--   Instructor Shares:
 
     -   Demonstrate how package managers work: the Cloud Shell runs Debian/Ubuntu, so we'll use `apt`.
-    -   The general command is:
+    -   Show the general command:
 
         ```
         sudo apt install <program-name>
         ```
 
--   Find official sources:
+-   Explain how to Find official sources about the command details:
 
     -   For each, show how to confirm sources (official docs, Debian Wiki, etc.).
     -   Example for `htop`: [htop.dev/](https://htop.dev/)
@@ -74,6 +75,9 @@ As Linux users, you'll often need to find out how to install new tools. Let's pr
 
 Step 3: Install and Test Each Program
 -------------------------------------
+
+Explain that now we will go through how to install and test the programs, starting with htop.
+- Run each of the following commands and show the results:
 
 ### A. htop
 
@@ -99,13 +103,18 @@ Step 3: Install and Test Each Program
 3.  Explore:
 
     -   Scroll through the interface.
-    -   Observe CPU, memory use, processes.
+    -   Observe CPU, memory use, processes (Explain that these will be covered in more detail in future lessons, but explain them high level now)
     -   Press `F10` or `q` to quit.
-4.  Instructor explains usage: "HTop helps spot heavy processes, system overuse, or possible malware (like a crypto miner eating CPU)."
+    -   
+4.  Explain how Top helps spot heavy processes, system overuse, or possible malware (like a crypto miner eating CPU), and this will be covered in more detail in an upcoming lesson"
 
 * * * * *
 
 ### B. neofetch
+
+Explain to the class, **Neofetch** is a lightweight command-line tool used to display detailed information about your operating system, hardware, and configuration—all in a visually engaging format with ASCII art logos. For IT and cybersecurity professionals, neofetch is especially useful for quickly documenting system details, verifying environments during audits, or when sharing screenshots for troubleshooting. Instead of looking up specs one by one, neofetch shows you everything at a glance: distribution, kernel version, uptime, memory, and more.
+
+Now that you understand what neofetch does and why it’s valuable, we are now going to go through the process of installing neofetch and testing it in our cloud shell environment. Explain that you will go through each step, so please follow along on your own screen.
 
 1.  Install:
 
@@ -125,16 +134,22 @@ Step 3: Install and Test Each Program
     neofetch
     ```
 
-3.  Explore:
+3.  Show the following to the class
 
     -   See your system info displayed with logo.
     -   Try running from a regular user shell and review what data is shown.
     -   Change the prompt and run again for fun.
-4.  Instructor explains usage: "Neofetch makes it easy to capture system info for reports or to quickly check OS basics for forensics or helpdesk tickets."
+  
+      
+4.  Recap by explaining that Neofetch makes it easy to capture system info for reports or to quickly check OS basics for forensics or helpdesk tickets
 
 * * * * *
 
 ### C. figlet
+
+Explain to the class that **Figlet** is a command-line tool that lets you create big, eye-catching text banners out of ordinary words right in your terminal. It’s especially helpful for adding headings or divisions in scripts, making log files more readable, or just adding a fun or professional splash to your terminal sessions. IT and cybersecurity professionals use figlet to draw attention to alerts, label output, or organize information so it’s easier to find when reviewing logs or documentation.
+
+Now that you know how figlet can help you create standout text in the terminal, we are going to go through the install and test process together. Request the class to follow along as you demonstrate how to set it up and try it out in our environment.
 
 1.  Install:
 
@@ -164,40 +179,43 @@ Step 3: Install and Test Each Program
         ```
 
     -   See how this can make scripts or login sessions friendlier or more informative.
-4.  Instructor explains usage: "Figlet is simple but handy for customizing scripts or making dashboards stand out---good for system messages or training materials."
+      
+4.  Recap by explaining that Figlet is simple but handy for customizing scripts or making dashboards stand out---good for system messages or training materials."
 
 * * * * *
 
 Step 4: Document Each Program
 -----------------------------
 
--   As we work through each, I'll record (and you should too):
+-   Remind the class that if you want to continue this process for the other commands, make sure you complete each of the following steps:
 
-    -   Install command used.
-    -   How you checked it worked (command, version, or output screenshot).
-    -   Notes about the result (what it showed or did).
+    -   Install the command
+    -   Check to see if its installed and if it works (command, version, or output screenshot).
+    -   Take notes about the result (what it showed or did).
     -   Where you found the install info (link or note; e.g., "Debian manual/Official docs").
--   Recommend students screenshot the terminal at key points (installation, running output, fun example).
+-   Also recommend students screenshot the terminal at key points (installation, running output, fun example).
 
 * * * * *
 
 Step 5: Reflect and Q&A
 -----------------------
 
+Ask the following reflection questions as you see fit:
 -   What did you find most useful or fun?
 -   Was any install or command challenging? How did you solve it?
 -   How could you use these tools (or your new research/install skills) in a real job?
 
-Instructor tip: Share a time when a tool like `htop` or `neofetch` helped in a real sysadmin or cyber case (e.g., troubleshooting a server, documenting OS info for a compliance report).
+Additional instructor tip: Share a time when a tool like `htop` or `neofetch` helped in a real sysadmin or cyber case (e.g., troubleshooting a server, documenting OS info for a compliance report).
 
 * * * * *
 
 Wrap-Up
 -------
 
+Wrap up the session by explaining the following:
 -   Today you practiced a core IT/cyber skill: discovering, installing, and verifying new tools---without prior instructions!
 -   These are the steps you'll use constantly: research, try, verify, and document.
 -   If you enjoyed a tool, explore its options (`man htop`, `man figlet`) or try more from the apt repositories.
 -   Next time you see a new Linux tool recommendation, you'll know exactly how to approach it.
 
-Open Q&A: "Are there any terminal tools you want to explore together next session? What else would you want to automate or visualize in the terminal?"
+Open Q&A

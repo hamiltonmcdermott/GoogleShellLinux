@@ -26,8 +26,7 @@ By the end of this module, you will be able to:
 
 ---
 
-Wait, Why am I learning about Careers, Certifications, Resumes, etc, Before I Have Started This Class?
-------------------------------------------------------------------------------------------------------
+## Wait, Why am I learning about Careers, Certifications, Resumes, etc, Before I Have Started This Class?
 
 If you're new to cybersecurity, you might be wondering why this course kicks off with information about careers, certifications, resumes, and networking before you've even had a chance to dive into hands-on security activities. Isn't it better to learn the basics first and worry about jobs later?
 

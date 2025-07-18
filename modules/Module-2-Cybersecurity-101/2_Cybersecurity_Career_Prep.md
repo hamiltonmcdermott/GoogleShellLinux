@@ -26,6 +26,64 @@ By the end of this module, you will be able to:
 
 ---
 
+Wait, Why am I learning about Careers, Certifications, Resumes, etc, Before I Have Started This Class?
+------------------------------------------------------------------------------------------------------
+
+If you're new to cybersecurity, you might be wondering why this course kicks off with information about careers, certifications, resumes, and networking before you've even had a chance to dive into hands-on security activities. Isn't it better to learn the basics first and worry about jobs later?
+
+Let's break down why this early focus matters --- and how it will help you maximize your experience in this class and prepare for what comes next.
+
+### 1\. Seeing the Big Picture From Day One
+
+Cybersecurity is a vast field, with dozens of roles, specialties, and career pathways. Exploring what's out there---such as red teaming, blue teaming, incident response, or governance and compliance---not only gives you context for what you'll learn, but also helps you connect classroom activities with real-world opportunities *as you go*.
+
+-   When you understand what cybersecurity professionals actually do, you can ask better questions and get more out of each topic.
+-   You'll discover areas you didn't even know existed, some of which might become your passion as the course progresses.
+
+### 2\. Finding Your Focus Early
+
+It's never too soon to start thinking about which parts of cybersecurity align with your interests and strengths. Do you like solving puzzles? Are you fascinated by human behavior? Do you thrive in fast-paced environments?
+
+-   As you learn about the different career paths (offensive security, defense, compliance, forensics, etc.), keep track of what *excites* you.
+-   Beginning with a sense of direction helps you tailor your learning, choose the right projects or challenges, and build a portfolio that matches your goals---even if that direction changes later.
+
+### 3\. Certifications: Mapping Your Journey With Confidence
+
+Cybersecurity uses certifications (like CompTIA Security+, ISC2's SSCP, or EC-Council's CEH) as stepping stones that validate knowledge and open doors to specific career levels. By learning about these now:
+
+-   You can align your studies with a certification that matches your interests and preferred career pathway, rather than "collecting" certs with no strategy.
+-   You'll be able to spot which skills or concepts to pay extra attention to during labs and lessons.
+-   Some certifications even influence the way you approach hands-on practice or group work---knowing what's expected can boost your progress throughout the course.
+
+### 4\. Soft Skills & Networking: Your Secret Weapons
+
+Technical know-how is only half the equation. Soft skills---like communication, teamwork, adaptability, and critical thinking---are highly sought after in cybersecurity, sometimes even more than certain technical boxes.
+
+-   Start reflecting now on your own soft skills and past work experience, no matter the industry. Many "non-cyber" skills are incredibly valuable in this field.
+-   *Networking isn't about collecting business cards---it's about building genuine connections.* Early networking, both online and in-person, will let you tap into mentorship, get insider advice, and even uncover opportunities you didn't know existed. Don't wait until graduation to start building your cybersecurity network; it's something you grow throughout your journey.
+
+### 5\. Building Your Professional Presence Now
+
+Resumes and LinkedIn profiles are living documents---they grow and improve as you learn. Starting a basic resume or LinkedIn profile today means you can:
+
+-   Track your progress and skills as you complete new labs, gain certifications, or join projects.
+-   Be prepared for networking moments---the cyber community is active, and internships or opportunities can pop up at any time.
+-   Avoid the pressure of pulling everything together at the last minute; you'll be able to update and refine your documents as you go.
+-   View your resume as a way to *reflect on your growth*- and genuinely see how far you've come by the end of this course.
+
+### 6\. This is a Lesson to Revisit
+
+Think of this module as a guide you'll return to again and again, especially as you finish the course and start actively applying for jobs or internships.
+
+-   The "career prep" ideas might feel abstract at first, but as you build skills, they will become increasingly relevant.
+-   Revisit your networking, resume, and certification strategies regularly to make sure you're always moving toward the kind of role that excites you.
+
+* * * * *
+
+In summary: You're not just learning cybersecurity for the sake of learning---you're preparing for a future career. Getting oriented now helps you move through this course with intention, build a strong professional identity, and design a learning path that matches your evolving interests. Start thinking like a professional from the very beginning---you'll thank yourself later!
+
+---
+
 ## Cybersecurity Pathways
 
 Cybersecurity isn’t a one-size-fits-all field, it’s a sprawling digital frontier made up of many specialized roles, each with its own flavor of curiosity, skill, and challenge. Whether you’re drawn to the cat-and-mouse game of ethical hacking, the logic puzzles of incident response, or the structure and policy of compliance, there’s a niche for nearly every type of thinker. These roles fall into broad categories often referred to as the “security triad”: **Red Team** (offensive), **Blue Team** (defensive), and **GRC** (governance, risk, and compliance), each playing a crucial role in protecting systems and data.

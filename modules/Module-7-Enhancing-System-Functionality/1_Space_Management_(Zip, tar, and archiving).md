@@ -354,7 +354,8 @@ tar -cvf hospital_backup.tar doctors patients treatments
 2. Compress the archive with gzip
    
 ```   
-gzip hospital_backup.tar   # creates hospital_backup.tar.gz
+gzip hospital_backup.tar
+# creates hospital_backup.tar.gz
 ```
 
 3. Create a backup directory and move the file

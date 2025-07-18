@@ -398,6 +398,8 @@ Now that you’ve explored entry-level certifications and seen how they align wi
 
 In this activity, you’ll take a closer look at the certification landscape and tailor it to your personal interests. Start by identifying a general cybersecurity certification and a management-focused certification to establish a solid baseline. Then, dive deeper into a domain that excites you—whether that’s cloud security, threat intelligence, application security, or another area you want to explore. You’ll use publicly available resources to research relevant certifications and evaluate what skills, experience, or prerequisites they require.
 
+***Don’t worry if you’re not sure what interests you most right now—just pick something that looks intriguing to you at this moment. You can always revisit this activity later in the course as your interests and knowledge evolve.***
+
 
 - [Wikipedia: List of InfoSec Certifications](https://en.wikipedia.org/wiki/List_of_computer_security_certifications)
 
